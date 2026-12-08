@@ -1,46 +1,17 @@
-<p align="center">
-  <a href="https://weknora.weixin.qq.com">
-    <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="./docs/images/readme/hero-cn-dark.svg">
-      <img src="./docs/images/readme/hero-cn-light.svg" alt="WeKnora：帮你找到答案，并将知识付诸实践。腾讯开源的企业级知识管理框架，汇集团队资料，用于知识问答、任务执行和 Wiki 整理。" width="100%">
-    </picture>
-  </a>
-</p>
+# KNOWVA ONE
 
-<p align="center">
-  <a href="https://weknora.weixin.qq.com"><img alt="官方网站" src="https://img.shields.io/badge/官网-weknora.weixin.qq.com-b8863b?style=flat-square&labelColor=101f38"></a>
-  <a href="https://weknora.weixin.qq.com/docs/"><img alt="产品文档" src="https://img.shields.io/badge/文档-阅读-b8863b?style=flat-square&labelColor=101f38"></a>
-  <a href="./CHANGELOG.md"><img alt="版本" src="https://img.shields.io/badge/release-v0.9.1-b8863b?style=flat-square&labelColor=101f38"></a>
-  <a href="./LICENSE"><img alt="许可证" src="https://img.shields.io/badge/license-MIT-b8863b?style=flat-square&labelColor=101f38"></a>
-  <a href="https://github.com/Tencent/WeKnora/stargazers"><img alt="Stars" src="https://img.shields.io/github/stars/Tencent/WeKnora?style=flat-square&labelColor=101f38&color=b8863b"></a>
-  <br/>
-  <a href="https://chatbot.weixin.qq.com"><img alt="微信对话开放平台" src="https://img.shields.io/badge/微信对话-开放平台-07c160?style=flat-square&labelColor=101f38&logo=wechat&logoColor=white"></a>
-  <a href="https://chromewebstore.google.com/detail/jpemjbopikggjlmikmclgbmkhhopjdgd"><img alt="Chrome 插件" src="https://img.shields.io/badge/Chrome-插件-4285f4?style=flat-square&labelColor=101f38&logo=googlechrome&logoColor=white"></a>
-  <a href="https://clawhub.ai/lyingbug/weknora"><img alt="ClawHub Skill" src="https://img.shields.io/badge/ClawHub-skill-ff6b35?style=flat-square&labelColor=101f38"></a>
-  <a href="https://www.npmjs.com/package/@wxg-prc-cpg/dsh-weknora"><img alt="npm @wxg-prc-cpg/dsh-weknora" src="https://img.shields.io/npm/v/@wxg-prc-cpg/dsh-weknora?style=flat-square&label=dsh-weknora&labelColor=101f38&color=cb3837&logo=npm&logoColor=white"></a>
-</p>
+**找到答案，让知识发挥作用。** KNOWVA ONE 是一个基于大模型的知识平台，提供文档理解、语义检索、智能体和知识 Wiki。
 
-<p align="center">
-  <a href="./README.md">English</a> · <b>简体中文</b> · <a href="./README_JA.md">日本語</a> · <a href="./README_KO.md">한국어</a>
-</p>
+<p><a href="./README.md">English</a> · <b>简体中文</b> · <a href="./README_JA.md">日本語</a> · <a href="./README_KO.md">한국어</a></p>
 
-<p align="center">
-  <a href="#项目介绍">项目介绍</a> ·
-  <a href="#快速开始">快速开始</a> ·
-  <a href="#最新更新">最新更新</a> ·
-  <a href="#功能概览">功能概览</a> ·
-  <a href="#客户端与生态">客户端与生态</a> ·
-  <a href="#文档">文档</a> ·
-  <a href="#开发指南">开发指南</a>
-</p>
-
-<p align="center">
-  <a href="https://trendshift.io/repositories/15289"><img src="https://trendshift.io/api/badge/repositories/15289" alt="Tencent/WeKnora | Trendshift" width="220" height="48"/></a>
-</p>
+> [!IMPORTANT]
+> **关于本项目。** KNOWVA ONE 是腾讯以 MIT 许可证开源的知识框架 [WeKnora](https://github.com/Tencent/WeKnora) 的更名衍生版本，基于上游 0.9.1 版本（提交 `3e7749a8d`）分叉，由 theprometheusorg 维护，与腾讯**无隶属或背书关系**。上游版权和许可声明原样保留在 [LICENSE](./LICENSE)、[THIRD_PARTY_NOTICES.md](./THIRD_PARTY_NOTICES.md) 和 [licenses/](./licenses) 中。分叉前的发布记录（`CHANGELOG.md`、`website-docs/07-releases/`）属于上游历史，仍使用 WeKnora 名称。指向 `weknora.weixin.qq.com` 的链接是**上游 WeKnora 文档**，内容仍适用于本代码库。产品和文档中的“WeKnora Cloud”是腾讯提供的第三方托管解析与模型服务。
+>
+> KNOWVA ONE 与独立的 Rust 知识内核 [KNOWVA](https://github.com/theprometheusorg/knowva) 分别开发，两者互不依赖。
 
 ## 项目介绍
 
-**[WeKnora（维娜拉）](https://weknora.weixin.qq.com)** 是一款开源的、基于大语言模型（LLM）的知识管理框架，面向企业级文档理解、语义检索与智能推理场景。它把团队分散的文档汇集起来，用于检索、推理，并随资料更新持续维护。
+**KNOWVA ONE** 是一款开源的、基于大语言模型（LLM）的知识管理框架，面向企业级文档理解、语义检索与智能推理场景。它把团队分散的文档汇集起来，用于检索、推理，并随资料更新持续维护。
 
 https://github.com/user-attachments/assets/de0e490a-e738-405e-bb3a-64b63edd7278
 
@@ -66,41 +37,15 @@ https://github.com/user-attachments/assets/de0e490a-e738-405e-bb3a-64b63edd7278
 
 ## 快速开始
 
-<table>
-  <tr>
-    <td width="33%" valign="top">
-      <img src="./website-docs/homepage/public/docs/_home/brands/wechat-dialog.png" width="28" height="28" alt=""><br/>
-      <sub>在线使用</sub><br/>
-      <b>微信对话开放平台</b><br/>
-      在线管理知识库，将问答服务接入公众号、小程序等微信场景。<br/><br/>
-      <a href="https://chatbot.weixin.qq.com/login">进入平台 →</a>
-    </td>
-    <td width="33%" valign="top">
-      <img src="./website-docs/homepage/public/docs/_home/brands/tencent-cloud.ico" width="28" height="28" alt=""><br/>
-      <sub>云端部署</sub><br/>
-      <b>腾讯云轻量应用服务器</b><br/>
-      通过应用模板部署 WeKnora，在自己的云服务器上运行。<br/><br/>
-      <a href="https://mc.tencent.com/s69nKCVz">前往腾讯云部署 →</a>
-    </td>
-    <td width="33%" valign="top">
-      <img src="./docs/images/readme/icons/server.svg" width="28" height="28" alt=""><br/>
-      <sub>自行部署</sub><br/>
-      <b>部署到自己的环境</b><br/>
-      使用 Docker 或 Kubernetes 部署，自行配置模型、存储和网络。<br/><br/>
-      <a href="#使用-docker-compose-部署">使用 Docker Compose 部署 ↓</a>
-    </td>
-  </tr>
-</table>
-
 ### 使用 Docker Compose 部署
 
 需要 [Docker](https://www.docker.com/)、[Docker Compose](https://docs.docker.com/compose/) 与 [Git](https://git-scm.com/)。
 
 ```bash
-git clone https://github.com/Tencent/WeKnora.git
-cd WeKnora
+git clone https://github.com/theprometheusorg/knowva-one.git
+cd knowva-one
 cp .env.example .env    # 按需编辑 .env，详见文件内注释
-docker compose pull     # 拉取最新镜像
+docker compose build    # 从源码构建镜像（KNOWVA ONE 镜像尚未发布）
 docker compose up -d    # 启动核心服务
 ```
 
@@ -138,8 +83,8 @@ docker compose down     # 停止服务
 若已有部署并下载了更新的 release：
 
 ```bash
-# 在 .env 中将 WEKNORA_VERSION 设为目标版本（如 v0.9.1），或保持 latest
-docker compose pull     # 拉取与 WEKNORA_VERSION 匹配的镜像
+# 在 .env 中将 KNOWVA_ONE_VERSION 设为目标版本（如 v0.9.1），或保持 latest
+docker compose pull     # 拉取与 KNOWVA_ONE_VERSION 匹配的镜像
 docker compose up -d    # 用新镜像重建容器
 ```
 
@@ -158,8 +103,8 @@ docker compose up -d    # 用新镜像重建容器
 全部部署形态、硬件要求与常见拓扑见[安装部署](https://weknora.weixin.qq.com/docs/01-getting-started/02-installation)。
 
 > [!WARNING]
-> WeKnora 已提供登录鉴权，但在生产环境部署时，我们强烈建议：
-> - 将 WeKnora 服务部署在内网 / 私有网络环境中，而非公网环境；
+> KNOWVA ONE 已提供登录鉴权，但在生产环境部署时，我们强烈建议：
+> - 将 KNOWVA ONE 服务部署在内网 / 私有网络环境中，而非公网环境；
 > - 避免将服务直接暴露在公网上，以防止重要信息泄露风险；
 > - 为部署环境配置适当的防火墙规则和访问控制；
 > - 定期更新到最新版本以获取安全补丁和改进。
@@ -177,7 +122,7 @@ docker compose up -d    # 用新镜像重建容器
 
 ### v0.9.0 <sub>· 2026-10-29 · [版本说明](https://weknora.weixin.qq.com/docs/07-releases/v0.9.0)</sub>
 
-- **[WeKnora 助手](https://weknora.weixin.qq.com/docs/07-releases/v0.9.0#assistant)**: 解答 WeKnora 的版本、功能和配置问题，结合当前页面，以你的身份创建智能体、设置定时任务、整理知识和调整配置。
+- **[KNOWVA ONE 助手](https://weknora.weixin.qq.com/docs/07-releases/v0.9.0#assistant)**: 解答 KNOWVA ONE 的版本、功能和配置问题，结合当前页面，以你的身份创建智能体、设置定时任务、整理知识和调整配置。
 - **[多智能体协作](https://weknora.weixin.qq.com/docs/07-releases/v0.9.0#collaboration)**: 将复杂任务分给多个智能体，追踪子任务进度并汇总结果。
 - **[自动化](https://weknora.weixin.qq.com/docs/07-releases/v0.9.0#automations)**: 支持一次性与周期计划，查看执行记录、结果和待审批通知。
 - **[执行权限与审批](https://weknora.weixin.qq.com/docs/07-releases/v0.9.0#permissions)**: 只读、修改前确认、自动执行三级权限，支持有范围的会话授权与自动化授权。
@@ -215,7 +160,7 @@ docker compose up -d    # 用新镜像重建容器
 - **空间技能目录**：从 ClawHub / SkillHub / git / zip 安装，按沙箱快照、实时进度、文件浏览/编辑、个人与空间环境变量。
 - **跨会话长期记忆**：profile / preference / fact / task / interest，自动抽取需确认，`search_memory`。
 - **解析与数据源**：进程内 anydoc Office 解析；GitLab 与腾讯 IMA 数据源；XMind 解析。
-- **生态**：官方 DeepSeek Harness 插件 `@wxg-prc-cpg/dsh-weknora`；LiteLLM；Exa 与 Metaso 网络搜索。
+- **生态**：官方 DeepSeek Harness 插件 `@wxg-prc-cpg/dsh-knowva-one`；LiteLLM；Exa 与 Metaso 网络搜索。
 - **对话**：对话产物、问题大纲与时间戳；上下文压缩与供应商 Prompt Cache 标记。
 - **安全**：OIDC JWKS 验签、可选复杂密码、文档自动打标签，以及大范围沙箱/安全加固。
 
@@ -226,12 +171,12 @@ docker compose up -d    # 用新镜像重建容器
 
 - **v0.7.2** —— 产品文档站；知识库文件夹树；分块编辑与版本历史；Wiki 页面版本历史；可直接加载的文件链接（`resource_urls=public`）；飞书云盘数据源；批量打标签；MCP Server 1.1（29 个工具）；AWS S3 默认凭据链。
 - **v0.7.1** —— 云之家 IM；火山引擎重排序；智谱 AI 网络搜索；平台级 API Key；知识库活动审计；FAQ 筛选、打标签与导出；Langfuse OTLP 追踪；一键导出 Markdown。
-- **v0.7.0** —— 权限范围 API Key 与 Principal 模型；任务队列面板与 Worker 池治理；每空间多实例存储；对话临时附件；`@Skill / @MCP` 提及；会话内 MCP OAuth；QQBot 与 Lark IM；Redis TLS；`weknora` CLI v0.10。
+- **v0.7.0** —— 权限范围 API Key 与 Principal 模型；任务队列面板与 Worker 池治理；每空间多实例存储；对话临时附件；`@Skill / @MCP` 提及；会话内 MCP OAuth；QQBot 与 Lark IM；Redis TLS；`knowva-one` CLI v0.10。
 - **v0.6.3** —— 网站嵌入 Widget 与发布集成中心（安全模式 Token 交换 + 限流）；对话体验全面革新（引用浮层、RAG 流水线进度、流式 Markdown）；文档多标签与批量重新解析；Wiki 文件夹与层级导航；RSS 数据源；MCP OAuth2；EPUB / MHTML 解析；Agent 模型就绪校验；模型调试器；会话来源筛选；工作区删除 UI。
-- **v0.6.2** —— 按批次解析配置（`process_config`）+ 上传确认对话框；文档重新解析（reparse）支持覆盖配置；`weknora` CLI v0.9（内置 Agent Skills、`session stop`、auth/profile 统一）；知识库框选多选；pgvector 1024 维 HNSW 索引；对话资源 Store 重构；仅保留 Langfuse 追踪（移除 Jaeger）。
-- **v0.6.1** —— 文档解析追踪时间线（Langfuse 风格 Span 树，逐阶段进度展示 + 解析中止）；OpenSearch 向量库驱动；YAML 声明式内置模型配置；系统管理员与统一平台设置 + 审计日志；新用户引导；设置页 UI 重构；`weknora` CLI v0.7 / v0.8（Agent 优先线协议、NDJSON、`--dry-run`）；OpenDataLoader 与 PaddleOCR-VL 解析引擎；MCP Server 多传输（stdio / SSE / HTTP）；按模型的思考模式配置；腾讯云 LKEAP 重排 + 原生 Gemini Embedding + MiniMax-M3。
-- **v0.6.0** —— 空间 RBAC（四级角色矩阵 `Owner` / `Admin` / `Contributor` / `Viewer` + 按 KB 归属 + 每空间审计日志）、空间成员管理与多工作区 UX、自助创建工作区；`weknora` CLI v0.4 正式版 + `mcp serve`；KB 检索跨向量库扇出；MCP / 数据源凭据 AES-256-GCM 加密 + docreader gRPC TLS + Token；新增智谱 Embedding 与华为云 OBS；服务端用户偏好；Go 1.26.0。详见[多租户与认证](https://weknora.weixin.qq.com/docs/03-features/01-tenant-auth)。
-- **v0.5.2** —— Wiki 入库支撑万级文档知识库（任务队列 + 死信队列）；MCP 工具人机审批；Anthropic / Apache Doris / 腾讯云 VectorDB / 金山云 KS3 / SearXNG 后端；自适应三层分块 + 实时调试面板；全局 ⌘K 命令面板；语雀连接器 + 微信小程序；`weknora` CLI 早期版本。
+- **v0.6.2** —— 按批次解析配置（`process_config`）+ 上传确认对话框；文档重新解析（reparse）支持覆盖配置；`knowva-one` CLI v0.9（内置 Agent Skills、`session stop`、auth/profile 统一）；知识库框选多选；pgvector 1024 维 HNSW 索引；对话资源 Store 重构；仅保留 Langfuse 追踪（移除 Jaeger）。
+- **v0.6.1** —— 文档解析追踪时间线（Langfuse 风格 Span 树，逐阶段进度展示 + 解析中止）；OpenSearch 向量库驱动；YAML 声明式内置模型配置；系统管理员与统一平台设置 + 审计日志；新用户引导；设置页 UI 重构；`knowva-one` CLI v0.7 / v0.8（Agent 优先线协议、NDJSON、`--dry-run`）；OpenDataLoader 与 PaddleOCR-VL 解析引擎；MCP Server 多传输（stdio / SSE / HTTP）；按模型的思考模式配置；腾讯云 LKEAP 重排 + 原生 Gemini Embedding + MiniMax-M3。
+- **v0.6.0** —— 空间 RBAC（四级角色矩阵 `Owner` / `Admin` / `Contributor` / `Viewer` + 按 KB 归属 + 每空间审计日志）、空间成员管理与多工作区 UX、自助创建工作区；`knowva-one` CLI v0.4 正式版 + `mcp serve`；KB 检索跨向量库扇出；MCP / 数据源凭据 AES-256-GCM 加密 + docreader gRPC TLS + Token；新增智谱 Embedding 与华为云 OBS；服务端用户偏好；Go 1.26.0。详见[多租户与认证](https://weknora.weixin.qq.com/docs/03-features/01-tenant-auth)。
+- **v0.5.2** —— Wiki 入库支撑万级文档知识库（任务队列 + 死信队列）；MCP 工具人机审批；Anthropic / Apache Doris / 腾讯云 VectorDB / 金山云 KS3 / SearXNG 后端；自适应三层分块 + 实时调试面板；全局 ⌘K 命令面板；语雀连接器 + 微信小程序；`knowva-one` CLI 早期版本。
 - **v0.5.1** —— 知识库批量管理；空间级 IM 频道总览；会话搜索 + 用户级置顶；模型 / 网页搜索 / MCP 统一卡片化设置；按 Agent LLM 调用超时；桌面端空间切换。
 - **v0.5.0** —— Wiki 模式正式版 —— Agent 从原始文档自治生成结构化、相互链接的 Markdown Wiki 页面及知识图谱；Wiki 浏览器 + 可视化图谱。
 - **v0.4.0** —— WeKnora Cloud（托管模型 + 解析）；Chrome 插件；ClawHub Skill；微信 IM；附件处理；Azure OpenAI / 阿里云 OSS；Notion 连接器；百度 + Ollama 网页搜索；VectorStore 管理。
@@ -320,7 +265,7 @@ docker compose up -d    # 用新镜像重建容器
 <a href="./docs/images/readme/architecture-cn-light.svg">
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="./docs/images/readme/architecture-cn-dark.svg">
-  <img src="./docs/images/readme/architecture-cn-light.svg" alt="WeKnora 架构：客户端与渠道接入 WeKnora 主服务，RAG 问答、Agent 推理与自动 Wiki 共享同一条知识处理流水线；主服务调用运行时服务，数据存放在 PostgreSQL、Redis 及可选存储中" width="100%">
+  <img src="./docs/images/readme/architecture-cn-light.svg" alt="KNOWVA ONE 架构：客户端与渠道接入 KNOWVA ONE 主服务，RAG 问答、Agent 推理与自动 Wiki 共享同一条知识处理流水线；主服务调用运行时服务，数据存放在 PostgreSQL、Redis 及可选存储中" width="100%">
 </picture>
 </a>
 
@@ -356,31 +301,31 @@ docker compose up -d    # 用新镜像重建容器
 
 | | 客户端 | 用途 |
 |:-:|--------|------|
-| <img src="./docs/images/readme/icons/terminal.svg" width="22" height="22" alt=""> | [**命令行 `weknora`**](./cli/README.md) | Agent 优先的命令行，覆盖完整 API，附带精选 MCP 工具面与内置 Agent Skills |
+| <img src="./docs/images/readme/icons/terminal.svg" width="22" height="22" alt=""> | [**命令行 `knowva-one`**](./cli/README.md) | Agent 优先的命令行，覆盖完整 API，附带精选 MCP 工具面与内置 Agent Skills |
 | <img src="./docs/images/readme/icons/plug.svg" width="22" height="22" alt=""> | [**内置 MCP Server**](https://weknora.weixin.qq.com/docs/03-features/08-mcp) | 通过 Streamable HTTP 把知识库开放给 Cursor、Claude 等 MCP 客户端；[`mcp-server/`](./mcp-server/MCP_CONFIG.md) 下的 Python 服务已弃用 |
 | <img src="./website-docs/homepage/public/docs/_home/brands/browserskill.png" width="22" height="22" alt=""> | [**本地浏览器（BrowserSkill）**](https://weknora.weixin.qq.com/docs/05-clients/09-local-browser) | 让智能体操作用户自己的 Chrome / Edge |
 | <img src="./website-docs/homepage/public/docs/_home/brands/chrome.svg" width="22" height="22" alt=""> | [**Chrome 插件**](https://chromewebstore.google.com/detail/jpemjbopikggjlmikmclgbmkhhopjdgd) | 在浏览器中选中文本、图片或整个页面，一键保存为知识条目，无需复制粘贴或手动上传文件 |
-| <img src="./docs/images/readme/icons/phone.svg" width="22" height="22" alt=""> | [**微信小程序**](./miniprogram/README.md) | 轻量移动端：配置 WeKnora API、选择知识库、导入 URL，并在微信内向知识库提问 |
-| <img src="./docs/images/readme/icons/skills.svg" width="22" height="22" alt=""> | [**ClawHub Skill**](https://clawhub.ai/lyingbug/weknora) | 发布在 ClawHub 上的 WeKnora 技能，通过 REST API 导入文档、混合检索与管理知识条目 |
-| <img src="./website-docs/homepage/public/docs/_home/brands/deepseek-color.svg" width="22" height="22" alt=""> | [**DeepSeek Harness 插件**](https://www.npmjs.com/package/@wxg-prc-cpg/dsh-weknora) | 让 `dsh` Agent 列出知识库、检索和读取文档而不修改知识库内容，也可以在 WeKnora 会话中提问 |
+| <img src="./docs/images/readme/icons/phone.svg" width="22" height="22" alt=""> | [**微信小程序**](./miniprogram/README.md) | 轻量移动端：配置 KNOWVA ONE API、选择知识库、导入 URL，并在微信内向知识库提问 |
+| <img src="./docs/images/readme/icons/skills.svg" width="22" height="22" alt=""> | [**ClawHub Skill**](https://clawhub.ai/lyingbug/weknora) | 发布在 ClawHub 上的 KNOWVA ONE 技能，通过 REST API 导入文档、混合检索与管理知识条目 |
+| <img src="./website-docs/homepage/public/docs/_home/brands/deepseek-color.svg" width="22" height="22" alt=""> | [**DeepSeek Harness 插件**](https://www.npmjs.com/package/@wxg-prc-cpg/dsh-knowva-one) | 让 `dsh` Agent 列出知识库、检索和读取文档而不修改知识库内容，也可以在 KNOWVA ONE 会话中提问 |
 | <img src="./docs/images/readme/icons/code.svg" width="22" height="22" alt=""> | [**网站嵌入 Widget**](https://weknora.weixin.qq.com/docs/03-features/13-embed-channel) | 将智能体发布到外部站点 |
 | <img src="./docs/images/readme/icons/braces.svg" width="22" height="22" alt=""> | [**Go SDK**](https://weknora.weixin.qq.com/docs/05-clients/03-go-sdk) | 知识库、文档、会话等资源的 CRUD 与 SSE 流式问答 |
-| <img src="./website-docs/homepage/public/docs/_home/brands/wechat-dialog.png" width="22" height="22" alt=""> | [**微信对话开放平台**](https://chatbot.weixin.qq.com) | 基于 WeKnora 的托管问答平台，上传知识即可在微信内发布问答服务，无需写代码 |
+| <img src="./website-docs/homepage/public/docs/_home/brands/wechat-dialog.png" width="22" height="22" alt=""> | [**微信对话开放平台**](https://chatbot.weixin.qq.com) | 基于 KNOWVA ONE 的托管问答平台，上传知识即可在微信内发布问答服务，无需写代码 |
 
 ### 命令行工具
 
-`weknora` 是官方命令行工具，可在终端或 AI Agent 中驱动 API。它**以 Agent 为先**：每条命令默认输出稳定的 JSON 信封（带类型化错误码并映射到退出码），`--format text` 则面向人类阅读。它还提供精选的 MCP 工具面（`weknora mcp serve`），并内置 Agent Skills。
+`knowva-one` 是官方命令行工具，可在终端或 AI Agent 中驱动 API。它**以 Agent 为先**：每条命令默认输出稳定的 JSON 信封（带类型化错误码并映射到退出码），`--format text` 则面向人类阅读。它还提供精选的 MCP 工具面（`knowva-one mcp serve`），并内置 Agent Skills。
 
 ```bash
-weknora profile add prod --host https://kb.example.com --use
-weknora auth login
-weknora kb list
-weknora link --kb my-knowledge-base    # 绑定当前目录
-weknora doc upload notes.md
-weknora chat "总结一下设计文档"
+knowva-one profile add prod --host https://kb.example.com --use
+knowva-one auth login
+knowva-one kb list
+knowva-one link --kb my-knowledge-base    # 绑定当前目录
+knowva-one doc upload notes.md
+knowva-one chat "总结一下设计文档"
 ```
 
-在无界面 / CI 场景下，设置 `WEKNORA_API_KEY` 与 `WEKNORA_HOST` 即可跳过 `auth login`，不会有凭据写入磁盘。安装与 5 分钟上手见 [`cli/README.md`](./cli/README.md)，AI Agent 依赖的操作约定见 [`cli/AGENTS.md`](./cli/AGENTS.md)。
+在无界面 / CI 场景下，设置 `KNOWVA_ONE_API_KEY` 与 `KNOWVA_ONE_HOST` 即可跳过 `auth login`，不会有凭据写入磁盘。安装与 5 分钟上手见 [`cli/README.md`](./cli/README.md)，AI Agent 依赖的操作约定见 [`cli/AGENTS.md`](./cli/AGENTS.md)。
 
 ## 文档
 
@@ -416,7 +361,7 @@ make dev-frontend   # 启动前端（新终端）
 
 ## 贡献指南
 
-欢迎通过 [Issue](https://github.com/Tencent/WeKnora/issues) 反馈问题或提交 Pull Request。
+欢迎通过 [Issue](https://github.com/theprometheusorg/knowva-one/issues) 反馈问题或提交 Pull Request。
 
 - **流程：** Fork → 新建分支 → 提交更改 → 创建 PR
 - **规范：** 使用 `gofmt` 格式化代码，遵循 [Conventional Commits](https://www.conventionalcommits.org/) 提交（`feat:` / `fix:` / `docs:` / `test:` / `refactor:`）
@@ -453,8 +398,13 @@ make test
 
 感谢所有贡献者：
 
-[![Contributors](https://contrib.rocks/image?repo=Tencent/WeKnora)](https://github.com/Tencent/WeKnora/graphs/contributors)
+[![Contributors](https://contrib.rocks/image?repo=theprometheusorg/knowva-one)](https://github.com/theprometheusorg/knowva-one/graphs/contributors)
 
 ## 许可证
 
-本项目基于 [MIT](./LICENSE) 协议发布。你可以自由使用、修改和分发本项目代码，但需保留原始版权声明。
+KNOWVA ONE 采用 [MIT 许可证](./LICENSE)，与上游 WeKnora 相同：
+
+- 原始作品：Copyright (C) 2026 Tencent。WeKnora 以 MIT 许可证发布，[LICENSE](./LICENSE) 和 [THIRD_PARTY_NOTICES.md](./THIRD_PARTY_NOTICES.md) 中列出的第三方组件除外。
+- 本仓库中的修改（KNOWVA ONE 更名及后续变更）由 KNOWVA ONE 贡献者完成，同样以 MIT 许可证发布。
+
+在软件的所有副本或主要部分中请保留上述声明。

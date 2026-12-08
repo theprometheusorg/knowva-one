@@ -1,8 +1,8 @@
 # Claw Skill
 
-Claw Skill 为 OpenClaw 生态中的智能体提供 WeKnora 接入能力，通过 REST API 上传文档、导入网页和执行跨库检索。
+Claw Skill 为 OpenClaw 生态中的智能体提供 KNOWVA ONE 接入能力，通过 REST API 上传文档、导入网页和执行跨库检索。
 
-技能托管在 ClawHub，包名为 [`@lyingbug/weknora`](https://clawhub.ai/lyingbug/weknora)，许可证为 MIT-0。调用能力与权限由所连接的 WeKnora API 决定。
+技能托管在 ClawHub，包名为 [`@lyingbug/weknora`](https://clawhub.ai/lyingbug/weknora)，许可证为 MIT-0。调用能力与权限由所连接的 KNOWVA ONE API 决定。
 
 ## 主要功能 {#能做什么}
 
@@ -22,11 +22,11 @@ Claw Skill 为 OpenClaw 生态中的智能体提供 WeKnora 接入能力，通�
 2. **设置环境变量**：在终端或 `~/.zshrc` / `~/.bashrc` 里设置
 
    ```bash
-   export WEKNORA_BASE_URL=https://your-weknora.example.com/api/v1
-   export WEKNORA_API_KEY=sk-xxxxx
+   export KNOWVA_ONE_BASE_URL=https://your-knowva-one.example.com/api/v1
+   export KNOWVA_ONE_API_KEY=sk-xxxxx
    ```
 
-   `WEKNORA_BASE_URL` 需要包含 `/api/v1`，引导页的示例已填入当前实例地址。
+   `KNOWVA_ONE_BASE_URL` 需要包含 `/api/v1`，引导页的示例已填入当前实例地址。
 
 3. **安装 Skill**：在装好 OpenClaw CLI 的环境里执行下面的命令，或到 ClawHub 页面按指引安装；
 
@@ -44,7 +44,7 @@ Claw Skill 和 MCP Server 均可供外部智能体调用，选择取决于客户
 | --- | --- | --- |
 | 面向 | OpenClaw / ClawHub 生态的 Agent | 支持 MCP 协议的客户端（Claude Desktop、Cursor、Claude Code、VS Code Copilot 等） |
 | 安装 | ClawHub 安装 Skill | 无需额外部署：在「设置 → 发布集成 → MCP Server」创建端点，客户端连接 `/mcp/<endpoint_id>` |
-| 认证 | 空间 API Key（`WEKNORA_API_KEY`） | 每个端点独立令牌，可轮换、停用 |
+| 认证 | 空间 API Key（`KNOWVA_ONE_API_KEY`） | 每个端点独立令牌，可轮换、停用 |
 | 传输 | 直接调 REST | Streamable HTTP；无法使用原生 HTTP/Bearer 时，可用 `mcp-remote@0.15.1` 作为 STDIO 备用配置 |
 | 能力范围 | 导入、检索、浏览（5 类） | 按端点勾选：检索与阅读、问答（端点默认 Agent）、Wiki、写入；可限定知识库范围 |
 | 文档 | 本篇 | [MCP 集成](../03-features/08-mcp.md) |
