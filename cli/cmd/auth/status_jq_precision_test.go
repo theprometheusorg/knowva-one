@@ -6,10 +6,10 @@ import (
 	"net/http/httptest"
 	"testing"
 
-	"github.com/Tencent/WeKnora/cli/internal/cmdutil"
-	"github.com/Tencent/WeKnora/cli/internal/config"
-	"github.com/Tencent/WeKnora/cli/internal/iostreams"
-	sdk "github.com/Tencent/WeKnora/client"
+	"github.com/theprometheusorg/knowva-one/cli/internal/cmdutil"
+	"github.com/theprometheusorg/knowva-one/cli/internal/config"
+	"github.com/theprometheusorg/knowva-one/cli/internal/iostreams"
+	sdk "github.com/theprometheusorg/knowva-one/client"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 )

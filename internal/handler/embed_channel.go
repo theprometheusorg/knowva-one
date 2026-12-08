@@ -11,16 +11,16 @@ import (
 	"strconv"
 	"strings"
 
-	"github.com/Tencent/WeKnora/internal/application/service"
-	"github.com/Tencent/WeKnora/internal/embedpolicy"
-	apperrors "github.com/Tencent/WeKnora/internal/errors"
-	"github.com/Tencent/WeKnora/internal/handler/session"
-	"github.com/Tencent/WeKnora/internal/logger"
-	"github.com/Tencent/WeKnora/internal/middleware"
-	"github.com/Tencent/WeKnora/internal/storageurl"
-	"github.com/Tencent/WeKnora/internal/types"
-	"github.com/Tencent/WeKnora/internal/types/interfaces"
-	secutils "github.com/Tencent/WeKnora/internal/utils"
+	"github.com/theprometheusorg/knowva-one/internal/application/service"
+	"github.com/theprometheusorg/knowva-one/internal/embedpolicy"
+	apperrors "github.com/theprometheusorg/knowva-one/internal/errors"
+	"github.com/theprometheusorg/knowva-one/internal/handler/session"
+	"github.com/theprometheusorg/knowva-one/internal/logger"
+	"github.com/theprometheusorg/knowva-one/internal/middleware"
+	"github.com/theprometheusorg/knowva-one/internal/storageurl"
+	"github.com/theprometheusorg/knowva-one/internal/types"
+	"github.com/theprometheusorg/knowva-one/internal/types/interfaces"
+	secutils "github.com/theprometheusorg/knowva-one/internal/utils"
 	"github.com/gin-gonic/gin"
 	"github.com/redis/go-redis/v9"
 )
@@ -922,7 +922,7 @@ func (h *EmbedChannelHandler) ensureEmbedSession(c *gin.Context) error {
 		}
 	}
 	c.Set(types.PrincipalContextKey.String(), principal)
-	// Embed visitors are not WeKnora accounts, so every delegated handler must
+	// Embed visitors are not KNOWVA ONE accounts, so every delegated handler must
 	// keep returning `resource://` handles: their images stay behind the
 	// channel-scoped /embed/:channel_id/files proxy instead of being handed out
 	// as shareable, credential-free URLs. Pinning it here covers both the

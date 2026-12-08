@@ -11,10 +11,10 @@ import (
 	"testing"
 	"time"
 
-	"github.com/Tencent/WeKnora/cli/cmd"
-	"github.com/Tencent/WeKnora/cli/internal/cmdutil"
-	"github.com/Tencent/WeKnora/cli/internal/iostreams"
-	sdk "github.com/Tencent/WeKnora/client"
+	"github.com/theprometheusorg/knowva-one/cli/cmd"
+	"github.com/theprometheusorg/knowva-one/cli/internal/cmdutil"
+	"github.com/theprometheusorg/knowva-one/cli/internal/iostreams"
+	sdk "github.com/theprometheusorg/knowva-one/client"
 )
 
 func TestChunkList_HasMoreReportsActualLimitTruncation(t *testing.T) {
@@ -58,7 +58,7 @@ func TestChunkList_HasMoreReportsActualLimitTruncation(t *testing.T) {
 	}
 	for _, tc := range cases {
 		t.Run(tc.name, func(t *testing.T) {
-			t.Setenv("WEKNORA_PROFILE", "")
+			t.Setenv("KNOWVA_ONE_PROFILE", "")
 			out, _ := iostreams.SetForTest(t)
 			var requests atomic.Int32
 			server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {

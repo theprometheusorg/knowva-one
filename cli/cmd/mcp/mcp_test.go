@@ -12,8 +12,8 @@ import (
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 
-	"github.com/Tencent/WeKnora/cli/internal/cmdutil"
-	sdk "github.com/Tencent/WeKnora/client"
+	"github.com/theprometheusorg/knowva-one/cli/internal/cmdutil"
+	sdk "github.com/theprometheusorg/knowva-one/client"
 )
 
 // newTestCmd builds the mcp tree with the given factory and silences
@@ -134,16 +134,16 @@ func TestServe_AgentHelp(t *testing.T) {
 	require.True(t, ok, "serve must carry an AgentHelp blob (root coverage test enforces this for leaves)")
 	assert.Contains(t, ah.UsedFor, "MCP")
 	assert.Contains(t, ah.Output, "JSON-RPC")
-	assert.Contains(t, ah.Examples, "weknora mcp serve")
+	assert.Contains(t, ah.Examples, "knowva-one mcp serve")
 	require.Len(t, ah.Warnings, 2)
 	assert.Contains(t, ah.Warnings[0], "long-running")
 	assert.Contains(t, ah.Warnings[1], "auth.unauthenticated")
 }
 
 func TestServe_AgentHelpJSON(t *testing.T) {
-	// The WEKNORA_AGENT_HELP=1 path renders the blob as JSON on stdout
+	// The KNOWVA_ONE_AGENT_HELP=1 path renders the blob as JSON on stdout
 	// instead of human help text; decode it the way an agent would.
-	t.Setenv("WEKNORA_AGENT_HELP", "1")
+	t.Setenv("KNOWVA_ONE_AGENT_HELP", "1")
 	serve := NewCmd(cmdutil.New()).Commands()[0]
 	var buf bytes.Buffer
 	serve.SetOut(&buf)
@@ -159,7 +159,7 @@ func TestServe_AgentHelpJSON(t *testing.T) {
 	require.NoError(t, json.Unmarshal(buf.Bytes(), &ah), "agent help must be valid JSON, got: %q", buf.String())
 	assert.NotEmpty(t, ah.UsedFor)
 	assert.NotEmpty(t, ah.Output)
-	assert.Contains(t, ah.Examples, "weknora mcp serve")
+	assert.Contains(t, ah.Examples, "knowva-one mcp serve")
 	assert.NotEmpty(t, ah.Warnings)
 }
 
@@ -167,7 +167,7 @@ func TestServe_HumanHelpShowsWarnings(t *testing.T) {
 	// Without the env toggle, the same warnings render as an "AI agents:"
 	// block appended to human help; the two channels share one source
 	// list, so this pins that they cannot drift.
-	t.Setenv("WEKNORA_AGENT_HELP", "")
+	t.Setenv("KNOWVA_ONE_AGENT_HELP", "")
 	serve := NewCmd(cmdutil.New()).Commands()[0]
 	var buf bytes.Buffer
 	serve.SetOut(&buf)
@@ -185,7 +185,7 @@ func TestServe_LongDocumentsRegistration(t *testing.T) {
 	serve := NewCmd(cmdutil.New()).Commands()[0]
 
 	assert.Contains(t, serve.Long, "mcpServers")
-	assert.Contains(t, serve.Long, `"command": "weknora"`)
+	assert.Contains(t, serve.Long, `"command": "knowva-one"`)
 	assert.Contains(t, serve.Long, `"mcp", "serve"`)
 	assert.Contains(t, serve.Long, "auth.unauthenticated")
 }

@@ -9,14 +9,14 @@ import (
 	"strings"
 	"time"
 
-	"github.com/Tencent/WeKnora/internal/agent"
-	"github.com/Tencent/WeKnora/internal/agent/compaction"
-	agenttoken "github.com/Tencent/WeKnora/internal/agent/token"
-	agenttools "github.com/Tencent/WeKnora/internal/agent/tools"
-	"github.com/Tencent/WeKnora/internal/logger"
-	"github.com/Tencent/WeKnora/internal/models/chat"
-	"github.com/Tencent/WeKnora/internal/types"
-	"github.com/Tencent/WeKnora/internal/types/interfaces"
+	"github.com/theprometheusorg/knowva-one/internal/agent"
+	"github.com/theprometheusorg/knowva-one/internal/agent/compaction"
+	agenttoken "github.com/theprometheusorg/knowva-one/internal/agent/token"
+	agenttools "github.com/theprometheusorg/knowva-one/internal/agent/tools"
+	"github.com/theprometheusorg/knowva-one/internal/logger"
+	"github.com/theprometheusorg/knowva-one/internal/models/chat"
+	"github.com/theprometheusorg/knowva-one/internal/types"
+	"github.com/theprometheusorg/knowva-one/internal/types/interfaces"
 )
 
 // agentHistoryPageSize is how many rows one backwards page reads. A turn is

@@ -9,7 +9,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/Tencent/WeKnora/internal/types"
+	"github.com/theprometheusorg/knowva-one/internal/types"
 	"github.com/google/uuid"
 	"github.com/stretchr/testify/require"
 	"gorm.io/driver/postgres"
@@ -18,9 +18,9 @@ import (
 
 func finalizeAttemptPostgresDB(t *testing.T) (*gorm.DB, string) {
 	t.Helper()
-	dsn := os.Getenv("WEKNORA_REPOSITORY_TEST_POSTGRES_DSN")
+	dsn := os.Getenv("KNOWVA_ONE_REPOSITORY_TEST_POSTGRES_DSN")
 	if dsn == "" {
-		t.Skip("set WEKNORA_REPOSITORY_TEST_POSTGRES_DSN for PostgreSQL finalizer tests")
+		t.Skip("set KNOWVA_ONE_REPOSITORY_TEST_POSTGRES_DSN for PostgreSQL finalizer tests")
 	}
 	admin, err := gorm.Open(postgres.Open(dsn), &gorm.Config{})
 	require.NoError(t, err)

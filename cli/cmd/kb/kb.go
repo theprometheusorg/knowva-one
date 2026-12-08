@@ -1,16 +1,16 @@
-// Package kb holds the `weknora kb` command tree: list / view / create /
+// Package kb holds the `knowva-one kb` command tree: list / view / create /
 // update / delete / pin / unpin. Verb set follows common CRUD vocabulary
 // (list/view/create/update/delete) plus pin/unpin. Bulk content deletion
-// is exposed via `weknora doc delete --all --kb=<id>`.
+// is exposed via `knowva-one doc delete --all --kb=<id>`.
 package kb
 
 import (
 	"github.com/spf13/cobra"
 
-	"github.com/Tencent/WeKnora/cli/internal/cmdutil"
+	"github.com/theprometheusorg/knowva-one/cli/internal/cmdutil"
 )
 
-// NewCmd builds the `weknora kb` parent command.
+// NewCmd builds the `knowva-one kb` parent command.
 func NewCmd(f *cmdutil.Factory) *cobra.Command {
 	cmd := &cobra.Command{
 		Use:   "kb",

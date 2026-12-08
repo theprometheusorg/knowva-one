@@ -36,15 +36,15 @@ import (
 	"github.com/google/uuid"
 	"golang.org/x/sync/singleflight"
 
-	"github.com/Tencent/WeKnora/internal/application/repository"
-	apperrors "github.com/Tencent/WeKnora/internal/errors"
-	"github.com/Tencent/WeKnora/internal/logger"
-	"github.com/Tencent/WeKnora/internal/sandbox"
-	"github.com/Tencent/WeKnora/internal/sandbox/admission"
-	"github.com/Tencent/WeKnora/internal/sandbox/allocation"
-	"github.com/Tencent/WeKnora/internal/types"
-	"github.com/Tencent/WeKnora/internal/types/interfaces"
-	"github.com/Tencent/WeKnora/internal/utils"
+	"github.com/theprometheusorg/knowva-one/internal/application/repository"
+	apperrors "github.com/theprometheusorg/knowva-one/internal/errors"
+	"github.com/theprometheusorg/knowva-one/internal/logger"
+	"github.com/theprometheusorg/knowva-one/internal/sandbox"
+	"github.com/theprometheusorg/knowva-one/internal/sandbox/admission"
+	"github.com/theprometheusorg/knowva-one/internal/sandbox/allocation"
+	"github.com/theprometheusorg/knowva-one/internal/types"
+	"github.com/theprometheusorg/knowva-one/internal/types/interfaces"
+	"github.com/theprometheusorg/knowva-one/internal/utils"
 )
 
 const sandboxConfigCleanupTimeout = 20 * time.Second
@@ -189,7 +189,7 @@ var ErrNamedSandboxBackendUnsupported = stderrors.New(
 
 // ErrSkillSnapshotBlocksTemplateChange is returned when this config already
 // has a skill snapshot and the caller tries to retarget its connection, DNS,
-// or spawn template, or to rebuild the cluster's WeKnora template. Sessions
+// or spawn template, or to rebuild the cluster's KNOWVA ONE template. Sessions
 // boot the snapshot, so those edits would not reach them. The way out is a
 // second config.
 var ErrSkillSnapshotBlocksTemplateChange = stderrors.New(
@@ -716,7 +716,7 @@ func (s *TenantSandboxConfigService) Get(
 }
 
 // QueryTemplates reads the provider's template catalog and, when asked,
-// installs the published WeKnora CLI and desktop images if that cluster has
+// installs the published KNOWVA ONE CLI and desktop images if that cluster has
 // none. Credentials come from the workspace connection, not env vars.
 func (s *TenantSandboxConfigService) QueryTemplates(
 	ctx context.Context, tenantID uint64, in SandboxTemplateQueryInput,
@@ -1133,7 +1133,7 @@ func setSpawnTemplateID(cfg *types.TenantSandboxConfig, id string) {
 	}
 }
 
-// pickStandardTemplate returns the WeKnora template the UI should preselect, or
+// pickStandardTemplate returns the KNOWVA ONE template the UI should preselect, or
 // nil when the cluster has none that could ever spawn a sandbox. A failed build
 // is skipped so the caller can reprovision instead of offering it.
 func pickStandardTemplate(items []sandbox.RemoteTemplate) *sandbox.RemoteTemplate {

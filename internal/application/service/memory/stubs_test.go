@@ -9,10 +9,10 @@ import (
 	"sync"
 	"time"
 
-	"github.com/Tencent/WeKnora/internal/models/chat"
-	"github.com/Tencent/WeKnora/internal/models/embedding"
-	"github.com/Tencent/WeKnora/internal/types"
-	"github.com/Tencent/WeKnora/internal/types/interfaces"
+	"github.com/theprometheusorg/knowva-one/internal/models/chat"
+	"github.com/theprometheusorg/knowva-one/internal/models/embedding"
+	"github.com/theprometheusorg/knowva-one/internal/types"
+	"github.com/theprometheusorg/knowva-one/internal/types/interfaces"
 	"github.com/hibiken/asynq"
 )
 

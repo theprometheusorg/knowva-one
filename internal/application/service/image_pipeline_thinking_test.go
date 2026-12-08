@@ -5,8 +5,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/Tencent/WeKnora/internal/models/vlm"
-	"github.com/Tencent/WeKnora/internal/types"
+	"github.com/theprometheusorg/knowva-one/internal/models/vlm"
+	"github.com/theprometheusorg/knowva-one/internal/types"
 )
 
 // thinkingCall is one model request made by a pipeline, with the thinking

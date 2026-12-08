@@ -5,9 +5,9 @@ import (
 	"encoding/json"
 	"testing"
 
-	"github.com/Tencent/WeKnora/internal/agent/tools"
-	"github.com/Tencent/WeKnora/internal/sandbox"
-	"github.com/Tencent/WeKnora/internal/types"
+	"github.com/theprometheusorg/knowva-one/internal/agent/tools"
+	"github.com/theprometheusorg/knowva-one/internal/sandbox"
+	"github.com/theprometheusorg/knowva-one/internal/types"
 	"github.com/stretchr/testify/require"
 )
 

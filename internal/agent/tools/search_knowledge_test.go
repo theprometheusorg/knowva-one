@@ -9,8 +9,8 @@ import (
 	"testing"
 	"unicode/utf8"
 
-	"github.com/Tencent/WeKnora/internal/config"
-	"github.com/Tencent/WeKnora/internal/types"
+	"github.com/theprometheusorg/knowva-one/internal/config"
+	"github.com/theprometheusorg/knowva-one/internal/types"
 )
 
 func TestNormalizeSearchMode(t *testing.T) {

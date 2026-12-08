@@ -8,7 +8,7 @@ import (
 	"path/filepath"
 	"testing"
 
-	"github.com/Tencent/WeKnora/internal/types"
+	"github.com/theprometheusorg/knowva-one/internal/types"
 	"github.com/stretchr/testify/require"
 )
 
@@ -64,7 +64,7 @@ func TestMaterializeKnowledgeFileStopsAfterCancellation(t *testing.T) {
 				maxReads = 0
 			}
 			require.LessOrEqual(t, reader.reads, maxReads)
-			matches, err := filepath.Glob(filepath.Join(dir, "weknora-data-analysis-*"))
+			matches, err := filepath.Glob(filepath.Join(dir, "knowva-one-data-analysis-*"))
 			require.NoError(t, err)
 			require.Empty(t, matches)
 		})

@@ -7,10 +7,10 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/Tencent/WeKnora/internal/config"
-	"github.com/Tencent/WeKnora/internal/models/rerank"
-	"github.com/Tencent/WeKnora/internal/reranking"
-	"github.com/Tencent/WeKnora/internal/types"
+	"github.com/theprometheusorg/knowva-one/internal/config"
+	"github.com/theprometheusorg/knowva-one/internal/models/rerank"
+	"github.com/theprometheusorg/knowva-one/internal/reranking"
+	"github.com/theprometheusorg/knowva-one/internal/types"
 )
 
 // stubReranker returns canned scores (or an error) without any network call.

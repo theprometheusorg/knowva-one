@@ -3,8 +3,8 @@ package session
 import (
 	"testing"
 
-	"github.com/Tencent/WeKnora/internal/stream"
-	"github.com/Tencent/WeKnora/internal/types"
+	"github.com/theprometheusorg/knowva-one/internal/stream"
+	"github.com/theprometheusorg/knowva-one/internal/types"
 	"github.com/stretchr/testify/require"
 )
 

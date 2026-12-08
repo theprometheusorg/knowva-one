@@ -5,10 +5,10 @@
 # only reads the page URL and never waits.
 set -u
 umask 077
-LIB="${WK_BROWSER_LIB_DIR:-/usr/local/lib/weknora}"
+LIB="${WK_BROWSER_LIB_DIR:-/usr/local/lib/knowva-one}"
 NODE="${WK_NODE:-/usr/local/bin/node}"
 if [ "${1:-}" != "--probe" ]; then
-  root="${WEKNORA_BROWSER_ROOT:-}"
+  root="${KNOWVA_ONE_BROWSER_ROOT:-}"
   if [ -z "$root" ]; then
     echo '{"error":"no_browser"}'
     exit 0

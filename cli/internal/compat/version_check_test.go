@@ -5,8 +5,8 @@ import (
 	"errors"
 	"testing"
 
-	"github.com/Tencent/WeKnora/cli/internal/compat"
-	sdk "github.com/Tencent/WeKnora/client"
+	"github.com/theprometheusorg/knowva-one/cli/internal/compat"
+	sdk "github.com/theprometheusorg/knowva-one/client"
 )
 
 type fakeProbeClient struct {

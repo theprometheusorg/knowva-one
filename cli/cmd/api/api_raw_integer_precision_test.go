@@ -9,11 +9,11 @@ import (
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 
-	"github.com/Tencent/WeKnora/cli/internal/cmdutil"
-	"github.com/Tencent/WeKnora/cli/internal/iostreams"
+	"github.com/theprometheusorg/knowva-one/cli/internal/cmdutil"
+	"github.com/theprometheusorg/knowva-one/cli/internal/iostreams"
 )
 
-// TestAPI_RawBodyPreservesLargeIntegers pins the raw-passthrough path (`weknora
+// TestAPI_RawBodyPreservesLargeIntegers pins the raw-passthrough path (`knowva-one
 // api`) to the server's exact integer values. The body is decoded into `any`
 // before it is re-serialized into the envelope, so decoding without
 // json.Decoder.UseNumber() silently rounds integers above 2^53 through float64

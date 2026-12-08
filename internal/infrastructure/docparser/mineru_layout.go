@@ -11,8 +11,8 @@ import (
 	"sort"
 	"strings"
 
-	"github.com/Tencent/WeKnora/internal/sourceloc"
-	"github.com/Tencent/WeKnora/internal/types"
+	"github.com/theprometheusorg/knowva-one/internal/sourceloc"
+	"github.com/theprometheusorg/knowva-one/internal/types"
 )
 
 // minerUBBoxScale is the coordinate range of content_list bounding boxes:

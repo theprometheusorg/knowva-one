@@ -12,10 +12,10 @@ import (
 	"unicode"
 	"unicode/utf8"
 
-	"github.com/Tencent/WeKnora/internal/common"
-	"github.com/Tencent/WeKnora/internal/datasource"
-	"github.com/Tencent/WeKnora/internal/logger"
-	"github.com/Tencent/WeKnora/internal/types"
+	"github.com/theprometheusorg/knowva-one/internal/common"
+	"github.com/theprometheusorg/knowva-one/internal/datasource"
+	"github.com/theprometheusorg/knowva-one/internal/logger"
+	"github.com/theprometheusorg/knowva-one/internal/types"
 )
 
 const (
@@ -24,7 +24,7 @@ const (
 )
 
 // mediaExtensions are the file types this connector deliberately never
-// downloads: media carries no text WeKnora could index.
+// downloads: media carries no text KNOWVA ONE could index.
 var mediaExtensions = map[string]struct{}{
 	"mp4": {}, "mov": {}, "avi": {}, "mkv": {}, "flv": {}, "wmv": {}, "m4v": {}, "webm": {},
 	"mp3": {}, "wav": {}, "m4a": {}, "aac": {}, "flac": {},
@@ -1382,7 +1382,7 @@ func warnUnknownBlockTypes(ctx context.Context, document node, rendered renderRe
 
 // readDocument turns one supported wiki node into a FetchedItem. Native adoc
 // documents are rendered from their blocks, and uploaded files are transferred
-// byte-for-byte so WeKnora's own parsers can read them. folders is the source
+// byte-for-byte so KNOWVA ONE's own parsers can read them. folders is the source
 // folder hierarchy to encode in the item's FileName, or nil to keep the
 // historical flat name.
 func readDocument(

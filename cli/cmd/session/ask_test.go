@@ -8,10 +8,10 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/Tencent/WeKnora/cli/internal/cmdutil"
-	"github.com/Tencent/WeKnora/cli/internal/iostreams"
-	"github.com/Tencent/WeKnora/cli/internal/sse"
-	sdk "github.com/Tencent/WeKnora/client"
+	"github.com/theprometheusorg/knowva-one/cli/internal/cmdutil"
+	"github.com/theprometheusorg/knowva-one/cli/internal/iostreams"
+	"github.com/theprometheusorg/knowva-one/cli/internal/sse"
+	sdk "github.com/theprometheusorg/knowva-one/client"
 )
 
 // scriptedAskSvc serves a canned stream of agent events to runAsk.

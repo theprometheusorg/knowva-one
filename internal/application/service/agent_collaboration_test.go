@@ -9,12 +9,12 @@ import (
 	"testing"
 	"time"
 
-	"github.com/Tencent/WeKnora/internal/agent"
-	"github.com/Tencent/WeKnora/internal/agent/collaboration"
-	"github.com/Tencent/WeKnora/internal/agent/tools"
-	"github.com/Tencent/WeKnora/internal/event"
-	"github.com/Tencent/WeKnora/internal/types"
-	"github.com/Tencent/WeKnora/internal/types/interfaces"
+	"github.com/theprometheusorg/knowva-one/internal/agent"
+	"github.com/theprometheusorg/knowva-one/internal/agent/collaboration"
+	"github.com/theprometheusorg/knowva-one/internal/agent/tools"
+	"github.com/theprometheusorg/knowva-one/internal/event"
+	"github.com/theprometheusorg/knowva-one/internal/types"
+	"github.com/theprometheusorg/knowva-one/internal/types/interfaces"
 	"github.com/google/uuid"
 	"github.com/stretchr/testify/require"
 	"gorm.io/driver/sqlite"
@@ -140,12 +140,12 @@ func TestCollaborationRegistrationOnlyOffersRootSixAndChildMessage(t *testing.T)
 		cfg  *types.AgentConfig
 		want int
 	}{
-		{"assistant", &types.AgentConfig{OperationsAgentID: types.BuiltinWeKnoraAssistantID}, 6},
+		{"assistant", &types.AgentConfig{OperationsAgentID: types.BuiltinKnowvaOneAssistantID}, 6},
 		{"ordinary", &types.AgentConfig{}, 6},
 		{
 			"shared",
 			&types.AgentConfig{
-				OperationsAgentID:   types.BuiltinWeKnoraAssistantID,
+				OperationsAgentID:   types.BuiltinKnowvaOneAssistantID,
 				SharedAgentReadOnly: true,
 			},
 			0,

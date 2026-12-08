@@ -5,8 +5,8 @@ import (
 	"fmt"
 	"strconv"
 
-	"github.com/Tencent/WeKnora/internal/im"
-	"github.com/Tencent/WeKnora/internal/logger"
+	"github.com/theprometheusorg/knowva-one/internal/im"
+	"github.com/theprometheusorg/knowva-one/internal/logger"
 )
 
 // NewFactory returns an im.AdapterFactory for Yunzhijia channels.

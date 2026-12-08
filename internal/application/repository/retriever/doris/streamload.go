@@ -11,9 +11,9 @@ import (
 	"net/url"
 	"strings"
 
-	"github.com/Tencent/WeKnora/internal/common"
-	"github.com/Tencent/WeKnora/internal/logger"
-	secutils "github.com/Tencent/WeKnora/internal/utils"
+	"github.com/theprometheusorg/knowva-one/internal/common"
+	"github.com/theprometheusorg/knowva-one/internal/logger"
+	secutils "github.com/theprometheusorg/knowva-one/internal/utils"
 )
 
 // Stream Load 相关常量。

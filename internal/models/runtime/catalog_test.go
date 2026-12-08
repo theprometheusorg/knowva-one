@@ -6,12 +6,12 @@ import (
 	"net/http"
 	"testing"
 
-	"github.com/Tencent/WeKnora/internal/models"
-	"github.com/Tencent/WeKnora/internal/models/api"
-	"github.com/Tencent/WeKnora/internal/models/providers"
-	modelruntime "github.com/Tencent/WeKnora/internal/models/runtime"
-	"github.com/Tencent/WeKnora/internal/types"
-	"github.com/Tencent/WeKnora/internal/utils"
+	"github.com/theprometheusorg/knowva-one/internal/models"
+	"github.com/theprometheusorg/knowva-one/internal/models/api"
+	"github.com/theprometheusorg/knowva-one/internal/models/providers"
+	modelruntime "github.com/theprometheusorg/knowva-one/internal/models/runtime"
+	"github.com/theprometheusorg/knowva-one/internal/types"
+	"github.com/theprometheusorg/knowva-one/internal/utils"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 )

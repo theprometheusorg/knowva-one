@@ -9,13 +9,13 @@ import (
 	"sync"
 	"time"
 
-	"github.com/Tencent/WeKnora/internal/agent/hitl"
-	"github.com/Tencent/WeKnora/internal/agent/policy"
-	"github.com/Tencent/WeKnora/internal/automation"
-	apperrors "github.com/Tencent/WeKnora/internal/errors"
-	"github.com/Tencent/WeKnora/internal/event"
-	"github.com/Tencent/WeKnora/internal/types"
-	"github.com/Tencent/WeKnora/internal/types/interfaces"
+	"github.com/theprometheusorg/knowva-one/internal/agent/hitl"
+	"github.com/theprometheusorg/knowva-one/internal/agent/policy"
+	"github.com/theprometheusorg/knowva-one/internal/automation"
+	apperrors "github.com/theprometheusorg/knowva-one/internal/errors"
+	"github.com/theprometheusorg/knowva-one/internal/event"
+	"github.com/theprometheusorg/knowva-one/internal/types"
+	"github.com/theprometheusorg/knowva-one/internal/types/interfaces"
 	"github.com/google/uuid"
 	"gorm.io/gorm"
 )
@@ -392,9 +392,9 @@ func (s *AutomationService) validate(ctx context.Context, a *types.Automation) (
 // runnableAssistant loads the workspace assistant, the sole automation executor.
 // Tasks may ask it to delegate work to other agents through the instruction.
 func (s *AutomationService) runnableAssistant(ctx context.Context) (*types.CustomAgent, error) {
-	assistant, err := s.agents.GetAgentByID(ctx, types.BuiltinWeKnoraAssistantID)
+	assistant, err := s.agents.GetAgentByID(ctx, types.BuiltinKnowvaOneAssistantID)
 	if err != nil || assistant == nil || !types.GrantsOperationCatalog(assistant) || !assistant.IsAgentMode() {
-		return nil, errors.New("the WeKnora assistant is unavailable in this workspace")
+		return nil, errors.New("the KNOWVA ONE assistant is unavailable in this workspace")
 	}
 	return assistant, nil
 }

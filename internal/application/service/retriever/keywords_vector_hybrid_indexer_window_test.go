@@ -9,8 +9,8 @@ import (
 	"sync"
 	"testing"
 
-	"github.com/Tencent/WeKnora/internal/models/embedding"
-	"github.com/Tencent/WeKnora/internal/types"
+	"github.com/theprometheusorg/knowva-one/internal/models/embedding"
+	"github.com/theprometheusorg/knowva-one/internal/types"
 )
 
 // The fake refuses to embed the next window before the previous one is saved.

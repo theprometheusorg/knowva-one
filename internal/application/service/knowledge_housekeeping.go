@@ -26,17 +26,17 @@ import (
 	"sync"
 	"time"
 
-	apprepo "github.com/Tencent/WeKnora/internal/application/repository"
-	"github.com/Tencent/WeKnora/internal/config"
-	werrors "github.com/Tencent/WeKnora/internal/errors"
-	"github.com/Tencent/WeKnora/internal/logger"
-	"github.com/Tencent/WeKnora/internal/runtime"
-	"github.com/Tencent/WeKnora/internal/types"
-	"github.com/Tencent/WeKnora/internal/types/interfaces"
+	apprepo "github.com/theprometheusorg/knowva-one/internal/application/repository"
+	"github.com/theprometheusorg/knowva-one/internal/config"
+	werrors "github.com/theprometheusorg/knowva-one/internal/errors"
+	"github.com/theprometheusorg/knowva-one/internal/logger"
+	"github.com/theprometheusorg/knowva-one/internal/runtime"
+	"github.com/theprometheusorg/knowva-one/internal/types"
+	"github.com/theprometheusorg/knowva-one/internal/types/interfaces"
 	"github.com/robfig/cron/v3"
 	"gorm.io/gorm"
 
-	"github.com/Tencent/WeKnora/internal/common"
+	"github.com/theprometheusorg/knowva-one/internal/common"
 )
 
 // HousekeepingService runs background sweeps to recover stuck rows.
@@ -79,7 +79,7 @@ var openSpanStatuses = []string{types.SpanStatusPending, types.SpanStatusRunning
 // "deleting" counts: the delete flow dequeues in-flight tasks when it marks
 // the row, and it never resets parse_status afterwards, so deleting is the
 // last state the row will ever carry — its open spans are orphans whether
-// the delete finished or stranded (Tencent/WeKnora#5277).
+// the delete finished or stranded (theprometheusorg/knowva-one#5277).
 var terminalParseStatuses = []string{
 	types.ParseStatusCompleted, types.ParseStatusFailed,
 	types.ParseStatusCancelled, types.ParseStatusDeleting,
@@ -124,7 +124,7 @@ func (h *HousekeepingService) Start(ctx context.Context) error {
 		return nil
 	}
 	if !housekeepingEnabled() {
-		logger.Infof(ctx, "[Housekeeping] disabled via WEKNORA_HOUSEKEEPING_ENABLED=false")
+		logger.Infof(ctx, "[Housekeeping] disabled via KNOWVA_ONE_HOUSEKEEPING_ENABLED=false")
 		return nil
 	}
 	// Every 5 minutes — frequent enough that user-visible recovery latency
@@ -288,7 +288,7 @@ func (h *HousekeepingService) runSweep(ctx context.Context) {
 	// The candidate query must be Unscoped: the delete flow writes
 	// deleted_at early, so the majority of stranded rows are already
 	// soft-deleted and GORM's default scope would hide exactly the rows
-	// this sweep exists to recover (Tencent/WeKnora#5277). The two branches
+	// this sweep exists to recover (theprometheusorg/knowva-one#5277). The two branches
 	// below split them apart:
 	//   - deleted_at IS NULL (#3345 ghost): the row still shows in the
 	//     document list, so flipping it to failed makes the delete intent
@@ -1000,7 +1000,7 @@ func housekeepingEnabled() bool {
 	// Default-on: missing/empty env enables the sweep. Operators must
 	// explicitly set "false" to opt out, matching the plan's commitment
 	// that no env change is required for the safety net to engage.
-	v := strings.TrimSpace(os.Getenv("WEKNORA_HOUSEKEEPING_ENABLED"))
+	v := strings.TrimSpace(os.Getenv("KNOWVA_ONE_HOUSEKEEPING_ENABLED"))
 	if v == "" {
 		return true
 	}

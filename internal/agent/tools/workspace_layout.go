@@ -8,8 +8,8 @@ import (
 	"sync"
 	"time"
 
-	"github.com/Tencent/WeKnora/internal/sandbox"
-	"github.com/Tencent/WeKnora/internal/types"
+	"github.com/theprometheusorg/knowva-one/internal/sandbox"
+	"github.com/theprometheusorg/knowva-one/internal/types"
 )
 
 // sessionBound is embedded by sandbox tools so Description() and schema copy
@@ -70,7 +70,7 @@ func (s *sessionBound) describeLayout(dep any) sandbox.WorkspaceLayout {
 	return layout
 }
 
-const layoutRootToken = "\x00WEKNORA_LAYOUT_ROOT\x00"
+const layoutRootToken = "\x00KNOWVA_ONE_LAYOUT_ROOT\x00"
 
 // lookupWorkspaceLayout is the Execute-time lookup.
 //
@@ -279,9 +279,9 @@ func rewriteRemoteWorkspaceCopy(text string, l sandbox.WorkspaceLayout) string {
 	input := modelSafeLayoutPath(l.InputDir, hint)
 	output := modelSafeLayoutPath(l.OutputDir, hint)
 	const (
-		inputSlot  = "\x00weknora-input\x00"
-		outputSlot = "\x00weknora-output\x00"
-		rootSlot   = "\x00weknora-root\x00"
+		inputSlot  = "\x00knowvaone-input\x00"
+		outputSlot = "\x00knowvaone-output\x00"
+		rootSlot   = "\x00knowvaone-root\x00"
 	)
 	text = strings.ReplaceAll(text, sandbox.SessionInputRoot, inputSlot)
 	text = strings.ReplaceAll(text, sandbox.SessionOutputRoot, outputSlot)

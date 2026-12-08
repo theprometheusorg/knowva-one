@@ -1,8 +1,8 @@
 blank_issues_enabled: false
 contact_links:
-  - name: WeKnora Documentation
+  - name: KNOWVA ONE Documentation
     url: https://weknora.weixin.qq.com/docs/01-getting-started/05-troubleshooting
-    about: Check WeKnora FAQ
+    about: Check KNOWVA ONE FAQ
   - name: Discussions
-    url: https://github.com/Tencent/WeKnora/discussions
+    url: https://github.com/theprometheusorg/knowva-one/discussions
     about: Ask questions or share ideas in Discussions

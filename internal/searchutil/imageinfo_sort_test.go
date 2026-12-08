@@ -4,7 +4,7 @@ import (
 	"context"
 	"testing"
 
-	"github.com/Tencent/WeKnora/internal/types"
+	"github.com/theprometheusorg/knowva-one/internal/types"
 )
 
 // MergeImageInfoJSON iterates a map of per-chunk JSON, and

@@ -10,17 +10,17 @@ import (
 
 	"github.com/stretchr/testify/require"
 
-	"github.com/Tencent/WeKnora/cli/cmd"
-	"github.com/Tencent/WeKnora/cli/internal/cmdutil"
-	"github.com/Tencent/WeKnora/cli/internal/iostreams"
-	"github.com/Tencent/WeKnora/cli/internal/prompt"
-	sdk "github.com/Tencent/WeKnora/client"
+	"github.com/theprometheusorg/knowva-one/cli/cmd"
+	"github.com/theprometheusorg/knowva-one/cli/internal/cmdutil"
+	"github.com/theprometheusorg/knowva-one/cli/internal/iostreams"
+	"github.com/theprometheusorg/knowva-one/cli/internal/prompt"
+	sdk "github.com/theprometheusorg/knowva-one/client"
 )
 
 // A rename must send back every config field the server returned: the update
 // replaces the whole stored config.
 func TestAgentUpdate_NamePreservesServerConfigFields(t *testing.T) {
-	t.Setenv("WEKNORA_PROFILE", "")
+	t.Setenv("KNOWVA_ONE_PROFILE", "")
 	iostreams.SetForTest(t)
 	kept := map[string]any{
 		"mcp_auth_wait_timeout":             float64(45),

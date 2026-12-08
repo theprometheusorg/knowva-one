@@ -8,9 +8,9 @@ import (
 	"net/http"
 	"time"
 
-	"github.com/Tencent/WeKnora/internal/im"
-	"github.com/Tencent/WeKnora/internal/logger"
-	secutils "github.com/Tencent/WeKnora/internal/utils"
+	"github.com/theprometheusorg/knowva-one/internal/im"
+	"github.com/theprometheusorg/knowva-one/internal/logger"
+	secutils "github.com/theprometheusorg/knowva-one/internal/utils"
 )
 
 // MessageHandler is called when an IM message is received via long polling.

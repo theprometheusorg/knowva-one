@@ -7,9 +7,9 @@ import (
 	"testing"
 	"time"
 
-	filesvc "github.com/Tencent/WeKnora/internal/application/service/file"
-	"github.com/Tencent/WeKnora/internal/types"
-	"github.com/Tencent/WeKnora/internal/types/interfaces"
+	filesvc "github.com/theprometheusorg/knowva-one/internal/application/service/file"
+	"github.com/theprometheusorg/knowva-one/internal/types"
+	"github.com/theprometheusorg/knowva-one/internal/types/interfaces"
 	"github.com/stretchr/testify/require"
 )
 
@@ -108,7 +108,7 @@ func TestResourceURLsUseBoundStorageDespiteGlobalDefault(t *testing.T) {
 }
 
 func TestResourceURLsUseOwnerTenantAndPreserveShortLinks(t *testing.T) {
-	for _, externalURL := range []string{"", "https://weknora.example"} {
+	for _, externalURL := range []string{"", "https://knowva-one.example"} {
 		t.Run(externalURL, func(t *testing.T) {
 			t.Setenv("APP_EXTERNAL_URL", externalURL)
 			const ref = "resource://AbCdEfGhIjKlMnOpQrStUv"

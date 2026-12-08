@@ -8,7 +8,7 @@ import (
 	"sync/atomic"
 	"testing"
 
-	"github.com/Tencent/WeKnora/internal/datasource"
+	"github.com/theprometheusorg/knowva-one/internal/datasource"
 )
 
 func fakeClient(t *testing.T) (*fakeNextcloud, *client) {

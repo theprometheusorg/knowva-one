@@ -10,10 +10,10 @@ import (
 	"time"
 	"unicode/utf8"
 
-	"github.com/Tencent/WeKnora/internal/agent"
-	"github.com/Tencent/WeKnora/internal/application/repository"
-	"github.com/Tencent/WeKnora/internal/types"
-	"github.com/Tencent/WeKnora/internal/types/interfaces"
+	"github.com/theprometheusorg/knowva-one/internal/agent"
+	"github.com/theprometheusorg/knowva-one/internal/application/repository"
+	"github.com/theprometheusorg/knowva-one/internal/types"
+	"github.com/theprometheusorg/knowva-one/internal/types/interfaces"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 )
@@ -64,7 +64,7 @@ func TestResumableAgentRequestKeepsPageContext(t *testing.T) {
 	page := &types.PageContext{KnowledgeBaseID: "kb-a", WikiIssueIDs: []string{"i-1"}}
 	resumable := resumableAgentRequest(context.Background(), &types.QARequest{
 		Session:     &types.Session{ID: "s", TenantID: 1},
-		CustomAgent: &types.CustomAgent{ID: types.BuiltinWeKnoraAssistantID},
+		CustomAgent: &types.CustomAgent{ID: types.BuiltinKnowvaOneAssistantID},
 		PageContext: page,
 	})
 	assert.Equal(t, page, resumable.PageContext)

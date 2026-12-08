@@ -1,4 +1,4 @@
-// Package ima implements the WeKnora data source connector for Tencent IMA
+// Package ima implements the KNOWVA ONE data source connector for Tencent IMA
 // (ima.qq.com), syncing documents and files out of IMA knowledge bases via the
 // /openapi/wiki/v1 OpenAPI.
 package ima
@@ -17,15 +17,15 @@ import (
 	"time"
 	"unicode/utf8"
 
-	"github.com/Tencent/WeKnora/internal/datasource"
-	"github.com/Tencent/WeKnora/internal/logger"
-	"github.com/Tencent/WeKnora/internal/utils"
+	"github.com/theprometheusorg/knowva-one/internal/datasource"
+	"github.com/theprometheusorg/knowva-one/internal/logger"
+	"github.com/theprometheusorg/knowva-one/internal/utils"
 )
 
 const (
 	defaultTimeout  = 60 * time.Second
 	defaultPageSize = 50
-	userAgent       = "WeKnora-IMA-Connector/1.0"
+	userAgent       = "KNOWVA-ONE-IMA-Connector/1.0"
 
 	// IMA hard limit: get_knowledge_list max limit=50; search_knowledge_base max=20.
 	searchPageSize = 20

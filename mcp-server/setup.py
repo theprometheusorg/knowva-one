@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-WeKnora MCP Server 安装脚本
+KNOWVA ONE MCP Server 安装脚本
 """
 
 from setuptools import setup
@@ -12,7 +12,7 @@ def read_readme():
         with open("README.md", "r", encoding="utf-8") as f:
             return f.read()
     except FileNotFoundError:
-        return "WeKnora MCP Server - Model Context Protocol server for WeKnora API"
+        return "KNOWVA ONE MCP Server - Model Context Protocol server for KNOWVA ONE API"
 
 
 # 读取依赖
@@ -32,15 +32,15 @@ def read_requirements():
 
 
 setup(
-    name="tencent-weknora-mcp",
+    name="tencent-knowva-one-mcp",
     version="1.1.1",
-    author="WeKnora Team",
-    author_email="support@weknora.com",
-    description="WeKnora MCP Server - Model Context Protocol server for WeKnora API",
+    author="KNOWVA ONE Team",
+    author_email="support@knowva-one.com",
+    description="KNOWVA ONE MCP Server - Model Context Protocol server for KNOWVA ONE API",
     long_description=read_readme(),
     long_description_content_type="text/markdown",
-    url="https://github.com/Tencent/WeKnora/tree/main/mcp-server",
-    py_modules=["weknora_mcp_server", "upload_paths", "main", "run_server", "run", "test_module"],
+    url="https://github.com/theprometheusorg/knowva-one/tree/main/mcp-server",
+    py_modules=["knowva_one_mcp_server", "upload_paths", "main", "run_server", "run", "test_module"],
     classifiers=[
         "Development Status :: 4 - Beta",
         "Intended Audience :: Developers",
@@ -58,13 +58,13 @@ setup(
     install_requires=read_requirements(),
     entry_points={
         "console_scripts": [
-            "weknora-mcp-server=main:sync_main",
-            "weknora-server=run_server:main",
+            "knowva-one-mcp-server=main:sync_main",
+            "knowva-one-server=run_server:main",
         ],
     },
     include_package_data=True,
     data_files=[
         ("", ["README.md", "requirements.txt", "LICENSE"]),
     ],
-    keywords="mcp model-context-protocol weknora knowledge-management api-server",
+    keywords="mcp model-context-protocol knowva-one knowledge-management api-server",
 )

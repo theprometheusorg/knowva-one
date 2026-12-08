@@ -6,8 +6,8 @@ import (
 
 	"github.com/stretchr/testify/require"
 
-	"github.com/Tencent/WeKnora/internal/localsandbox"
-	"github.com/Tencent/WeKnora/internal/sandbox"
+	"github.com/theprometheusorg/knowva-one/internal/localsandbox"
+	"github.com/theprometheusorg/knowva-one/internal/sandbox"
 )
 
 type recordingCommandApprover struct {

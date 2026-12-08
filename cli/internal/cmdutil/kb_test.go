@@ -6,7 +6,7 @@ import (
 	"strings"
 	"testing"
 
-	sdk "github.com/Tencent/WeKnora/client"
+	sdk "github.com/theprometheusorg/knowva-one/client"
 )
 
 type fakeKBLister struct {
@@ -56,7 +56,7 @@ func TestResolveKBNameToIDRejectsDuplicateNames(t *testing.T) {
 		t.Errorf("message = %q, want it to name the number of matches", typed.Message)
 	}
 	if typed.Hint == "" {
-		t.Error("hint is empty, want a pointer to `weknora kb list`")
+		t.Error("hint is empty, want a pointer to `knowva-one kb list`")
 	}
 }
 

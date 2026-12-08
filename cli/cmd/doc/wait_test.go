@@ -10,9 +10,9 @@ import (
 	"testing"
 	"time"
 
-	sdk "github.com/Tencent/WeKnora/client"
+	sdk "github.com/theprometheusorg/knowva-one/client"
 
-	"github.com/Tencent/WeKnora/cli/internal/cmdutil"
+	"github.com/theprometheusorg/knowva-one/cli/internal/cmdutil"
 )
 
 func TestWaitCmd_Shape(t *testing.T) {

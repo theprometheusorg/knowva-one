@@ -15,8 +15,8 @@ import (
 	"sync"
 	"time"
 
-	"github.com/Tencent/WeKnora/internal/common"
-	secutils "github.com/Tencent/WeKnora/internal/utils"
+	"github.com/theprometheusorg/knowva-one/internal/common"
+	secutils "github.com/theprometheusorg/knowva-one/internal/utils"
 )
 
 // ErrSkillSourceInvalid marks every rejection of a registry / git / URL
@@ -38,7 +38,7 @@ func (e *skillSourceHTTPError) Unwrap() error {
 
 const (
 	defaultSkillRegistryOrigin = "https://clawhub.ai"
-	skillSourceUserAgent       = "WeKnora-SkillInstaller (+https://github.com/Tencent/WeKnora)"
+	skillSourceUserAgent       = "KNOWVA-ONE-SkillInstaller (+https://github.com/theprometheusorg/knowva-one)"
 	skillSourceFetchTimeout    = 5 * time.Minute
 	skillSourceMaxHops         = 3
 )

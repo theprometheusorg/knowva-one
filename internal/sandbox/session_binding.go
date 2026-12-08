@@ -9,9 +9,9 @@ import (
 	"time"
 	"unicode"
 
-	"github.com/Tencent/WeKnora/internal/background"
-	"github.com/Tencent/WeKnora/internal/sandbox/allocation"
-	"github.com/Tencent/WeKnora/internal/sandbox/workspace"
+	"github.com/theprometheusorg/knowva-one/internal/background"
+	"github.com/theprometheusorg/knowva-one/internal/sandbox/allocation"
+	"github.com/theprometheusorg/knowva-one/internal/sandbox/workspace"
 )
 
 // SessionSandboxBindingVersion is the schema of a per-session machine binding.
@@ -116,7 +116,7 @@ type SessionSandboxBinding struct {
 	//
 	// Cube may reissue it on Connect after pause/resume; the lifecycle writes
 	// the fresh value back here. E2B issues it only at create. Either way this
-	// binding is the only place the credential survives a WeKnora restart.
+	// binding is the only place the credential survives a KNOWVA ONE restart.
 	//
 	// Stored as-is. It is a bearer credential, so the Redis instance holding
 	// these bindings must be access-controlled — it already holds the

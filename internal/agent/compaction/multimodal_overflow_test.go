@@ -4,8 +4,8 @@ import (
 	"strings"
 	"testing"
 
-	agenttools "github.com/Tencent/WeKnora/internal/agent/tools"
-	"github.com/Tencent/WeKnora/internal/models/chat"
+	agenttools "github.com/theprometheusorg/knowva-one/internal/agent/tools"
+	"github.com/theprometheusorg/knowva-one/internal/models/chat"
 	"github.com/stretchr/testify/require"
 )
 

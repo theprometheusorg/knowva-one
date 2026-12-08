@@ -5,7 +5,7 @@
 // Its boundaries are deliberate:
 //   - UUIDs, wiki slugs, URLs, and resource:// handles are durable identities.
 //   - kb://N, doc://N, chunk://N, url://N, iN, res://NNNN and ref-N values are
-//     temporary model handles; weknora:// URIs are their durable text form.
+//     temporary model handles; knowva-one:// URIs are their durable text form.
 //   - temporary handles are never persisted or accepted outside their registry.
 //   - every model response is decoded before tools, storage, or UI consume it.
 package modelcontext
@@ -16,9 +16,9 @@ import (
 	"sort"
 	"strings"
 
-	"github.com/Tencent/WeKnora/internal/models/api"
-	"github.com/Tencent/WeKnora/internal/models/chat"
-	"github.com/Tencent/WeKnora/internal/types"
+	"github.com/theprometheusorg/knowva-one/internal/models/api"
+	"github.com/theprometheusorg/knowva-one/internal/models/chat"
+	"github.com/theprometheusorg/knowva-one/internal/types"
 )
 
 const (

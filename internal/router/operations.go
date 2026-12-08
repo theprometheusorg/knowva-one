@@ -3,7 +3,7 @@ package router
 import (
 	"fmt"
 
-	"github.com/Tencent/WeKnora/internal/agent/operations"
+	"github.com/theprometheusorg/knowva-one/internal/agent/operations"
 	"github.com/gin-gonic/gin"
 )
 

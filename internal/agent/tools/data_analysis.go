@@ -15,12 +15,12 @@ import (
 
 	"github.com/google/uuid"
 
-	filesvc "github.com/Tencent/WeKnora/internal/application/service/file"
+	filesvc "github.com/theprometheusorg/knowva-one/internal/application/service/file"
 
-	"github.com/Tencent/WeKnora/internal/logger"
-	"github.com/Tencent/WeKnora/internal/types"
-	"github.com/Tencent/WeKnora/internal/types/interfaces"
-	"github.com/Tencent/WeKnora/internal/utils"
+	"github.com/theprometheusorg/knowva-one/internal/logger"
+	"github.com/theprometheusorg/knowva-one/internal/types"
+	"github.com/theprometheusorg/knowva-one/internal/types/interfaces"
+	"github.com/theprometheusorg/knowva-one/internal/utils"
 	pg_query "github.com/pganalyze/pg_query_go/v6"
 )
 
@@ -896,7 +896,7 @@ func (t *DataAnalysisTool) materializeKnowledgeFile(ctx context.Context, knowled
 		suffix = "." + ext
 	}
 
-	tmp, err := os.CreateTemp("", "weknora-data-analysis-*"+suffix)
+	tmp, err := os.CreateTemp("", "knowva-one-data-analysis-*"+suffix)
 	if err != nil {
 		return "", noop, fmt.Errorf("failed to create temp file: %w", err)
 	}

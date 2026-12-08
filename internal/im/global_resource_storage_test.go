@@ -6,11 +6,11 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/Tencent/WeKnora/internal/application/repository"
-	appsvc "github.com/Tencent/WeKnora/internal/application/service"
-	filesvc "github.com/Tencent/WeKnora/internal/application/service/file"
-	"github.com/Tencent/WeKnora/internal/types"
-	"github.com/Tencent/WeKnora/internal/types/interfaces"
+	"github.com/theprometheusorg/knowva-one/internal/application/repository"
+	appsvc "github.com/theprometheusorg/knowva-one/internal/application/service"
+	filesvc "github.com/theprometheusorg/knowva-one/internal/application/service/file"
+	"github.com/theprometheusorg/knowva-one/internal/types"
+	"github.com/theprometheusorg/knowva-one/internal/types/interfaces"
 	"github.com/stretchr/testify/require"
 )
 
@@ -27,7 +27,7 @@ func configureIMGlobalOSS(t *testing.T, f *imResourceStorageFixture) interfaces.
 	f.catalog = appsvc.NewResourceCatalogWithStorage(repository.NewResourceRepository(f.db), repo)
 	f.storage = appsvc.NewStorageBackendService(repo, f.db, f.catalog)
 	driver, err := filesvc.NewOssFileService(f.baseURL, "cn-hangzhou", "global-key", "test-secret",
-		"global-artifacts", "weknora/")
+		"global-artifacts", "knowva-one/")
 	require.NoError(t, err)
 	f.global = filesvc.NewGlobalResourceCatalogFileService(driver, f.catalog)
 	return driver
@@ -72,7 +72,7 @@ func TestIMGlobalResourcesKeepTheirActualStorage(t *testing.T) {
 					require.NotContains(t, out, "resource://")
 					u, err := url.Parse(strings.TrimSuffix(strings.TrimPrefix(out, "![report]("), ")"))
 					require.NoError(t, err)
-					require.Contains(t, u.Path, "global-artifacts/weknora/7/exports/")
+					require.Contains(t, u.Path, "global-artifacts/knowva-one/7/exports/")
 					require.Contains(t, u.Query().Get("x-oss-credential"), "global-key/")
 					require.NotEmpty(t, u.Query().Get("x-oss-signature"))
 				}

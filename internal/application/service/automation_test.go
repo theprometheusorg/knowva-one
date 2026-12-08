@@ -10,13 +10,13 @@ import (
 	"testing"
 	"time"
 
-	"github.com/Tencent/WeKnora/internal/agent"
-	"github.com/Tencent/WeKnora/internal/agent/hitl"
-	"github.com/Tencent/WeKnora/internal/application/repository"
-	apperrors "github.com/Tencent/WeKnora/internal/errors"
-	"github.com/Tencent/WeKnora/internal/event"
-	"github.com/Tencent/WeKnora/internal/types"
-	"github.com/Tencent/WeKnora/internal/types/interfaces"
+	"github.com/theprometheusorg/knowva-one/internal/agent"
+	"github.com/theprometheusorg/knowva-one/internal/agent/hitl"
+	"github.com/theprometheusorg/knowva-one/internal/application/repository"
+	apperrors "github.com/theprometheusorg/knowva-one/internal/errors"
+	"github.com/theprometheusorg/knowva-one/internal/event"
+	"github.com/theprometheusorg/knowva-one/internal/types"
+	"github.com/theprometheusorg/knowva-one/internal/types/interfaces"
 	"github.com/google/uuid"
 	"github.com/stretchr/testify/require"
 	"gorm.io/driver/sqlite"
@@ -109,8 +109,8 @@ type automationAgents struct {
 }
 
 func (f *automationAgents) GetAgentByID(_ context.Context, id string) (*types.CustomAgent, error) {
-	if id != types.BuiltinWeKnoraAssistantID {
-		return nil, errors.New("automations must load the WeKnora assistant")
+	if id != types.BuiltinKnowvaOneAssistantID {
+		return nil, errors.New("automations must load the KNOWVA ONE assistant")
 	}
 	return f.agent, nil
 }
@@ -146,7 +146,7 @@ func newAutomationFixture(t *testing.T) *automationFixture {
 		users:    &collaborationUsers{active: true},
 		members:  &collaborationMembers{active: true},
 		agents: &automationAgents{agent: &types.CustomAgent{
-			ID: types.BuiltinWeKnoraAssistantID, IsBuiltin: true,
+			ID: types.BuiltinKnowvaOneAssistantID, IsBuiltin: true,
 			Config: types.CustomAgentConfig{AgentMode: types.AgentModeSmartReasoning, AllowedTools: []string{"x"}},
 		}},
 		broker: hitl.NewBroker(nil, nil),
@@ -297,7 +297,7 @@ func TestAutomationRunSucceedsAsOwnerUnattended(t *testing.T) {
 	require.Equal(t, types.AutomationRunSucceeded, done.Status)
 	require.Equal(t, "done", done.Answer)
 	call := f.sessions.last()
-	require.Equal(t, types.BuiltinWeKnoraAssistantID, call.req.CustomAgent.ID)
+	require.Equal(t, types.BuiltinKnowvaOneAssistantID, call.req.CustomAgent.ID)
 	require.Equal(t, types.RunModeDeferred, call.mode)
 	require.Equal(t, types.AutomationActingVia(a.ID), call.via)
 	require.Equal(t, types.GrantScope{
@@ -312,7 +312,7 @@ func TestAutomationRunSucceedsAsOwnerUnattended(t *testing.T) {
 	var session types.Session
 	require.NoError(t, f.db.Where("id = ?", done.SessionID).First(&session).Error)
 	require.Equal(t, types.SessionKindAutomation, session.Kind)
-	require.Equal(t, types.BuiltinWeKnoraAssistantID, session.LastRequestState.AgentID)
+	require.Equal(t, types.BuiltinKnowvaOneAssistantID, session.LastRequestState.AgentID)
 	require.Equal(t, "u", session.UserID)
 	stored := f.reload(t, a.ID)
 	require.Equal(t, types.AutomationRunSucceeded, stored.LastRunStatus)
@@ -341,7 +341,7 @@ func TestAutomationPausesWhenAssistantUnavailable(t *testing.T) {
 	require.NoError(t, err)
 	run := f.settleRun(t, queued.ID)
 	require.Equal(t, types.AutomationRunFailed, run.Status)
-	require.Contains(t, run.Error, "WeKnora assistant is unavailable")
+	require.Contains(t, run.Error, "KNOWVA ONE assistant is unavailable")
 	require.False(t, f.reload(t, a.ID).Enabled)
 	require.Empty(t, f.sessions.calls)
 }

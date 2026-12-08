@@ -16,14 +16,14 @@ import (
 	"time"
 	"unicode/utf8"
 
-	"github.com/Tencent/WeKnora/internal/agent"
-	apprepo "github.com/Tencent/WeKnora/internal/application/repository"
-	"github.com/Tencent/WeKnora/internal/logger"
-	"github.com/Tencent/WeKnora/internal/models/chat"
-	"github.com/Tencent/WeKnora/internal/searchutil"
-	"github.com/Tencent/WeKnora/internal/tracing/langfuse"
-	"github.com/Tencent/WeKnora/internal/types"
-	"github.com/Tencent/WeKnora/internal/types/interfaces"
+	"github.com/theprometheusorg/knowva-one/internal/agent"
+	apprepo "github.com/theprometheusorg/knowva-one/internal/application/repository"
+	"github.com/theprometheusorg/knowva-one/internal/logger"
+	"github.com/theprometheusorg/knowva-one/internal/models/chat"
+	"github.com/theprometheusorg/knowva-one/internal/searchutil"
+	"github.com/theprometheusorg/knowva-one/internal/tracing/langfuse"
+	"github.com/theprometheusorg/knowva-one/internal/types"
+	"github.com/theprometheusorg/knowva-one/internal/types/interfaces"
 	"github.com/google/uuid"
 	"github.com/hibiken/asynq"
 	"github.com/redis/go-redis/v9"
@@ -2886,7 +2886,7 @@ func (s *wikiIngestService) generateWithTemplateResult(
 			{Role: "system", Content: systemPrompt},
 			{Role: "user", Content: prompt},
 		}
-		rewriteLimit, _ = strconv.Atoi(strings.TrimSpace(os.Getenv("WEKNORA_WIKI_REWRITE_MAX_INPUT_BYTES")))
+		rewriteLimit, _ = strconv.Atoi(strings.TrimSpace(os.Getenv("KNOWVA_ONE_WIKI_REWRITE_MAX_INPUT_BYTES")))
 	} else {
 		messages[0].Content = types.AppendCustomPromptInstructions(
 			prompt, maskedData["CustomInstructions"], maskedData["InstructionScope"],
@@ -2942,7 +2942,7 @@ func (s *wikiIngestService) generateWithTemplateResult(
 				}
 				if size > rewriteLimit {
 					return nil, fmt.Errorf(
-						"%w: wiki rewrite input is %d bytes, exceeding WEKNORA_WIKI_REWRITE_MAX_INPUT_BYTES (%d)",
+						"%w: wiki rewrite input is %d bytes, exceeding KNOWVA_ONE_WIKI_REWRITE_MAX_INPUT_BYTES (%d)",
 						errWikiInputLimit, size, rewriteLimit)
 				}
 			}

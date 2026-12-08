@@ -11,8 +11,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/Tencent/WeKnora/internal/types"
-	"github.com/Tencent/WeKnora/internal/types/interfaces"
+	"github.com/theprometheusorg/knowva-one/internal/types"
+	"github.com/theprometheusorg/knowva-one/internal/types/interfaces"
 	"github.com/google/uuid"
 	"github.com/stretchr/testify/require"
 	"gorm.io/driver/postgres"
@@ -28,9 +28,9 @@ func wikiProgressTestDB(t *testing.T, dialect string) *gorm.DB {
 	var db *gorm.DB
 	var err error
 	if dialect == "postgres" {
-		dsn := os.Getenv("WEKNORA_REPOSITORY_TEST_POSTGRES_DSN")
+		dsn := os.Getenv("KNOWVA_ONE_REPOSITORY_TEST_POSTGRES_DSN")
 		if dsn == "" {
-			t.Skip("set WEKNORA_REPOSITORY_TEST_POSTGRES_DSN for isolated PostgreSQL tests")
+			t.Skip("set KNOWVA_ONE_REPOSITORY_TEST_POSTGRES_DSN for isolated PostgreSQL tests")
 		}
 		admin, openErr := gorm.Open(postgres.Open(dsn), config)
 		require.NoError(t, openErr)

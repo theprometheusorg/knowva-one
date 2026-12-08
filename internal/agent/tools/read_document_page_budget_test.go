@@ -7,7 +7,7 @@ import (
 	"testing"
 	"unicode/utf8"
 
-	"github.com/Tencent/WeKnora/internal/modelcontext"
+	"github.com/theprometheusorg/knowva-one/internal/modelcontext"
 )
 
 func TestReadDocumentPageBudgetsEscapedContentAndPreservesCursor(t *testing.T) {

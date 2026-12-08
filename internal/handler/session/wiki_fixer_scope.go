@@ -3,10 +3,10 @@ package session
 import (
 	"context"
 
-	"github.com/Tencent/WeKnora/internal/application/access"
-	"github.com/Tencent/WeKnora/internal/logger"
-	"github.com/Tencent/WeKnora/internal/types"
-	secutils "github.com/Tencent/WeKnora/internal/utils"
+	"github.com/theprometheusorg/knowva-one/internal/application/access"
+	"github.com/theprometheusorg/knowva-one/internal/logger"
+	"github.com/theprometheusorg/knowva-one/internal/types"
+	secutils "github.com/theprometheusorg/knowva-one/internal/utils"
 )
 
 type wikiFixerKBLookup interface {

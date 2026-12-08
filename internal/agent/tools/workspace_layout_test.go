@@ -7,7 +7,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/Tencent/WeKnora/internal/sandbox"
+	"github.com/theprometheusorg/knowva-one/internal/sandbox"
 	"github.com/stretchr/testify/require"
 )
 
@@ -141,7 +141,7 @@ func TestShellExecRemoteLayoutKeepsWholeSandboxForWorkDir(t *testing.T) {
 	tool := NewShellExecTool(&layoutShellExecutor{layout: sandbox.RemoteWorkspaceLayout()}, nil)
 	require.Equal(t, []string{"/"}, tool.allowedWorkDirRoots())
 	require.True(t, tool.workDirAllowed("/tmp/task"))
-	require.True(t, tool.workDirAllowed("/opt/weknora/tenant/skills/pdf"))
+	require.True(t, tool.workDirAllowed("/opt/knowva-one/tenant/skills/pdf"))
 }
 
 func TestShellExecUsesProviderLayout(t *testing.T) {

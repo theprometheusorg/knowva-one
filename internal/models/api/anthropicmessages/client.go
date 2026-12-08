@@ -9,9 +9,9 @@ import (
 	"sort"
 	"strings"
 
-	"github.com/Tencent/WeKnora/internal/logger"
-	"github.com/Tencent/WeKnora/internal/models/api"
-	"github.com/Tencent/WeKnora/internal/types"
+	"github.com/theprometheusorg/knowva-one/internal/logger"
+	"github.com/theprometheusorg/knowva-one/internal/models/api"
+	"github.com/theprometheusorg/knowva-one/internal/types"
 )
 
 // defaultAnthropicVersion is the anthropic-version value used when the
@@ -34,7 +34,7 @@ func New(cfg Config) *Client {
 // GetModelName returns the wire model name.
 func (c *Client) GetModelName() string { return c.cfg.Endpoint.Model }
 
-// GetModelID returns WeKnora's model identifier.
+// GetModelID returns KNOWVA ONE's model identifier.
 func (c *Client) GetModelID() string { return c.cfg.Endpoint.ModelID }
 
 // Settings exposes the resolved configuration.

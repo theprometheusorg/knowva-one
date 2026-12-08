@@ -8,8 +8,8 @@ import (
 	"regexp"
 	"strings"
 
-	"github.com/Tencent/WeKnora/internal/application/repository"
-	"github.com/Tencent/WeKnora/internal/types"
+	"github.com/theprometheusorg/knowva-one/internal/application/repository"
+	"github.com/theprometheusorg/knowva-one/internal/types"
 )
 
 // Includes the first execution. Neither a new trigger nor a reclaimed lease
@@ -124,7 +124,7 @@ func wikiStopReason(err error) string {
 	case errors.Is(err, errWikiPageRewriteTruncated):
 		return "Rewrite exceeded the model output limit"
 	case errors.Is(err, errWikiInputLimit):
-		return "Rewrite exceeds WEKNORA_WIKI_REWRITE_MAX_INPUT_BYTES"
+		return "Rewrite exceeds KNOWVA_ONE_WIKI_REWRITE_MAX_INPUT_BYTES"
 	case errors.Is(err, errWikiModelStopped):
 		if wikiAuthorizationDenied(err) {
 			return "Model authorization failed. Check credentials and permissions"

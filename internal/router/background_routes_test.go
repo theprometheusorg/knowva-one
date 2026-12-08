@@ -4,9 +4,9 @@ package router
 import (
 	"testing"
 
-	"github.com/Tencent/WeKnora/internal/config"
-	"github.com/Tencent/WeKnora/internal/handler"
-	sessionhandler "github.com/Tencent/WeKnora/internal/handler/session"
+	"github.com/theprometheusorg/knowva-one/internal/config"
+	"github.com/theprometheusorg/knowva-one/internal/handler"
+	sessionhandler "github.com/theprometheusorg/knowva-one/internal/handler/session"
 	"github.com/gin-gonic/gin"
 	"github.com/stretchr/testify/require"
 )

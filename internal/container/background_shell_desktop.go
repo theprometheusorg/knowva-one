@@ -10,9 +10,9 @@ import (
 
 	"github.com/redis/go-redis/v9"
 
-	"github.com/Tencent/WeKnora/internal/application/service"
-	"github.com/Tencent/WeKnora/internal/localsandbox"
-	"github.com/Tencent/WeKnora/internal/types/interfaces"
+	"github.com/theprometheusorg/knowva-one/internal/application/service"
+	"github.com/theprometheusorg/knowva-one/internal/localsandbox"
+	"github.com/theprometheusorg/knowva-one/internal/types/interfaces"
 )
 
 // newShellJobService wires Lite shell jobs. Remote sandboxes are hidden, so
@@ -46,7 +46,7 @@ func newShellJobService(
 		return nil, err
 	}
 	local, err := service.NewLocalShellJobService(
-		provider.LocalSandboxService(), bg, events, filepath.Join(home, ".weknora", "jobs"),
+		provider.LocalSandboxService(), bg, events, filepath.Join(home, ".knowva-one", "jobs"),
 	)
 	if err != nil {
 		return nil, err

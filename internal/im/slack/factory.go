@@ -6,9 +6,9 @@ import (
 
 	slackpkg "github.com/slack-go/slack"
 
-	"github.com/Tencent/WeKnora/internal/im"
-	"github.com/Tencent/WeKnora/internal/logger"
-	secutils "github.com/Tencent/WeKnora/internal/utils"
+	"github.com/theprometheusorg/knowva-one/internal/im"
+	"github.com/theprometheusorg/knowva-one/internal/logger"
+	secutils "github.com/theprometheusorg/knowva-one/internal/utils"
 )
 
 // NewFactory returns an im.AdapterFactory for Slack channels.

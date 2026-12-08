@@ -7,8 +7,8 @@ import (
 	"net/http/httptest"
 	"testing"
 
-	"github.com/Tencent/WeKnora/internal/models/api"
-	"github.com/Tencent/WeKnora/internal/types"
+	"github.com/theprometheusorg/knowva-one/internal/models/api"
+	"github.com/theprometheusorg/knowva-one/internal/types"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 )
@@ -78,7 +78,7 @@ func TestConversationHeadersAcrossTurnsAndToolResults(t *testing.T) {
 			require.Len(t, headers, 3)
 			for i, h := range headers {
 				assert.Equal(t, "business-session", h.Get("X-Conversation-ID"))
-				assert.Equal(t, "WeKnora", h.Get("User-Agent"))
+				assert.Equal(t, "KNOWVA ONE", h.Get("User-Agent"))
 				if cacheKeyEnabled {
 					assert.Equal(t, "business-session", h.Get("x-session-affinity"))
 					assert.Equal(t, "shared-cache-prefix", requests[i]["prompt_cache_key"])

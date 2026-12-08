@@ -4,8 +4,8 @@ import (
 	"context"
 	"math"
 
-	"github.com/Tencent/WeKnora/internal/searchutil"
-	"github.com/Tencent/WeKnora/internal/types"
+	"github.com/theprometheusorg/knowva-one/internal/searchutil"
+	"github.com/theprometheusorg/knowva-one/internal/types"
 )
 
 // DefaultMMRLambda weighs relevance against redundancy in SelectMMR.

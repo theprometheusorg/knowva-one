@@ -9,7 +9,7 @@ import (
 
 	"github.com/stretchr/testify/require"
 
-	"github.com/Tencent/WeKnora/internal/types"
+	"github.com/theprometheusorg/knowva-one/internal/types"
 )
 
 type keepAliveCall struct {
@@ -83,7 +83,7 @@ func TestDockerKeepAliveRunsANoOpExecThatTouchesTheActivityMarker(t *testing.T) 
 	require.Len(t, engine.execOptions, 1)
 	cmd := engine.execOptions[0].Cmd
 	require.Contains(t, cmd[2], dockerActivityMarker)
-	require.Equal(t, []string{"weknora-exec", "true"}, cmd[3:])
+	require.Equal(t, []string{"knowva-one-exec", "true"}, cmd[3:])
 }
 
 func TestKeepAliverFromSeesThroughLangfuse(t *testing.T) {

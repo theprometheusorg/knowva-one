@@ -14,9 +14,9 @@ import (
 
 	"github.com/gin-gonic/gin"
 
-	"github.com/Tencent/WeKnora/internal/types"
-	"github.com/Tencent/WeKnora/internal/types/interfaces"
-	secutils "github.com/Tencent/WeKnora/internal/utils"
+	"github.com/theprometheusorg/knowva-one/internal/types"
+	"github.com/theprometheusorg/knowva-one/internal/types/interfaces"
+	secutils "github.com/theprometheusorg/knowva-one/internal/utils"
 )
 
 // stubTenantService is a minimal stub of interfaces.TenantService that only
@@ -82,7 +82,7 @@ func setupPresignedTestServer(t *testing.T) (engine *gin.Engine, baseDir string,
 	t.Helper()
 	gin.SetMode(gin.TestMode)
 	t.Setenv("SYSTEM_SIGNING_KEY", "")
-	t.Setenv("SYSTEM_AES_KEY", "weknora-test-aes-key-32bytes!!!")
+	t.Setenv("SYSTEM_AES_KEY", "knowva-one-test-aes-key-32bytes!!!")
 
 	baseDir = t.TempDir()
 
@@ -108,7 +108,7 @@ func setupPresignedTestServer(t *testing.T) (engine *gin.Engine, baseDir string,
 	engine.HEAD("/api/v1/files/presigned", handler)
 
 	signURL = func(filePath string, tenantID uint64, ttl time.Duration) string {
-		signed, err := secutils.SignFileURL("https://weknora.example.com", filePath, tenantID, ttl)
+		signed, err := secutils.SignFileURL("https://knowva-one.example.com", filePath, tenantID, ttl)
 		if err != nil {
 			t.Fatalf("SignFileURL: %v", err)
 		}

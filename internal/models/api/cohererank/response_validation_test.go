@@ -6,7 +6,7 @@ import (
 
 	"github.com/stretchr/testify/require"
 
-	"github.com/Tencent/WeKnora/internal/models/api"
+	"github.com/theprometheusorg/knowva-one/internal/models/api"
 )
 
 // A malformed 2xx response must not be decoded into a ranking: a missing or

@@ -1,0 +1,23 @@
+[Unit]
+Description=knowva-one Lite - Knowledge Base Management System
+After=network.target
+
+[Service]
+Type=simple
+User=knowva-one
+Group=knowva-one
+WorkingDirectory=/opt/knowva-one
+EnvironmentFile=/opt/knowva-one/.env.lite
+ExecStart=/opt/knowva-one/knowva-one-lite
+Restart=on-failure
+RestartSec=5
+LimitNOFILE=65536
+
+# Security hardening
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/opt/knowva-one/data
+
+[Install]
+WantedBy=multi-user.target

@@ -5,8 +5,8 @@ import (
 	"fmt"
 	"testing"
 
-	"github.com/Tencent/WeKnora/internal/agent/skills"
-	"github.com/Tencent/WeKnora/internal/types"
+	"github.com/theprometheusorg/knowva-one/internal/agent/skills"
+	"github.com/theprometheusorg/knowva-one/internal/types"
 	"github.com/stretchr/testify/require"
 )
 
@@ -19,7 +19,7 @@ func declareBundle() *SkillBundle {
 		Files: map[string][]byte{
 			"SKILL.md": []byte(
 				"Set DOC_ROOT before running. Do not touch PATH, path_prefix or " +
-					"WEKNORA_SKILL_DIR.\n",
+					"KNOWVA_ONE_SKILL_DIR.\n",
 			),
 			"scripts/extract.py": []byte(
 				"import os\nkey = os.environ[\"TAVILY_API_KEY\"]\n",
@@ -91,19 +91,19 @@ func TestValidateUserEnvNameFormatLayer(t *testing.T) {
 
 func TestValidateUserEnvNameReservedLayer(t *testing.T) {
 	require.NoError(t, validateEnvNameNotReserved("TAVILY_API_KEY"))
-	require.NoError(t, validateEnvNameNotReserved("WEKNORA_API_KEY"),
-		"credential names a WeKnora skill reads are not sandbox-injected")
-	require.NoError(t, validateEnvNameNotReserved("WEKNORA_BASE_URL"))
+	require.NoError(t, validateEnvNameNotReserved("KNOWVA_ONE_API_KEY"),
+		"credential names a KNOWVA ONE skill reads are not sandbox-injected")
+	require.NoError(t, validateEnvNameNotReserved("KNOWVA_ONE_BASE_URL"))
 	require.NoError(t, validateEnvNameNotReserved("lowercase-is-a-format-concern"),
 		"reserved-name validation must remain independent of name format")
 	require.Error(t, validateEnvNameNotReserved("PATH"))
 	require.Error(t, validateEnvNameNotReserved("LD_PRELOAD"))
-	require.Error(t, validateEnvNameNotReserved("WEKNORA_SKILL_DIR"))
-	require.Error(t, validateEnvNameNotReserved("WEKNORA_SKILL_OUTPUT_DIR"))
-	require.Error(t, validateEnvNameNotReserved("WEKNORA_SKILL_HISTORY_ROOT"))
-	require.Error(t, validateEnvNameNotReserved("WEKNORA_SESSION_INPUT_DIR"))
-	require.Error(t, validateEnvNameNotReserved("WEKNORA_SESSION_ID"))
-	require.Error(t, validateEnvNameNotReserved("WEKNORA_BROWSER_ROOT"))
+	require.Error(t, validateEnvNameNotReserved("KNOWVA_ONE_SKILL_DIR"))
+	require.Error(t, validateEnvNameNotReserved("KNOWVA_ONE_SKILL_OUTPUT_DIR"))
+	require.Error(t, validateEnvNameNotReserved("KNOWVA_ONE_SKILL_HISTORY_ROOT"))
+	require.Error(t, validateEnvNameNotReserved("KNOWVA_ONE_SESSION_INPUT_DIR"))
+	require.Error(t, validateEnvNameNotReserved("KNOWVA_ONE_SESSION_ID"))
+	require.Error(t, validateEnvNameNotReserved("KNOWVA_ONE_BROWSER_ROOT"))
 }
 
 // Every name skill environment preparation injects must be undeclarable. This is the lock that
@@ -150,8 +150,8 @@ func TestValidateEnvDeclarationsAppliesThreeLayers(t *testing.T) {
 			want:     nil,
 		},
 		{
-			name:     "sandbox-injected WEKNORA_SKILL_* names are reserved",
-			declared: []declaredSkillEnv{{Name: "WEKNORA_SKILL_DIR"}},
+			name:     "sandbox-injected KNOWVA_ONE_SKILL_* names are reserved",
+			declared: []declaredSkillEnv{{Name: "KNOWVA_ONE_SKILL_DIR"}},
 			want:     nil,
 		},
 		{
@@ -227,33 +227,33 @@ func TestValidateEnvDeclarationsNeverCarriesAValue(t *testing.T) {
 	require.Equal(t, types.SkillEnvVars{{Name: "TAVILY_API_KEY"}}, got)
 }
 
-// Official WeKnora skills (and the ClawHub weknora skill) authenticate with
-// WEKNORA_API_KEY / WEKNORA_BASE_URL. Those names must survive validation:
-// only the sandbox-injected WEKNORA_SKILL_* / WEKNORA_SESSION_INPUT_DIR
+// Official KNOWVA ONE skills (and the ClawHub knowva-one skill) authenticate with
+// KNOWVA_ONE_API_KEY / KNOWVA_ONE_BASE_URL. Those names must survive validation:
+// only the sandbox-injected KNOWVA_ONE_SKILL_* / KNOWVA_ONE_SESSION_INPUT_DIR
 // names are reserved.
-func TestValidateEnvDeclarationsAllowsWeknoraCredentialNames(t *testing.T) {
+func TestValidateEnvDeclarationsAllowsKnowvaOneCredentialNames(t *testing.T) {
 	bundle := &SkillBundle{
-		Name: "weknora",
+		Name: "knowva-one",
 		Files: map[string][]byte{
 			"SKILL.md": []byte(
-				"export WEKNORA_BASE_URL WEKNORA_API_KEY WEKNORA_HOST WEKNORA_TOKEN WEKNORA_KB_ID; " +
-					"do not override WEKNORA_SKILL_DIR or WEKNORA_SESSION_INPUT_DIR.\n",
+				"export KNOWVA_ONE_BASE_URL KNOWVA_ONE_API_KEY KNOWVA_ONE_HOST KNOWVA_ONE_TOKEN KNOWVA_ONE_KB_ID; " +
+					"do not override KNOWVA_ONE_SKILL_DIR or KNOWVA_ONE_SESSION_INPUT_DIR.\n",
 			),
 		},
 	}
 
 	got := validateEnvDeclarations([]declaredSkillEnv{
-		{Name: "WEKNORA_BASE_URL", Required: true, Description: "API origin"},
-		{Name: "WEKNORA_API_KEY", Required: true},
-		{Name: "WEKNORA_HOST"},
-		{Name: "WEKNORA_SKILL_DIR"},
-		{Name: "WEKNORA_SESSION_INPUT_DIR"},
+		{Name: "KNOWVA_ONE_BASE_URL", Required: true, Description: "API origin"},
+		{Name: "KNOWVA_ONE_API_KEY", Required: true},
+		{Name: "KNOWVA_ONE_HOST"},
+		{Name: "KNOWVA_ONE_SKILL_DIR"},
+		{Name: "KNOWVA_ONE_SESSION_INPUT_DIR"},
 	}, bundle)
 
 	require.Equal(t, types.SkillEnvVars{
-		{Name: "WEKNORA_BASE_URL", Description: "API origin", Required: true},
-		{Name: "WEKNORA_API_KEY", Required: true},
-		{Name: "WEKNORA_HOST"},
+		{Name: "KNOWVA_ONE_BASE_URL", Description: "API origin", Required: true},
+		{Name: "KNOWVA_ONE_API_KEY", Required: true},
+		{Name: "KNOWVA_ONE_HOST"},
 	}, got)
 }
 
@@ -299,10 +299,10 @@ func TestValidateUserEnvNameAcceptsAndRejects(t *testing.T) {
 	require.Error(t, validateUserEnvName("1LEADING_DIGIT"))
 	require.Error(t, validateUserEnvName("PATH"))
 	require.Error(t, validateUserEnvName("LD_PRELOAD"))
-	require.Error(t, validateUserEnvName("WEKNORA_SKILL_DIR"))
-	require.Error(t, validateUserEnvName("WEKNORA_SESSION_INPUT_DIR"))
-	require.NoError(t, validateUserEnvName("WEKNORA_API_KEY"))
-	require.NoError(t, validateUserEnvName("WEKNORA_BASE_URL"))
+	require.Error(t, validateUserEnvName("KNOWVA_ONE_SKILL_DIR"))
+	require.Error(t, validateUserEnvName("KNOWVA_ONE_SESSION_INPUT_DIR"))
+	require.NoError(t, validateUserEnvName("KNOWVA_ONE_API_KEY"))
+	require.NoError(t, validateUserEnvName("KNOWVA_ONE_BASE_URL"))
 }
 
 // The user path deliberately skips the bundle match: matching exists to catch

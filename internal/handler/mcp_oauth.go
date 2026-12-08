@@ -8,14 +8,14 @@ import (
 	"strings"
 	"time"
 
-	"github.com/Tencent/WeKnora/internal/agent/approval"
-	"github.com/Tencent/WeKnora/internal/config"
-	"github.com/Tencent/WeKnora/internal/errors"
-	"github.com/Tencent/WeKnora/internal/logger"
-	"github.com/Tencent/WeKnora/internal/mcp"
-	"github.com/Tencent/WeKnora/internal/types"
-	"github.com/Tencent/WeKnora/internal/types/interfaces"
-	secutils "github.com/Tencent/WeKnora/internal/utils"
+	"github.com/theprometheusorg/knowva-one/internal/agent/approval"
+	"github.com/theprometheusorg/knowva-one/internal/config"
+	"github.com/theprometheusorg/knowva-one/internal/errors"
+	"github.com/theprometheusorg/knowva-one/internal/logger"
+	"github.com/theprometheusorg/knowva-one/internal/mcp"
+	"github.com/theprometheusorg/knowva-one/internal/types"
+	"github.com/theprometheusorg/knowva-one/internal/types/interfaces"
+	secutils "github.com/theprometheusorg/knowva-one/internal/utils"
 	"github.com/gin-gonic/gin"
 )
 
@@ -173,7 +173,7 @@ type mcpOAuthAssertionRequest struct {
 
 // AssertionGrant obtains the current user's token with the JWT bearer grant
 // (RFC 7523) instead of the browser authorization code flow. It is for
-// applications that run WeKnora behind their own sign-in and call it for
+// applications that run KNOWVA ONE behind their own sign-in and call it for
 // their users, where no browser can follow an authorization redirect. The
 // grant uses the OAuth client already registered for the service, and the
 // token is stored exactly like one obtained through the callback.

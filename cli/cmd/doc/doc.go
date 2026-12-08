@@ -1,4 +1,4 @@
-// Package doc implements the `weknora doc` subtree (list / view / upload /
+// Package doc implements the `knowva-one doc` subtree (list / view / upload /
 // fetch / create / download / delete / wait). Upload supports --recursive /
 // --glob for bulk ingestion from local files. Fetch ingests a remote URL.
 // Create adds a knowledge entry from inline text content.
@@ -12,10 +12,10 @@ package doc
 import (
 	"github.com/spf13/cobra"
 
-	"github.com/Tencent/WeKnora/cli/internal/cmdutil"
+	"github.com/theprometheusorg/knowva-one/cli/internal/cmdutil"
 )
 
-// NewCmd builds the `weknora doc` parent command.
+// NewCmd builds the `knowva-one doc` parent command.
 func NewCmd(f *cmdutil.Factory) *cobra.Command {
 	cmd := &cobra.Command{
 		Use:   "doc",

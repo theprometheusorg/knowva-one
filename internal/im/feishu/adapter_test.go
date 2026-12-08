@@ -9,7 +9,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/Tencent/WeKnora/internal/im"
+	"github.com/theprometheusorg/knowva-one/internal/im"
 	"github.com/gin-gonic/gin"
 )
 

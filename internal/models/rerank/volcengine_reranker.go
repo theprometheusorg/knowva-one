@@ -4,9 +4,9 @@ import (
 	"strings"
 	"time"
 
-	"github.com/Tencent/WeKnora/internal/models/api"
-	"github.com/Tencent/WeKnora/internal/models/api/volcengineknowledge"
-	modelruntime "github.com/Tencent/WeKnora/internal/models/runtime"
+	"github.com/theprometheusorg/knowva-one/internal/models/api"
+	"github.com/theprometheusorg/knowva-one/internal/models/api/volcengineknowledge"
+	modelruntime "github.com/theprometheusorg/knowva-one/internal/models/runtime"
 )
 
 const (

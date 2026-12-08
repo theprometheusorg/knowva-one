@@ -8,7 +8,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/Tencent/WeKnora/internal/filetransport"
+	"github.com/theprometheusorg/knowva-one/internal/filetransport"
 	"github.com/stretchr/testify/require"
 	"github.com/volcengine/ve-tos-golang-sdk/v2/tos"
 )

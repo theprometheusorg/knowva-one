@@ -5,8 +5,8 @@ import (
 	"errors"
 	"testing"
 
-	"github.com/Tencent/WeKnora/internal/types"
-	"github.com/Tencent/WeKnora/internal/types/interfaces"
+	"github.com/theprometheusorg/knowva-one/internal/types"
+	"github.com/theprometheusorg/knowva-one/internal/types/interfaces"
 	"github.com/stretchr/testify/require"
 )
 
@@ -30,7 +30,7 @@ func TestIMResourceAccessFailsClosed(t *testing.T) {
 		"organization deleted", "catalog failure", "sharing failure", "missing identity",
 		"other selected KB", "no KBs", "explicit KB restriction",
 	}
-	for _, externalURL := range []string{"", "https://weknora.example"} {
+	for _, externalURL := range []string{"", "https://knowva-one.example"} {
 		for _, scenario := range cases {
 			t.Run(scenario+externalURL, func(t *testing.T) {
 				f := newIMResourceStorageFixture(t)

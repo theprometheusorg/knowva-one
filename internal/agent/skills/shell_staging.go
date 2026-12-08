@@ -9,7 +9,7 @@ import (
 	"sort"
 	"strings"
 
-	"github.com/Tencent/WeKnora/internal/sandbox"
+	"github.com/theprometheusorg/knowva-one/internal/sandbox"
 )
 
 const (

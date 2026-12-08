@@ -10,9 +10,9 @@ import (
 	"strings"
 	"time"
 
-	"github.com/Tencent/WeKnora/internal/logger"
-	"github.com/Tencent/WeKnora/internal/types"
-	"github.com/Tencent/WeKnora/internal/types/interfaces"
+	"github.com/theprometheusorg/knowva-one/internal/logger"
+	"github.com/theprometheusorg/knowva-one/internal/types"
+	"github.com/theprometheusorg/knowva-one/internal/types/interfaces"
 )
 
 const (
@@ -72,7 +72,7 @@ func metasoScope(extraConfig map[string]string) string {
 
 func (p *MetasoProvider) Name() string { return "metaso" }
 
-// Search queries the Metaso API and converts its results to WeKnora's format.
+// Search queries the Metaso API and converts its results to KNOWVA ONE's format.
 func (p *MetasoProvider) Search(ctx context.Context, request types.WebSearchRequest) ([]*types.WebSearchResult, error) {
 	maxResults, includeDate := request.MaxResults, request.IncludeDate
 	query := strings.TrimSpace(request.Query)

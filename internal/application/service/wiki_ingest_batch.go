@@ -13,13 +13,13 @@ import (
 	"time"
 	"unicode/utf8"
 
-	"github.com/Tencent/WeKnora/internal/agent"
-	apprepo "github.com/Tencent/WeKnora/internal/application/repository"
-	"github.com/Tencent/WeKnora/internal/logger"
-	"github.com/Tencent/WeKnora/internal/models/chat"
-	"github.com/Tencent/WeKnora/internal/tracing/langfuse"
-	"github.com/Tencent/WeKnora/internal/types"
-	"github.com/Tencent/WeKnora/internal/types/interfaces"
+	"github.com/theprometheusorg/knowva-one/internal/agent"
+	apprepo "github.com/theprometheusorg/knowva-one/internal/application/repository"
+	"github.com/theprometheusorg/knowva-one/internal/logger"
+	"github.com/theprometheusorg/knowva-one/internal/models/chat"
+	"github.com/theprometheusorg/knowva-one/internal/tracing/langfuse"
+	"github.com/theprometheusorg/knowva-one/internal/types"
+	"github.com/theprometheusorg/knowva-one/internal/types/interfaces"
 	"github.com/google/uuid"
 	"github.com/hibiken/asynq"
 	"golang.org/x/sync/errgroup"
@@ -2764,7 +2764,7 @@ func (s *wikiIngestService) reduceSlugUpdatesOnce(
 // missing. When a concurrent batch created the same slug after the
 // snapshot, GetOrCreatePage reports created=false and the content is
 // applied through the normal versioned UpdatePage instead of failing
-// the batch on the unique-key conflict (Tencent/WeKnora#5656).
+// the batch on the unique-key conflict (theprometheusorg/knowva-one#5656).
 func (s *wikiIngestService) createWikiPageOrUpdate(
 	ctx, writeCtx context.Context, page *types.WikiPage,
 ) (updateDeferred bool, err error) {

@@ -8,9 +8,9 @@ import (
 	"slices"
 	"strings"
 
-	"github.com/Tencent/WeKnora/internal/agent/collaboration"
-	"github.com/Tencent/WeKnora/internal/agent/tools"
-	"github.com/Tencent/WeKnora/internal/types"
+	"github.com/theprometheusorg/knowva-one/internal/agent/collaboration"
+	"github.com/theprometheusorg/knowva-one/internal/agent/tools"
+	"github.com/theprometheusorg/knowva-one/internal/types"
 )
 
 // childSource is set only after AgentQA has resolved the actual model. It is
@@ -190,7 +190,7 @@ func inheritedToolOwnsPolicy(name string) bool {
 	switch name {
 	case "send_message", "ask_user", tools.ToolCallMCPTool, tools.ToolDiscoverMCPTools,
 		"find_operations", "run_operation", "open_page", "view_page", "read_page", "fill_page", "select_tab",
-		tools.ToolSearchWeKnoraDocs, tools.ToolReadWeKnoraDoc:
+		tools.ToolSearchKnowvaOneDocs, tools.ToolReadKnowvaOneDoc:
 		return true
 	}
 	return false

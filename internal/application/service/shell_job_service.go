@@ -11,13 +11,13 @@ import (
 	"sync/atomic"
 	"time"
 
-	"github.com/Tencent/WeKnora/internal/agent/tools"
-	"github.com/Tencent/WeKnora/internal/background"
-	"github.com/Tencent/WeKnora/internal/logger"
-	"github.com/Tencent/WeKnora/internal/sandbox"
-	"github.com/Tencent/WeKnora/internal/tracing/langfuse"
-	"github.com/Tencent/WeKnora/internal/types"
-	"github.com/Tencent/WeKnora/internal/types/interfaces"
+	"github.com/theprometheusorg/knowva-one/internal/agent/tools"
+	"github.com/theprometheusorg/knowva-one/internal/background"
+	"github.com/theprometheusorg/knowva-one/internal/logger"
+	"github.com/theprometheusorg/knowva-one/internal/sandbox"
+	"github.com/theprometheusorg/knowva-one/internal/tracing/langfuse"
+	"github.com/theprometheusorg/knowva-one/internal/types"
+	"github.com/theprometheusorg/knowva-one/internal/types/interfaces"
 )
 
 const (
@@ -39,11 +39,11 @@ const (
 		"It shares the workspace with your other tools: do not edit files it is writing. " +
 		"Cancel it once you no longer need it. " +
 		"Do not pipe the command through tail or head: the job log stays empty until that pipe closes."
-	shellJobNoteRunningLite = " It runs in the user's project directory and stops if WeKnora Lite is closed. " +
+	shellJobNoteRunningLite = " It runs in the user's project directory and stops if KNOWVA ONE Lite is closed. " +
 		"Other chats on the same project can still write to this directory."
 	shellJobNoteLost = "The sandbox was replaced or the job's watcher died, so the result is unknown. " +
 		"Re-run it, or use shell_exec if it is short."
-	shellJobNoteLostLite = "WeKnora Lite was closed while it was running."
+	shellJobNoteLostLite = "KNOWVA ONE Lite was closed while it was running."
 )
 
 // LocalShellJobs is the Lite host implementation contract. The remote service

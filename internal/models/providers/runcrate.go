@@ -21,8 +21,8 @@ package providers
 import (
 	_ "embed"
 
-	"github.com/Tencent/WeKnora/internal/models/api"
-	"github.com/Tencent/WeKnora/internal/types"
+	"github.com/theprometheusorg/knowva-one/internal/models/api"
+	"github.com/theprometheusorg/knowva-one/internal/types"
 )
 
 //go:embed assets/runcrate.svg
@@ -42,7 +42,7 @@ func newRuncrateProvider() *Definition {
 		Description: "deepseek-ai/DeepSeek-V4.1-Flash, zai-org/GLM-5.3, Qwen/Qwen3.8-Flash, " +
 			"Qwen/Qwen3-Embedding-8B, etc.",
 		Website: "https://www.runcrate.ai/inference/free" +
-			"?utm_source=WeKnora&utm_medium=directory&utm_campaign=gpu_pricing",
+			"?utm_source=knowva-one&utm_medium=directory&utm_campaign=gpu_pricing",
 		Icon:         runcrateIcon,
 		API:          api.APIOpenAICompletions,
 		Order:        53,

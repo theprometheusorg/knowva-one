@@ -1,4 +1,4 @@
-// Command weknora is a CLI for Tencent WeKnora knowledge bases.
+// Command knowva-one is a CLI for KNOWVA ONE knowledge bases.
 package main
 
 import (
@@ -7,7 +7,7 @@ import (
 	"os/signal"
 	"syscall"
 
-	"github.com/Tencent/WeKnora/cli/cmd"
+	"github.com/theprometheusorg/knowva-one/cli/cmd"
 )
 
 func main() {

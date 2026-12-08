@@ -31,8 +31,8 @@ import (
 	"strings"
 	"time"
 
-	"github.com/Tencent/WeKnora/internal/sandbox/admission"
-	"github.com/Tencent/WeKnora/internal/types"
+	"github.com/theprometheusorg/knowva-one/internal/sandbox/admission"
+	"github.com/theprometheusorg/knowva-one/internal/types"
 )
 
 // ErrSandboxConfigNotFound means the referenced config is gone (deleted, or

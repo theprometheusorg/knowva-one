@@ -3,11 +3,11 @@ package sourceloc
 import (
 	"testing"
 
-	"github.com/Tencent/WeKnora/internal/types"
+	"github.com/theprometheusorg/knowva-one/internal/types"
 	"github.com/stretchr/testify/require"
 )
 
-// Regression test for Tencent/WeKnora#5617: a unit whose text survives only
+// Regression test for theprometheusorg/knowva-one#5617: a unit whose text survives only
 // in a displaced spot (here a figure caption at the end of the document,
 // in the real report a title dropped from its page body) used to jump the
 // match cursor past every later unit, so a whole section lost its source

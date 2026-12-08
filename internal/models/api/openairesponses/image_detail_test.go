@@ -3,7 +3,7 @@ package openairesponses
 import (
 	"testing"
 
-	"github.com/Tencent/WeKnora/internal/models/api"
+	"github.com/theprometheusorg/knowva-one/internal/models/api"
 )
 
 // Same contract as the completions path (#3451): no detail unless the caller

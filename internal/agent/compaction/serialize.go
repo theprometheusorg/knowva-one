@@ -6,8 +6,8 @@ import (
 	"sort"
 	"strings"
 
-	agenttoken "github.com/Tencent/WeKnora/internal/agent/token"
-	"github.com/Tencent/WeKnora/internal/models/chat"
+	agenttoken "github.com/theprometheusorg/knowva-one/internal/agent/token"
+	"github.com/theprometheusorg/knowva-one/internal/models/chat"
 )
 
 const (

@@ -1,4 +1,4 @@
-// Package productdocs indexes the WeKnora documentation bundled with the
+// Package productdocs indexes the KNOWVA ONE documentation bundled with the
 // server, so the built-in assistant can answer how the product works from
 // the docs of the running version.
 package productdocs
@@ -16,7 +16,7 @@ import (
 	"unicode"
 	"unicode/utf8"
 
-	websitedocs "github.com/Tencent/WeKnora/website-docs"
+	websitedocs "github.com/theprometheusorg/knowva-one/website-docs"
 )
 
 // Categories are the documentation's sidebar groups, in site order. They

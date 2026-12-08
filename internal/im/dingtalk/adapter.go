@@ -17,9 +17,9 @@ import (
 	"github.com/google/uuid"
 	"github.com/open-dingtalk/dingtalk-stream-sdk-go/chatbot"
 
-	"github.com/Tencent/WeKnora/internal/im"
-	"github.com/Tencent/WeKnora/internal/logger"
-	secutils "github.com/Tencent/WeKnora/internal/utils"
+	"github.com/theprometheusorg/knowva-one/internal/im"
+	"github.com/theprometheusorg/knowva-one/internal/logger"
+	secutils "github.com/theprometheusorg/knowva-one/internal/utils"
 )
 
 // httpClient is a shared HTTP client with a reasonable timeout for DingTalk API calls.
@@ -225,7 +225,7 @@ func parseAudioContent(msgtype string, content json.RawMessage) (string, bool) {
 	return text, true
 }
 
-// parseFileContent maps a DingTalk msgtype + content object to WeKnora's file
+// parseFileContent maps a DingTalk msgtype + content object to KNOWVA ONE's file
 // message fields. Returns ok=false for non-file/picture message types so the
 // caller keeps its text handling. Picture messages have no fileName; the IM
 // service appends an extension after download.

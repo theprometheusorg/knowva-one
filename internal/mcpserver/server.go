@@ -1,4 +1,4 @@
-// Package mcpserver hosts WeKnora's own MCP server surface: the Streamable
+// Package mcpserver hosts KNOWVA ONE's own MCP server surface: the Streamable
 // HTTP endpoint that external MCP clients (Claude Desktop, Cursor, VS Code
 // Copilot, ...) connect to. Every request is authenticated by
 // middleware.MCPEndpointAuth against a workspace MCPEndpoint row, and the
@@ -18,11 +18,11 @@ import (
 	"sync"
 	"time"
 
-	"github.com/Tencent/WeKnora/internal/config"
-	"github.com/Tencent/WeKnora/internal/logger"
-	"github.com/Tencent/WeKnora/internal/ratelimit"
-	"github.com/Tencent/WeKnora/internal/types"
-	"github.com/Tencent/WeKnora/internal/types/interfaces"
+	"github.com/theprometheusorg/knowva-one/internal/config"
+	"github.com/theprometheusorg/knowva-one/internal/logger"
+	"github.com/theprometheusorg/knowva-one/internal/ratelimit"
+	"github.com/theprometheusorg/knowva-one/internal/types"
+	"github.com/theprometheusorg/knowva-one/internal/types/interfaces"
 	"github.com/mark3labs/mcp-go/mcp"
 	"github.com/mark3labs/mcp-go/server"
 	"github.com/redis/go-redis/v9"
@@ -30,7 +30,7 @@ import (
 )
 
 const (
-	serverName    = "weknora"
+	serverName    = "knowva-one"
 	serverVersion = "1.0.0"
 
 	rateLimitKeyPrefix = "mcp:endpoint:ratelimit:"
@@ -128,7 +128,7 @@ func (s *Server) Handler() http.Handler {
 	return s.handler
 }
 
-const serverInstructions = "WeKnora knowledge workspace. Start with list_knowledge_bases to see what is in scope, " +
+const serverInstructions = "KNOWVA ONE knowledge workspace. Start with list_knowledge_bases to see what is in scope, " +
 	"then use search_knowledge for semantic questions, grep_chunks for exact keywords, read_document to read " +
 	"a whole document, and ask to get a synthesized answer with citations. Wiki tools browse the generated " +
 	"wiki when a knowledge base has one. Write tools (add/update/delete_document) exist only on endpoints " +

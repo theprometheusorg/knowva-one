@@ -4,8 +4,8 @@ package models
 import (
 	"encoding/json"
 
-	"github.com/Tencent/WeKnora/internal/models/api"
-	"github.com/Tencent/WeKnora/internal/types"
+	"github.com/theprometheusorg/knowva-one/internal/models/api"
+	"github.com/theprometheusorg/knowva-one/internal/types"
 )
 
 // ModelCost is priced per million tokens, in USD unless Currency says otherwise.
@@ -24,7 +24,7 @@ type ModelCost struct {
 type ModelSpec struct {
 	ID   string `json:"id"`
 	Name string `json:"name,omitempty"`
-	// Type is the WeKnora model type this entry describes. Chat models with
+	// Type is the KNOWVA ONE model type this entry describes. Chat models with
 	// image input are still KnowledgeQA; the UI derives VLM eligibility from
 	// Input. Embedding / Rerank / ASR entries exist for the model picker.
 	Type types.ModelType `json:"type,omitempty"`

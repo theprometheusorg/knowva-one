@@ -6,8 +6,8 @@ import (
 	"net/url"
 	"strings"
 
-	"github.com/Tencent/WeKnora/internal/types"
-	"github.com/Tencent/WeKnora/internal/types/interfaces"
+	"github.com/theprometheusorg/knowva-one/internal/types"
+	"github.com/theprometheusorg/knowva-one/internal/types/interfaces"
 	"github.com/google/uuid"
 )
 
@@ -26,7 +26,7 @@ func NewResourceCatalogWithStorage(
 			global.Config.PathPrefix = ""
 		case "s3", "oss", "obs":
 			if global.Config.PathPrefix == "" {
-				global.Config.PathPrefix = "weknora/"
+				global.Config.PathPrefix = "knowva-one/"
 			}
 		}
 		if global.Provider == "s3" {

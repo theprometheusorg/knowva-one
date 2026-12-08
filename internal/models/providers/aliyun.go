@@ -80,8 +80,8 @@ import (
 	_ "embed"
 	"strings"
 
-	"github.com/Tencent/WeKnora/internal/models/api"
-	"github.com/Tencent/WeKnora/internal/types"
+	"github.com/theprometheusorg/knowva-one/internal/models/api"
+	"github.com/theprometheusorg/knowva-one/internal/types"
 )
 
 //go:embed assets/aliyun.svg
@@ -166,7 +166,7 @@ func newAliyunProvider() *Definition {
 			// Multimodal models "不支持OpenAI兼容接口" and override the protocol
 			// in models.json. The native APIs' text_type / instruct are not
 			// declared: both change the document vectors
-			// (Tencent/WeKnora#1401).
+			// (theprometheusorg/knowva-one#1401).
 			Embeddings: api.EmbeddingsCompat{
 				SendEncodingFormat: api.Ptr(true),
 				DimensionsField:    api.Ptr("dimensions"),

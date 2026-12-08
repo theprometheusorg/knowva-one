@@ -7,9 +7,9 @@ import (
 	"time"
 	"unicode/utf8"
 
-	apperrors "github.com/Tencent/WeKnora/internal/errors"
-	"github.com/Tencent/WeKnora/internal/types"
-	"github.com/Tencent/WeKnora/internal/types/interfaces"
+	apperrors "github.com/theprometheusorg/knowva-one/internal/errors"
+	"github.com/theprometheusorg/knowva-one/internal/types"
+	"github.com/theprometheusorg/knowva-one/internal/types/interfaces"
 	"github.com/google/uuid"
 )
 
@@ -22,7 +22,7 @@ func (s *TenantSkillService) withInstallSteerLock(
 	sessionID string,
 	fn func(context.Context) error,
 ) error {
-	return s.withSkillLock(ctx, "weknora-skill-steer-lock:"+sessionID, fn)
+	return s.withSkillLock(ctx, "knowva-one-skill-steer-lock:"+sessionID, fn)
 }
 
 // SkillInstallGuidance describes one instruction and its delivery state.

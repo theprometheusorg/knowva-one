@@ -10,10 +10,10 @@ import (
 	"strings"
 	"time"
 
-	"github.com/Tencent/WeKnora/internal/application/repository"
-	"github.com/Tencent/WeKnora/internal/sandbox"
-	"github.com/Tencent/WeKnora/internal/types"
-	secutils "github.com/Tencent/WeKnora/internal/utils"
+	"github.com/theprometheusorg/knowva-one/internal/application/repository"
+	"github.com/theprometheusorg/knowva-one/internal/sandbox"
+	"github.com/theprometheusorg/knowva-one/internal/types"
+	secutils "github.com/theprometheusorg/knowva-one/internal/utils"
 )
 
 type stagedSessionAttachment struct {
@@ -554,7 +554,7 @@ func buildSandboxAttachmentsPrompt(attachments []stagedSessionAttachment, layout
 		if workspace == "" {
 			workspace = remote.Root
 		}
-		b.WriteString(" $WEKNORA_SKILL_OUTPUT_DIR (" + escapeAttachmentXML(outputDir) + ") " +
+		b.WriteString(" $KNOWVA_ONE_SKILL_OUTPUT_DIR (" + escapeAttachmentXML(outputDir) + ") " +
 			"is the only directory collected for download, so put finished deliverables there " +
 			"and keep drafts and intermediate files in any other directory under " +
 			escapeAttachmentXML(workspace) + ".")

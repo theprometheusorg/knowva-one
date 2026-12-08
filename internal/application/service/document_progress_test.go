@@ -11,7 +11,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/Tencent/WeKnora/internal/types"
+	"github.com/theprometheusorg/knowva-one/internal/types"
 	"github.com/hibiken/asynq"
 	"github.com/stretchr/testify/require"
 	"gorm.io/driver/postgres"
@@ -49,8 +49,8 @@ func (q *progressTestQueue) Enqueue(task *asynq.Task, options ...asynq.Option) (
 
 func progressTestDB(t *testing.T) *gorm.DB {
 	t.Helper()
-	if dsn := os.Getenv("WEKNORA_TEST_POSTGRES_DSN"); dsn != "" {
-		require.Contains(t, dsn, "dbname=weknora_task_progress_test", "use a disposable task-progress database")
+	if dsn := os.Getenv("KNOWVA_ONE_TEST_POSTGRES_DSN"); dsn != "" {
+		require.Contains(t, dsn, "dbname=knowva_one_task_progress_test", "use a disposable task-progress database")
 		config := &gorm.Config{Logger: logger.Default.LogMode(logger.Silent)}
 		base, err := gorm.Open(postgres.Open(dsn), config)
 		require.NoError(t, err)

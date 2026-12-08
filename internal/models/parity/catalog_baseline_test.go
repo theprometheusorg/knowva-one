@@ -8,11 +8,11 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/Tencent/WeKnora/internal/models/api"
-	"github.com/Tencent/WeKnora/internal/models/chat"
-	"github.com/Tencent/WeKnora/internal/models/providers"
-	modelruntime "github.com/Tencent/WeKnora/internal/models/runtime"
-	"github.com/Tencent/WeKnora/internal/types"
+	"github.com/theprometheusorg/knowva-one/internal/models/api"
+	"github.com/theprometheusorg/knowva-one/internal/models/chat"
+	"github.com/theprometheusorg/knowva-one/internal/models/providers"
+	modelruntime "github.com/theprometheusorg/knowva-one/internal/models/runtime"
+	"github.com/theprometheusorg/knowva-one/internal/types"
 	"github.com/stretchr/testify/require"
 )
 
@@ -93,7 +93,7 @@ func TestCatalogMigrationBaseline(t *testing.T) {
 		}
 	}
 	const path = "testdata/catalog-baseline.json"
-	if os.Getenv("WEKNORA_UPDATE_MODEL_BASELINE") == "1" {
+	if os.Getenv("KNOWVA_ONE_UPDATE_MODEL_BASELINE") == "1" {
 		data, err := json.MarshalIndent(actual, "", "  ")
 		require.NoError(t, err)
 		require.NoError(t, os.MkdirAll("testdata", 0o755))

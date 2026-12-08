@@ -3,7 +3,7 @@ package slack
 import (
 	"testing"
 
-	"github.com/Tencent/WeKnora/internal/im"
+	"github.com/theprometheusorg/knowva-one/internal/im"
 	slacklib "github.com/slack-go/slack"
 )
 

@@ -110,7 +110,7 @@ try {
 
   // The product overview links to enduring features independently of the current release.
   for (const feature of [
-    { id: 'work-assistant', button: /^多智能体协作 /, image: 'agent-collaboration', guide: '26-weknora-assistant.html#collaboration' },
+    { id: 'work-assistant', button: /^多智能体协作 /, image: 'agent-collaboration', guide: '26-knowva-one-assistant.html#collaboration' },
     { id: 'automations', button: /^执行权限与审批 /, image: 'assistant-permissions', guide: '28-agent-permissions.html' },
   ]) {
     await page.locator(`#capabilities a[href="#${feature.id}"]`).click();
@@ -129,7 +129,7 @@ try {
 
   // Release and overview films share a player and load only after a playback gesture.
   const releaseFilm = page.getByRole('button', { name: /^v0\.9\.0 工作助手/ });
-  const overviewFilm = page.getByRole('button', { name: /^WeKnora 产品全览/ });
+  const overviewFilm = page.getByRole('button', { name: /^KNOWVA ONE 产品全览/ });
   assert.equal(await page.locator('#demo video').count(), 1);
   assert.equal(await releaseFilm.getAttribute('aria-pressed'), 'true');
   assert.equal(await page.locator('#demo video').getAttribute('src'), null);
@@ -145,12 +145,12 @@ try {
   assert.equal(await overviewFilm.getAttribute('aria-pressed'), 'true');
   assert.equal(await page.locator('#demo video').getAttribute('src'), null);
   assert.equal(await page.locator('#video-caption a').getAttribute('href'), 'https://github.com/user-attachments/assets/2819598d-3140-4623-814a-8162a22b653c');
-  assert.ok(await page.getByRole('button', { name: '播放 WeKnora 产品全览视频，2 分 25 秒', exact: true }).isVisible());
+  assert.ok(await page.getByRole('button', { name: '播放 KNOWVA ONE 产品全览视频，2 分 25 秒', exact: true }).isVisible());
   await releaseFilm.focus();
   await page.keyboard.press('Enter');
   assert.equal(await releaseFilm.getAttribute('aria-pressed'), 'true');
   assert.equal(await page.locator('#demo video').getAttribute('src'), null);
-  assert.equal(await page.locator('#demo video').getAttribute('poster'), '/docs/videos/weknora-v0.9.0-poster.png');
+  assert.equal(await page.locator('#demo video').getAttribute('poster'), '/docs/videos/knowva-one-v0.9.0-poster.png');
 
   // Preferences propagate between open homepage and docs tabs in both directions.
   const docs = await context.newPage();
@@ -236,7 +236,7 @@ try {
         const image = document.querySelector('.wk-brand img');
         return image?.complete && image.naturalWidth === 945 && image.naturalHeight === 650;
       });
-      assert.equal(await page.locator('.wk-brand img').getAttribute('src'), '/docs/_home/brand/weknora-original.png');
+      assert.equal(await page.locator('.wk-brand img').getAttribute('src'), '/docs/_home/brand/knowva-one-original.png');
       await checkVisibleControl(page, '.wk-theme-toggle');
     }
   }

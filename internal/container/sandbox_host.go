@@ -8,12 +8,12 @@ import (
 	"path/filepath"
 	"strings"
 
-	"github.com/Tencent/WeKnora/internal/application/service"
-	"github.com/Tencent/WeKnora/internal/localsandbox"
-	"github.com/Tencent/WeKnora/internal/localsandbox/adapter"
-	"github.com/Tencent/WeKnora/internal/localsandbox/skilltree"
-	"github.com/Tencent/WeKnora/internal/logger"
-	"github.com/Tencent/WeKnora/internal/sandbox"
+	"github.com/theprometheusorg/knowva-one/internal/application/service"
+	"github.com/theprometheusorg/knowva-one/internal/localsandbox"
+	"github.com/theprometheusorg/knowva-one/internal/localsandbox/adapter"
+	"github.com/theprometheusorg/knowva-one/internal/localsandbox/skilltree"
+	"github.com/theprometheusorg/knowva-one/internal/logger"
+	"github.com/theprometheusorg/knowva-one/internal/sandbox"
 )
 
 // Host adapters must not version the user's workspace. This compile-time check
@@ -30,7 +30,7 @@ type hostSandboxDeps struct {
 	homeDir    string
 	appDataDir string
 	// sessionRoot is where auto-allocated session workspaces go. Empty falls
-	// back to ~/.weknora/sessions.
+	// back to ~/.knowva-one/sessions.
 	sessionRoot string
 	skillsRoot  string
 	// projects maps a session to a user-approved project directory.
@@ -163,16 +163,16 @@ func finishHostSandbox(parts *hostSandboxParts, skillsRoot string) service.HostS
 }
 
 func defaultHostSessionRoot(homeDir string) string {
-	return filepath.Join(homeDir, ".weknora", "sessions")
+	return filepath.Join(homeDir, ".knowva-one", "sessions")
 }
 
 func defaultHostSkillsRoot(homeDir string) string {
-	return filepath.Join(homeDir, ".weknora", "skills")
+	return filepath.Join(homeDir, ".knowva-one", "skills")
 }
 
 func hostAppDataDir(home string) string {
 	if dir, err := os.UserConfigDir(); err == nil && strings.TrimSpace(dir) != "" {
-		return filepath.Join(dir, "WeKnora Lite")
+		return filepath.Join(dir, "KNOWVA ONE Lite")
 	}
-	return filepath.Join(home, "Library", "Application Support", "WeKnora Lite")
+	return filepath.Join(home, "Library", "Application Support", "KNOWVA ONE Lite")
 }

@@ -9,28 +9,28 @@ import (
 	"slices"
 	"strings"
 
-	"github.com/Tencent/WeKnora/internal/agent"
-	"github.com/Tencent/WeKnora/internal/agent/approval"
-	"github.com/Tencent/WeKnora/internal/agent/hostreview"
-	"github.com/Tencent/WeKnora/internal/agent/operations"
-	"github.com/Tencent/WeKnora/internal/agent/skills"
-	"github.com/Tencent/WeKnora/internal/agent/tools"
-	"github.com/Tencent/WeKnora/internal/application/access"
-	"github.com/Tencent/WeKnora/internal/application/attachment"
-	"github.com/Tencent/WeKnora/internal/application/repository"
-	"github.com/Tencent/WeKnora/internal/background"
-	"github.com/Tencent/WeKnora/internal/browserskill"
-	"github.com/Tencent/WeKnora/internal/config"
-	"github.com/Tencent/WeKnora/internal/event"
-	"github.com/Tencent/WeKnora/internal/logger"
-	"github.com/Tencent/WeKnora/internal/mcp"
-	"github.com/Tencent/WeKnora/internal/models/chat"
-	"github.com/Tencent/WeKnora/internal/models/rerank"
-	"github.com/Tencent/WeKnora/internal/productdocs"
-	"github.com/Tencent/WeKnora/internal/sandbox"
-	"github.com/Tencent/WeKnora/internal/types"
-	"github.com/Tencent/WeKnora/internal/types/interfaces"
-	secutils "github.com/Tencent/WeKnora/internal/utils"
+	"github.com/theprometheusorg/knowva-one/internal/agent"
+	"github.com/theprometheusorg/knowva-one/internal/agent/approval"
+	"github.com/theprometheusorg/knowva-one/internal/agent/hostreview"
+	"github.com/theprometheusorg/knowva-one/internal/agent/operations"
+	"github.com/theprometheusorg/knowva-one/internal/agent/skills"
+	"github.com/theprometheusorg/knowva-one/internal/agent/tools"
+	"github.com/theprometheusorg/knowva-one/internal/application/access"
+	"github.com/theprometheusorg/knowva-one/internal/application/attachment"
+	"github.com/theprometheusorg/knowva-one/internal/application/repository"
+	"github.com/theprometheusorg/knowva-one/internal/background"
+	"github.com/theprometheusorg/knowva-one/internal/browserskill"
+	"github.com/theprometheusorg/knowva-one/internal/config"
+	"github.com/theprometheusorg/knowva-one/internal/event"
+	"github.com/theprometheusorg/knowva-one/internal/logger"
+	"github.com/theprometheusorg/knowva-one/internal/mcp"
+	"github.com/theprometheusorg/knowva-one/internal/models/chat"
+	"github.com/theprometheusorg/knowva-one/internal/models/rerank"
+	"github.com/theprometheusorg/knowva-one/internal/productdocs"
+	"github.com/theprometheusorg/knowva-one/internal/sandbox"
+	"github.com/theprometheusorg/knowva-one/internal/types"
+	"github.com/theprometheusorg/knowva-one/internal/types/interfaces"
+	secutils "github.com/theprometheusorg/knowva-one/internal/utils"
 	"gorm.io/gorm"
 )
 
@@ -672,8 +672,8 @@ func (s *agentService) hostApprovals(chatModel chat.Chat) tools.HostApprovals {
 // manager advertises a SessionFileStore.
 //
 // The skill installer is the exception: write_sandbox_file only accepts
-// /workspace, the installer must write .weknora/requirements.json under
-// /opt/weknora/tenant/skills, and its prompt forbids touching /workspace
+// /workspace, the installer must write .knowva-one/requirements.json under
+// /opt/knowva-one/tenant/skills, and its prompt forbids touching /workspace
 // (that tree is wiped before the snapshot). Offering the file tools made
 // the first write of every install fail, then fall back to a shell heredoc.
 // Install mode gets write_skill_file / edit_skill_file instead, which write
@@ -738,14 +738,14 @@ func registerProductDocTools(ctx context.Context, toolRegistry *tools.ToolRegist
 	}
 	lib, err := productdocs.Default()
 	if lib == nil {
-		logger.Warnf(ctx, "WeKnora documentation tools withheld: %v", err)
+		logger.Warnf(ctx, "KNOWVA ONE documentation tools withheld: %v", err)
 		return
 	}
 	if err != nil {
-		logger.Warnf(ctx, "WeKnora documentation pages left out: %v", err)
+		logger.Warnf(ctx, "KNOWVA ONE documentation pages left out: %v", err)
 	}
-	toolRegistry.RegisterTool(tools.NewSearchWeKnoraDocsTool(lib))
-	toolRegistry.RegisterTool(tools.NewReadWeKnoraDocTool(lib))
+	toolRegistry.RegisterTool(tools.NewSearchKnowvaOneDocsTool(lib))
+	toolRegistry.RegisterTool(tools.NewReadKnowvaOneDocTool(lib))
 }
 
 func (s *agentService) registerSandboxFileTools(
@@ -1714,7 +1714,7 @@ func (s *agentService) registerTools(
 	return nil
 }
 
-// assistantWriteToolRisk are the direct tools of the WeKnora assistant that
+// assistantWriteToolRisk are the direct tools of the KNOWVA ONE assistant that
 // change data outside the operation catalog. Its access level decides which
 // of them ask the user first, as it does for catalog operations.
 var assistantWriteToolRisk = map[string]operations.Risk{

@@ -14,13 +14,13 @@ func TestErrorToDetail_NilSafe(t *testing.T) {
 
 func TestError_WithRetryArgv(t *testing.T) {
 	err := NewError(CodeAuthUnauthenticated, "session expired").
-		WithHint("run `weknora auth login`").
-		WithRetryArgv([]string{"weknora", "auth", "login"})
+		WithHint("run `knowva-one auth login`").
+		WithRetryArgv([]string{"knowva-one", "auth", "login"})
 
-	if !reflect.DeepEqual(err.RetryArgv, []string{"weknora", "auth", "login"}) {
+	if !reflect.DeepEqual(err.RetryArgv, []string{"knowva-one", "auth", "login"}) {
 		t.Errorf("RetryArgv not set; got %v", err.RetryArgv)
 	}
-	if err.Hint != "run `weknora auth login`" {
+	if err.Hint != "run `knowva-one auth login`" {
 		t.Errorf("Hint changed unexpectedly; got %q", err.Hint)
 	}
 }

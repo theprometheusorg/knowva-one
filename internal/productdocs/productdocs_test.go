@@ -9,7 +9,7 @@ import (
 	"testing"
 	"testing/fstest"
 
-	websitedocs "github.com/Tencent/WeKnora/website-docs"
+	websitedocs "github.com/theprometheusorg/knowva-one/website-docs"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 )

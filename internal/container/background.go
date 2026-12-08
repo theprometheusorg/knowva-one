@@ -9,12 +9,12 @@ import (
 
 	"github.com/redis/go-redis/v9"
 
-	"github.com/Tencent/WeKnora/internal/application/service"
-	"github.com/Tencent/WeKnora/internal/application/service/sandboxalloc"
-	"github.com/Tencent/WeKnora/internal/background"
-	"github.com/Tencent/WeKnora/internal/sandbox"
-	"github.com/Tencent/WeKnora/internal/stream"
-	"github.com/Tencent/WeKnora/internal/types/interfaces"
+	"github.com/theprometheusorg/knowva-one/internal/application/service"
+	"github.com/theprometheusorg/knowva-one/internal/application/service/sandboxalloc"
+	"github.com/theprometheusorg/knowva-one/internal/background"
+	"github.com/theprometheusorg/knowva-one/internal/sandbox"
+	"github.com/theprometheusorg/knowva-one/internal/stream"
+	"github.com/theprometheusorg/knowva-one/internal/types/interfaces"
 )
 
 // newBackgroundActivityRegistry returns the registry of live background work.
@@ -47,12 +47,12 @@ func newBackgroundNoticeInbox(streams interfaces.StreamManager) interfaces.Notic
 	return background.NewMemoryNoticeInbox(nil)
 }
 
-// redisNamespace matches the session-binding store: WEKNORA_REDIS_NAMESPACE,
-// or "weknora" when that variable is empty.
+// redisNamespace matches the session-binding store: KNOWVA_ONE_REDIS_NAMESPACE,
+// or "knowva-one" when that variable is empty.
 func redisNamespace() string {
-	namespace := strings.TrimSpace(os.Getenv("WEKNORA_REDIS_NAMESPACE"))
+	namespace := strings.TrimSpace(os.Getenv("KNOWVA_ONE_REDIS_NAMESPACE"))
 	if namespace == "" {
-		return "weknora"
+		return "knowva-one"
 	}
 	return namespace
 }

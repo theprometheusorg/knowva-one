@@ -4,7 +4,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/Tencent/WeKnora/internal/models/chat"
+	"github.com/theprometheusorg/knowva-one/internal/models/chat"
 	"github.com/stretchr/testify/assert"
 )
 

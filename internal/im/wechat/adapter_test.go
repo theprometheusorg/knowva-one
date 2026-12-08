@@ -10,8 +10,8 @@ import (
 	"net/http/httptest"
 	"testing"
 
-	"github.com/Tencent/WeKnora/internal/im"
-	secutils "github.com/Tencent/WeKnora/internal/utils"
+	"github.com/theprometheusorg/knowva-one/internal/im"
+	secutils "github.com/theprometheusorg/knowva-one/internal/utils"
 )
 
 // A WeChat attachment may be up to maxIMAttachmentBytes, which is larger than

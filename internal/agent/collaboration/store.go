@@ -11,7 +11,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/Tencent/WeKnora/internal/types"
+	"github.com/theprometheusorg/knowva-one/internal/types"
 
 	"gorm.io/gorm"
 	"gorm.io/gorm/clause"

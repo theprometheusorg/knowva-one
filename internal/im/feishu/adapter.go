@@ -1,4 +1,4 @@
-// Package feishu implements the Feishu (飞书) IM adapter for WeKnora, and with
+// Package feishu implements the Feishu (飞书) IM adapter for KNOWVA ONE, and with
 // it the Lark adapter: Feishu and Lark are the same product on two isolated
 // clouds (open.feishu.cn and open.larksuite.com) sharing one API surface, so a
 // single implementation serves both. A Region picks the cloud — see region.go.
@@ -32,9 +32,9 @@ import (
 	"time"
 	"unicode/utf8"
 
-	"github.com/Tencent/WeKnora/internal/im"
-	"github.com/Tencent/WeKnora/internal/logger"
-	"github.com/Tencent/WeKnora/internal/utils"
+	"github.com/theprometheusorg/knowva-one/internal/im"
+	"github.com/theprometheusorg/knowva-one/internal/logger"
+	"github.com/theprometheusorg/knowva-one/internal/utils"
 	"github.com/gin-gonic/gin"
 	larkim "github.com/larksuite/oapi-sdk-go/v3/service/im/v1"
 )
@@ -928,7 +928,7 @@ func buildStreamingCardJSON(region Region) string {
 		},
 		"header": map[string]interface{}{
 			"template": "blue",
-			"title":    map[string]string{"tag": "plain_text", "content": "WeKnora"},
+			"title":    map[string]string{"tag": "plain_text", "content": "KNOWVA ONE"},
 		},
 		"body": map[string]interface{}{
 			"elements": []map[string]interface{}{
@@ -1180,7 +1180,7 @@ func (a *Adapter) cardkitUpdateElement(ctx context.Context, accessToken, cardID,
 // Feishu card markdown images use the syntax ![hover_text](image_key) where the
 // value inside the parentheses MUST be an image_key obtained from the Feishu
 // "upload image" API. External HTTP/COS URLs are rejected with
-// code=200570 "card contains invalid image keys". WeKnora's content pipeline
+// code=200570 "card contains invalid image keys". KNOWVA ONE's content pipeline
 // rewrites provider:// storage URLs to signed HTTP URLs, so by the time content
 // reaches the card we must download each referenced image and re-upload it to
 // Feishu to obtain a usable image_key.

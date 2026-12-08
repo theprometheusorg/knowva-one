@@ -12,12 +12,12 @@ import (
 	"testing"
 	"time"
 
-	"github.com/Tencent/WeKnora/internal/datasource"
-	"github.com/Tencent/WeKnora/internal/datasource/connector/feishu/core"
-	"github.com/Tencent/WeKnora/internal/datasource/connector/feishu/drive"
-	"github.com/Tencent/WeKnora/internal/datasource/connector/feishu/wiki"
-	"github.com/Tencent/WeKnora/internal/types"
-	"github.com/Tencent/WeKnora/internal/types/interfaces"
+	"github.com/theprometheusorg/knowva-one/internal/datasource"
+	"github.com/theprometheusorg/knowva-one/internal/datasource/connector/feishu/core"
+	"github.com/theprometheusorg/knowva-one/internal/datasource/connector/feishu/drive"
+	"github.com/theprometheusorg/knowva-one/internal/datasource/connector/feishu/wiki"
+	"github.com/theprometheusorg/knowva-one/internal/types"
+	"github.com/theprometheusorg/knowva-one/internal/types/interfaces"
 	"github.com/hibiken/asynq"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
@@ -359,7 +359,7 @@ func runFeishuSyncRound(
 }
 
 // TestProcessSync_FeishuDeletedDirectlySelectedNodeSkipsAndSyncsRemaining
-// reproduces Tencent/WeKnora#5633 end-to-end through DataSourceService and the
+// reproduces theprometheusorg/knowva-one#5633 end-to-end through DataSourceService and the
 // real Feishu Wiki connector:
 //  1. Directly select doc A and doc B, sync once -> both created in KB.
 //  2. Delete doc A in Feishu (HTTP 400 code=131005 "not found: node has been

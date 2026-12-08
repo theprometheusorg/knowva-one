@@ -7,9 +7,9 @@ import (
 
 	"github.com/gin-gonic/gin"
 
-	"github.com/Tencent/WeKnora/internal/errors"
-	"github.com/Tencent/WeKnora/internal/logger"
-	secutils "github.com/Tencent/WeKnora/internal/utils"
+	"github.com/theprometheusorg/knowva-one/internal/errors"
+	"github.com/theprometheusorg/knowva-one/internal/logger"
+	secutils "github.com/theprometheusorg/knowva-one/internal/utils"
 )
 
 // HostApprovalModes reads and switches the Lite host approval mode of one
@@ -44,7 +44,7 @@ func (h *Handler) checkOwnedHostModeSession(c *gin.Context) (string, bool) {
 func (h *Handler) lookupHostModeSession(c *gin.Context, write bool) (string, bool) {
 	ctx := c.Request.Context()
 	if h.hostModes == nil {
-		_ = c.Error(errors.NewNotFoundError("host approval mode is only available in WeKnora Lite"))
+		_ = c.Error(errors.NewNotFoundError("host approval mode is only available in KNOWVA ONE Lite"))
 		return "", false
 	}
 	id := secutils.SanitizeForLog(c.Param("id"))

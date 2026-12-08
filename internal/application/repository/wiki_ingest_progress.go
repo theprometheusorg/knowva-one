@@ -9,8 +9,8 @@ import (
 	"strings"
 	"time"
 
-	"github.com/Tencent/WeKnora/internal/types"
-	"github.com/Tencent/WeKnora/internal/types/interfaces"
+	"github.com/theprometheusorg/knowva-one/internal/types"
+	"github.com/theprometheusorg/knowva-one/internal/types/interfaces"
 	"gorm.io/gorm"
 	"gorm.io/gorm/clause"
 )
@@ -18,7 +18,7 @@ import (
 const (
 	wikiProgressIngestOp            = "ingest"
 	wikiSourceAttemptFenceTrigger   = "trg_wiki_source_attempt_fence"
-	wikiSourceAttemptFenceNamespace = "weknora:wiki-source-attempt:"
+	wikiSourceAttemptFenceNamespace = "knowva-one:wiki-source-attempt:"
 )
 
 var _ interfaces.WikiIngestProgressRepository = (*taskPendingOpsRepository)(nil)

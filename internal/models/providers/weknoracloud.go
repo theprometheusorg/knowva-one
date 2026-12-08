@@ -1,7 +1,7 @@
-// Package providers registers the WeKnora managed model service.
+// Package providers registers the KNOWVA ONE managed model service.
 //
 // unverified: this is a first-party endpoint with no published API
-// reference — https://weknora.weixin.qq.com/docs documents the WeKnora
+// reference — https://weknora.weixin.qq.com/docs documents the KNOWVA ONE
 // product, not the model gateway's wire protocol. Every fact below is taken
 // from this repository's own clients rather than from vendor documentation,
 // and is cited accordingly:
@@ -42,9 +42,9 @@ import (
 	"net/http"
 	"strings"
 
-	"github.com/Tencent/WeKnora/internal/models/api"
-	modelutils "github.com/Tencent/WeKnora/internal/models/utils"
-	"github.com/Tencent/WeKnora/internal/types"
+	"github.com/theprometheusorg/knowva-one/internal/models/api"
+	modelutils "github.com/theprometheusorg/knowva-one/internal/models/utils"
+	"github.com/theprometheusorg/knowva-one/internal/types"
 	"github.com/google/uuid"
 )
 
@@ -62,9 +62,9 @@ func newWeKnoraCloudProvider() *Definition {
 	return &Definition{
 		ID:           WeKnoraCloudID,
 		Name:         "WeKnora Cloud",
-		Names:        map[string]string{"zh-CN": "WeKnora 云服务"},
-		Description:  "WeKnora managed models: chat, embedding, rerank, vlm",
-		Descriptions: map[string]string{"zh-CN": "WeKnora云服务，模型：chat, embedding, rerank, vlm"},
+		Names:        map[string]string{"zh-CN": "KNOWVA ONE 云服务"},
+		Description:  "KNOWVA ONE managed models: chat, embedding, rerank, vlm",
+		Descriptions: map[string]string{"zh-CN": "KNOWVA ONE云服务，模型：chat, embedding, rerank, vlm"},
 		Website:      WeKnoraCloudBaseURL,
 		Icon:         weKnoraCloudIcon,
 		API:          api.APIOpenAICompletions,

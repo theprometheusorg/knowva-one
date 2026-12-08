@@ -3,8 +3,8 @@ package container
 import (
 	"sync"
 
-	"github.com/Tencent/WeKnora/internal/application/service"
-	"github.com/Tencent/WeKnora/internal/handler/session"
+	"github.com/theprometheusorg/knowva-one/internal/application/service"
+	"github.com/theprometheusorg/knowva-one/internal/handler/session"
 )
 
 // HostApprovalModeLoader reads the desktop approval-mode preference.

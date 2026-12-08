@@ -11,12 +11,12 @@ import (
 	"time"
 	"unicode/utf8"
 
-	webfetch "github.com/Tencent/WeKnora/internal/infrastructure/web_fetch"
-	infrawebsearch "github.com/Tencent/WeKnora/internal/infrastructure/web_search"
-	"github.com/Tencent/WeKnora/internal/logger"
-	"github.com/Tencent/WeKnora/internal/types"
-	"github.com/Tencent/WeKnora/internal/types/interfaces"
-	"github.com/Tencent/WeKnora/internal/utils"
+	webfetch "github.com/theprometheusorg/knowva-one/internal/infrastructure/web_fetch"
+	infrawebsearch "github.com/theprometheusorg/knowva-one/internal/infrastructure/web_search"
+	"github.com/theprometheusorg/knowva-one/internal/logger"
+	"github.com/theprometheusorg/knowva-one/internal/types"
+	"github.com/theprometheusorg/knowva-one/internal/types/interfaces"
+	"github.com/theprometheusorg/knowva-one/internal/utils"
 )
 
 const (
@@ -84,7 +84,7 @@ type WebFetchTool struct {
 }
 
 // NewWebFetchTool creates a web_fetch tool that reads through pageFetcher, the
-// resolved provider's reader. Nil keeps WeKnora's local page reader.
+// resolved provider's reader. Nil keeps KNOWVA ONE's local page reader.
 func NewWebFetchTool(pageFetcher interfaces.WebFetcher) *WebFetchTool {
 	if pageFetcher == nil {
 		pageFetcher = infrawebsearch.LocalFetcher()

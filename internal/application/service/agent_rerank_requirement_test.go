@@ -4,8 +4,8 @@ import (
 	"path/filepath"
 	"testing"
 
-	"github.com/Tencent/WeKnora/internal/agent/tools"
-	"github.com/Tencent/WeKnora/internal/types"
+	"github.com/theprometheusorg/knowva-one/internal/agent/tools"
+	"github.com/theprometheusorg/knowva-one/internal/types"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 )
@@ -71,9 +71,9 @@ func TestAgentRequiresRerankModel(t *testing.T) {
 
 // The assistant searches knowledge bases but cannot be given a rerank model,
 // so it must take the workspace's instead of failing every run.
-func TestWeKnoraAssistantTakesWorkspaceRerankModel(t *testing.T) {
+func TestKnowvaOneAssistantTakesWorkspaceRerankModel(t *testing.T) {
 	require.NoError(t, types.LoadBuiltinAgentsConfig(filepath.Join("..", "..", "..", "config")))
-	agent := types.GetBuiltinAgent(types.BuiltinWeKnoraAssistantID, 1)
+	agent := types.GetBuiltinAgent(types.BuiltinKnowvaOneAssistantID, 1)
 	require.NotNil(t, agent)
 	assert.True(t, agentRequiresRerankModel(agent))
 	assert.Empty(t, agent.Config.RerankModelID)

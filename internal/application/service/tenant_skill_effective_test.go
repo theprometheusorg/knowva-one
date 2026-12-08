@@ -5,8 +5,8 @@ import (
 	"errors"
 	"testing"
 
-	"github.com/Tencent/WeKnora/internal/sandbox"
-	"github.com/Tencent/WeKnora/internal/types"
+	"github.com/theprometheusorg/knowva-one/internal/sandbox"
+	"github.com/theprometheusorg/knowva-one/internal/types"
 	"github.com/stretchr/testify/require"
 )
 
@@ -113,9 +113,9 @@ func TestEffectiveTenantSkillsInjectsReadySkillsOnDocker(t *testing.T) {
 	fx.configs.entity.SandboxType = "docker"
 	fx.configs.entity.Config.SandboxType = "docker"
 	fx.configs.entity.Config.E2B = nil
-	fx.configs.entity.Config.Docker = &types.DockerSandboxConfig{Image: "weknora/sandbox:base", Host: host}
+	fx.configs.entity.Config.Docker = &types.DockerSandboxConfig{Image: "knowva-one/sandbox:base", Host: host}
 	fx.configs.entity.Config.SkillImage = &types.SkillImageConfig{
-		SnapshotID:       "weknora-skill/weknora-sk-cfg1-g1",
+		SnapshotID:       "knowva-one-skill/knowva-one-sk-cfg1-g1",
 		Generation:       1,
 		OwnerFingerprint: sandbox.SkillImageFingerprint("docker", "", host),
 	}

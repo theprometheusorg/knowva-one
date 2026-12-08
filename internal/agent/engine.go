@@ -10,20 +10,20 @@ import (
 	"sync"
 	"time"
 
-	"github.com/Tencent/WeKnora/internal/agent/collaboration"
-	"github.com/Tencent/WeKnora/internal/agent/compaction"
-	"github.com/Tencent/WeKnora/internal/agent/skills"
-	agenttoken "github.com/Tencent/WeKnora/internal/agent/token"
-	agenttools "github.com/Tencent/WeKnora/internal/agent/tools"
-	"github.com/Tencent/WeKnora/internal/common"
-	appconfig "github.com/Tencent/WeKnora/internal/config"
-	"github.com/Tencent/WeKnora/internal/event"
-	"github.com/Tencent/WeKnora/internal/logger"
-	"github.com/Tencent/WeKnora/internal/modelcontext"
-	"github.com/Tencent/WeKnora/internal/models/chat"
-	"github.com/Tencent/WeKnora/internal/sandbox"
-	"github.com/Tencent/WeKnora/internal/tracing/langfuse"
-	"github.com/Tencent/WeKnora/internal/types"
+	"github.com/theprometheusorg/knowva-one/internal/agent/collaboration"
+	"github.com/theprometheusorg/knowva-one/internal/agent/compaction"
+	"github.com/theprometheusorg/knowva-one/internal/agent/skills"
+	agenttoken "github.com/theprometheusorg/knowva-one/internal/agent/token"
+	agenttools "github.com/theprometheusorg/knowva-one/internal/agent/tools"
+	"github.com/theprometheusorg/knowva-one/internal/common"
+	appconfig "github.com/theprometheusorg/knowva-one/internal/config"
+	"github.com/theprometheusorg/knowva-one/internal/event"
+	"github.com/theprometheusorg/knowva-one/internal/logger"
+	"github.com/theprometheusorg/knowva-one/internal/modelcontext"
+	"github.com/theprometheusorg/knowva-one/internal/models/chat"
+	"github.com/theprometheusorg/knowva-one/internal/sandbox"
+	"github.com/theprometheusorg/knowva-one/internal/tracing/langfuse"
+	"github.com/theprometheusorg/knowva-one/internal/types"
 )
 
 // langfuseQueryPreview caps the query length we ship as the agent.execute
@@ -169,7 +169,7 @@ func (e *AgentEngine) SetQuestionOrigin(origin *QuestionOriginInfo) {
 	e.questionOrigin = origin
 }
 
-// SetPageContext records the WeKnora page the user has open for this turn;
+// SetPageContext records the KNOWVA ONE page the user has open for this turn;
 // nil clears it.
 func (e *AgentEngine) SetPageContext(page *PageContextInfo) {
 	e.pageContext = page
@@ -365,7 +365,7 @@ func (e *AgentEngine) deltaStart(messages []chat.Message) int {
 }
 
 // contextTokensFromUsage reduces a usage report to the size of the context it
-// describes. Cache counters are not added in: WeKnora normalizes PromptTokens
+// describes. Cache counters are not added in: KNOWVA ONE normalizes PromptTokens
 // to the provider's full input count, with read/write/miss as descriptive
 // subsets of it (see types.TokenUsage.SetPromptCacheUsage).
 func contextTokensFromUsage(usage types.TokenUsage) int {

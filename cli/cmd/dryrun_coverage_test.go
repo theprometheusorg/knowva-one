@@ -7,7 +7,7 @@ import (
 
 	"github.com/spf13/cobra"
 
-	"github.com/Tencent/WeKnora/cli/internal/cmdutil"
+	"github.com/theprometheusorg/knowva-one/cli/internal/cmdutil"
 )
 
 // dryRunExpectation declares, for every leaf command, whether it must register
@@ -99,7 +99,7 @@ func TestDryRunCoverageMatchesExpectation(t *testing.T) {
 
 	var unlisted, wrong []string
 	eachLeafCommand(root, func(c *cobra.Command) {
-		key := strings.TrimPrefix(c.CommandPath(), "weknora ")
+		key := strings.TrimPrefix(c.CommandPath(), "knowva-one ")
 		want, declared := dryRunExpectation[key]
 		if !declared {
 			unlisted = append(unlisted, key)

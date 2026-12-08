@@ -3,7 +3,7 @@ package tools
 import (
 	"testing"
 
-	"github.com/Tencent/WeKnora/internal/modelcontext"
+	"github.com/theprometheusorg/knowva-one/internal/modelcontext"
 )
 
 // Every built-in tool must declare a model-handle policy. Without an entry,
@@ -54,8 +54,8 @@ func TestEveryBuiltInToolDeclaresAModelHandlePolicy(t *testing.T) {
 		ToolReadPage,
 		ToolSelectTab,
 		ToolFillPage,
-		ToolSearchWeKnoraDocs,
-		ToolReadWeKnoraDoc,
+		ToolSearchKnowvaOneDocs,
+		ToolReadKnowvaOneDoc,
 	}
 	for _, name := range builtIns {
 		if !modelcontext.HasToolPolicy(name) {

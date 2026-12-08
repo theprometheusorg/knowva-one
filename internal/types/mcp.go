@@ -8,7 +8,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/Tencent/WeKnora/internal/utils"
+	"github.com/theprometheusorg/knowva-one/internal/utils"
 	"github.com/google/uuid"
 	"gorm.io/gorm"
 )
@@ -152,7 +152,7 @@ type MCPTool struct {
 	Annotations *MCPToolAnnotations `json:"annotations,omitempty"`
 }
 
-// MCPToolAnnotations are the MCP tool annotations WeKnora reads.
+// MCPToolAnnotations are the MCP tool annotations KNOWVA ONE reads.
 type MCPToolAnnotations struct {
 	ReadOnlyHint    *bool `json:"readOnlyHint,omitempty"`
 	DestructiveHint *bool `json:"destructiveHint,omitempty"`

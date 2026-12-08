@@ -1,6 +1,6 @@
-// Package mcp wires the curated weknora tool set to an
+// Package mcp wires the curated knowva-one tool set to an
 // modelcontextprotocol/go-sdk server. RunStdio is the entry point invoked
-// by `weknora mcp serve`.
+// by `knowva-one mcp serve`.
 //
 // Design notes:
 //
@@ -24,13 +24,13 @@ import (
 
 	mcpsdk "github.com/modelcontextprotocol/go-sdk/mcp"
 
-	"github.com/Tencent/WeKnora/cli/internal/build"
-	sdk "github.com/Tencent/WeKnora/client"
+	"github.com/theprometheusorg/knowva-one/cli/internal/build"
+	sdk "github.com/theprometheusorg/knowva-one/client"
 )
 
 // ServiceClient bundles the SDK methods the tool registry needs. *sdk.Client
 // satisfies it; tests substitute a fake to exercise the tool handlers
-// in-process without standing up a real WeKnora server.
+// in-process without standing up a real KNOWVA ONE server.
 //
 // Embedding the full SDK Client would couple every tool test to every SDK
 // method; declaring the narrow surface here keeps the seam tight.
@@ -52,7 +52,7 @@ func RunStdio(ctx context.Context, svc ServiceClient) error {
 	v, _, _ := build.Info()
 	server := mcpsdk.NewServer(
 		&mcpsdk.Implementation{
-			Name:    "weknora",
+			Name:    "knowva-one",
 			Version: v,
 		},
 		nil,

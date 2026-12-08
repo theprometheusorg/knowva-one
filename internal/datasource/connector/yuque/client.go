@@ -12,14 +12,14 @@ import (
 	"time"
 	"unicode/utf8"
 
-	"github.com/Tencent/WeKnora/internal/datasource"
-	"github.com/Tencent/WeKnora/internal/logger"
+	"github.com/theprometheusorg/knowva-one/internal/datasource"
+	"github.com/theprometheusorg/knowva-one/internal/logger"
 )
 
 const (
 	defaultTimeout  = 30 * time.Second
 	defaultPageSize = 100
-	userAgent       = "WeKnora-Yuque-Connector/1.0"
+	userAgent       = "KNOWVA-ONE-Yuque-Connector/1.0"
 
 	// maxJSONResponseBytes bounds every API response body. Listings and document
 	// payloads are small; a larger body means a broken or hostile server.

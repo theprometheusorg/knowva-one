@@ -5,7 +5,7 @@ import (
 	"os"
 	"testing"
 
-	"github.com/Tencent/WeKnora/internal/types"
+	"github.com/theprometheusorg/knowva-one/internal/types"
 	"github.com/stretchr/testify/require"
 	gormpostgres "gorm.io/driver/postgres"
 	"gorm.io/gorm"
@@ -14,9 +14,9 @@ import (
 
 // A real BM25 index is needed to catch ParadeDB rejecting the scored query.
 func TestKeywordsRetrieveWithQuestionGenerationOff(t *testing.T) {
-	dsn := os.Getenv("WEKNORA_RETRIEVER_TEST_PARADEDB_DSN")
+	dsn := os.Getenv("KNOWVA_ONE_RETRIEVER_TEST_PARADEDB_DSN")
 	if dsn == "" {
-		t.Skip("set WEKNORA_RETRIEVER_TEST_PARADEDB_DSN to a disposable database with pg_search installed")
+		t.Skip("set KNOWVA_ONE_RETRIEVER_TEST_PARADEDB_DSN to a disposable database with pg_search installed")
 	}
 	db, err := gorm.Open(gormpostgres.Open(dsn), &gorm.Config{
 		Logger: logger.Default.LogMode(logger.Silent),

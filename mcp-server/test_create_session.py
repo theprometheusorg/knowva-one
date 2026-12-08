@@ -2,7 +2,7 @@ import asyncio
 import unittest
 from unittest import mock
 
-import weknora_mcp_server as srv
+import knowva_one_mcp_server as srv
 
 
 class CreateSessionTest(unittest.TestCase):

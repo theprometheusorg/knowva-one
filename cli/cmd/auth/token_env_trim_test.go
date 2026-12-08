@@ -4,19 +4,19 @@ import (
 	"encoding/json"
 	"testing"
 
-	"github.com/Tencent/WeKnora/cli/internal/cmdutil"
-	"github.com/Tencent/WeKnora/cli/internal/config"
-	"github.com/Tencent/WeKnora/cli/internal/iostreams"
-	"github.com/Tencent/WeKnora/cli/internal/secrets"
+	"github.com/theprometheusorg/knowva-one/cli/internal/cmdutil"
+	"github.com/theprometheusorg/knowva-one/cli/internal/config"
+	"github.com/theprometheusorg/knowva-one/cli/internal/iostreams"
+	"github.com/theprometheusorg/knowva-one/cli/internal/secrets"
 )
 
 // The env-credential path must emit the same trimmed value the CLI itself
 // authenticates with: EnvCredential gates on the trimmed env value and
 // buildClientFromEnv trims before building the client, so a stray newline or
 // padding (common in CI secret stores) would otherwise only break the captured
-// $(weknora auth token) output, not the CLI's own calls.
+// $(knowva-one auth token) output, not the CLI's own calls.
 func TestAuthToken_EnvTokenTrimmed_Text(t *testing.T) {
-	t.Setenv("WEKNORA_TOKEN", "  jwt-env-xyz\n")
+	t.Setenv("KNOWVA_ONE_TOKEN", "  jwt-env-xyz\n")
 	// No profiles: proves the value came from the env path, not the store.
 	cfg := &config.Config{}
 	out, _ := iostreams.SetForTest(t)
@@ -30,7 +30,7 @@ func TestAuthToken_EnvTokenTrimmed_Text(t *testing.T) {
 }
 
 func TestAuthToken_EnvAPIKeyTrimmed_Text(t *testing.T) {
-	t.Setenv("WEKNORA_API_KEY", "\tsk_env_42  ")
+	t.Setenv("KNOWVA_ONE_API_KEY", "\tsk_env_42  ")
 	cfg := &config.Config{}
 	out, _ := iostreams.SetForTest(t)
 	f := tokenTestFactory(t, cfg, secrets.NewMemStore())
@@ -43,7 +43,7 @@ func TestAuthToken_EnvAPIKeyTrimmed_Text(t *testing.T) {
 }
 
 func TestAuthToken_EnvTokenTrimmed_JSON(t *testing.T) {
-	t.Setenv("WEKNORA_TOKEN", " jwt-env-xyz\n")
+	t.Setenv("KNOWVA_ONE_TOKEN", " jwt-env-xyz\n")
 	cfg := &config.Config{}
 	out, _ := iostreams.SetForTest(t)
 	f := tokenTestFactory(t, cfg, secrets.NewMemStore())

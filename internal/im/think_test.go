@@ -5,11 +5,11 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/Tencent/WeKnora/internal/types"
+	"github.com/theprometheusorg/knowva-one/internal/types"
 )
 
 func TestThinkingPlaceholder(t *testing.T) {
-	t.Setenv("WEKNORA_LANGUAGE", "en-US")
+	t.Setenv("KNOWVA_ONE_LANGUAGE", "en-US")
 	for _, tt := range []struct {
 		name   string
 		locale string

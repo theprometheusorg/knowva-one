@@ -5,12 +5,12 @@ import (
 	"strings"
 	"sync"
 
-	"github.com/Tencent/WeKnora/internal/models"
-	"github.com/Tencent/WeKnora/internal/models/api"
-	"github.com/Tencent/WeKnora/internal/models/catalog"
-	"github.com/Tencent/WeKnora/internal/models/internal/configcopy"
-	"github.com/Tencent/WeKnora/internal/models/providers"
-	"github.com/Tencent/WeKnora/internal/types"
+	"github.com/theprometheusorg/knowva-one/internal/models"
+	"github.com/theprometheusorg/knowva-one/internal/models/api"
+	"github.com/theprometheusorg/knowva-one/internal/models/catalog"
+	"github.com/theprometheusorg/knowva-one/internal/models/internal/configcopy"
+	"github.com/theprometheusorg/knowva-one/internal/models/providers"
+	"github.com/theprometheusorg/knowva-one/internal/types"
 )
 
 // Provider combines a provider definition with a catalog from the same runtime

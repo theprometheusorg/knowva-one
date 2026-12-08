@@ -11,12 +11,12 @@ import (
 	"strings"
 	"time"
 
-	"github.com/Tencent/WeKnora/internal/agent/compaction"
-	agenttools "github.com/Tencent/WeKnora/internal/agent/tools"
-	"github.com/Tencent/WeKnora/internal/browserskill"
-	webfetch "github.com/Tencent/WeKnora/internal/infrastructure/web_fetch"
-	"github.com/Tencent/WeKnora/internal/models/api"
-	"github.com/Tencent/WeKnora/internal/types"
+	"github.com/theprometheusorg/knowva-one/internal/agent/compaction"
+	agenttools "github.com/theprometheusorg/knowva-one/internal/agent/tools"
+	"github.com/theprometheusorg/knowva-one/internal/browserskill"
+	webfetch "github.com/theprometheusorg/knowva-one/internal/infrastructure/web_fetch"
+	"github.com/theprometheusorg/knowva-one/internal/models/api"
+	"github.com/theprometheusorg/knowva-one/internal/types"
 	"github.com/google/uuid"
 )
 
@@ -33,7 +33,7 @@ const (
 	// a round that streams a whole file body inside a write_sandbox_file call
 	// runs for minutes while emitting continuously, and killing it on elapsed
 	// time throws away the half-assembled call. The overall ceiling belongs to
-	// the provider transport (WEKNORA_LLM_STREAM_TIMEOUT_SECONDS).
+	// the provider transport (KNOWVA_ONE_LLM_STREAM_TIMEOUT_SECONDS).
 	// Can be overridden via AgentConfig.LLMCallTimeout.
 	defaultLLMStallTimeout = 120 * time.Second
 

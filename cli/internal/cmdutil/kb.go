@@ -5,10 +5,10 @@ import (
 	"fmt"
 	"regexp"
 
-	sdk "github.com/Tencent/WeKnora/client"
+	sdk "github.com/theprometheusorg/knowva-one/client"
 )
 
-// uuidPattern matches the canonical 8-4-4-4-12 UUID form. WeKnora's KB ids
+// uuidPattern matches the canonical 8-4-4-4-12 UUID form. KNOWVA ONE's KB ids
 // are uuid.New().String() output stored as varchar(36); names are arbitrary
 // user-supplied strings, so format-detection is unambiguous.
 var uuidPattern = regexp.MustCompile(`^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$`)
@@ -66,6 +66,6 @@ func ResolveKBNameToID(ctx context.Context, lister KBLister, name string) (strin
 		msg := fmt.Sprintf("knowledge base name %q matches %d knowledge bases — pass the kb id instead",
 			name, len(matches))
 		return "", NewError(CodeInputInvalidArgument, msg).
-			WithHint("`weknora kb list` shows the ids")
+			WithHint("`knowva-one kb list` shows the ids")
 	}
 }

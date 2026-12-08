@@ -5,10 +5,10 @@ import (
 	"fmt"
 	"time"
 
-	"github.com/Tencent/WeKnora/internal/common/redislock"
-	apperrors "github.com/Tencent/WeKnora/internal/errors"
-	"github.com/Tencent/WeKnora/internal/logger"
-	"github.com/Tencent/WeKnora/internal/types"
+	"github.com/theprometheusorg/knowva-one/internal/common/redislock"
+	apperrors "github.com/theprometheusorg/knowva-one/internal/errors"
+	"github.com/theprometheusorg/knowva-one/internal/logger"
+	"github.com/theprometheusorg/knowva-one/internal/types"
 )
 
 // Lite mode has one process and no Redis. Standard deployments share a
@@ -22,7 +22,7 @@ func (s *messageService) withChatHistoryLock(
 	if tenantID == 0 {
 		return apperrors.NewBadRequestError("Workspace is empty")
 	}
-	key := fmt.Sprintf("weknora-chat-history-lock:%d", tenantID)
+	key := fmt.Sprintf("knowva-one-chat-history-lock:%d", tenantID)
 	if s.historyRedis != nil {
 		return redislock.WithRenewableLock(ctx, s.historyRedis, key, 30*time.Second, 10*time.Second, fn)
 	}

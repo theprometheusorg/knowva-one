@@ -11,14 +11,14 @@ import (
 	"github.com/redis/go-redis/v9"
 	"gorm.io/gorm"
 
-	"github.com/Tencent/WeKnora/internal/application/service/sandboxalloc"
-	apperrors "github.com/Tencent/WeKnora/internal/errors"
-	"github.com/Tencent/WeKnora/internal/logger"
-	"github.com/Tencent/WeKnora/internal/sandbox"
-	"github.com/Tencent/WeKnora/internal/sandbox/admission"
-	"github.com/Tencent/WeKnora/internal/sandbox/allocation"
-	"github.com/Tencent/WeKnora/internal/types"
-	"github.com/Tencent/WeKnora/internal/types/interfaces"
+	"github.com/theprometheusorg/knowva-one/internal/application/service/sandboxalloc"
+	apperrors "github.com/theprometheusorg/knowva-one/internal/errors"
+	"github.com/theprometheusorg/knowva-one/internal/logger"
+	"github.com/theprometheusorg/knowva-one/internal/sandbox"
+	"github.com/theprometheusorg/knowva-one/internal/sandbox/admission"
+	"github.com/theprometheusorg/knowva-one/internal/sandbox/allocation"
+	"github.com/theprometheusorg/knowva-one/internal/types"
+	"github.com/theprometheusorg/knowva-one/internal/types/interfaces"
 )
 
 // newSandboxManager is deliberately disabled. Every executable backend now
@@ -33,9 +33,9 @@ func newSandboxManager(
 // sandboxRedisNamespace is the Redis key prefix shared by session bindings
 // and user-machine digests. An empty env var means the historical default.
 func sandboxRedisNamespace() string {
-	namespace := strings.TrimSpace(os.Getenv("WEKNORA_REDIS_NAMESPACE"))
+	namespace := strings.TrimSpace(os.Getenv("KNOWVA_ONE_REDIS_NAMESPACE"))
 	if namespace == "" {
-		namespace = "weknora"
+		namespace = "knowva-one"
 	}
 	return namespace
 }
@@ -191,5 +191,5 @@ func newAdmissionRegistry(redisClient *redis.Client) admission.Registry {
 	if redisClient == nil {
 		return admission.NewMemory()
 	}
-	return admission.NewRedis(redisClient, "weknora:sandbox:user:")
+	return admission.NewRedis(redisClient, "knowva-one:sandbox:user:")
 }

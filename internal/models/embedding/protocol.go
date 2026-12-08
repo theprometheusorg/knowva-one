@@ -6,14 +6,14 @@ import (
 	"strings"
 	"time"
 
-	"github.com/Tencent/WeKnora/internal/models/api"
-	"github.com/Tencent/WeKnora/internal/models/api/arkembeddings"
-	"github.com/Tencent/WeKnora/internal/models/api/dashscopeembeddings"
-	"github.com/Tencent/WeKnora/internal/models/api/googleembeddings"
-	"github.com/Tencent/WeKnora/internal/models/api/openaiembeddings"
-	"github.com/Tencent/WeKnora/internal/models/imageprep"
-	modelruntime "github.com/Tencent/WeKnora/internal/models/runtime"
-	"github.com/Tencent/WeKnora/internal/types"
+	"github.com/theprometheusorg/knowva-one/internal/models/api"
+	"github.com/theprometheusorg/knowva-one/internal/models/api/arkembeddings"
+	"github.com/theprometheusorg/knowva-one/internal/models/api/dashscopeembeddings"
+	"github.com/theprometheusorg/knowva-one/internal/models/api/googleembeddings"
+	"github.com/theprometheusorg/knowva-one/internal/models/api/openaiembeddings"
+	"github.com/theprometheusorg/knowva-one/internal/models/imageprep"
+	modelruntime "github.com/theprometheusorg/knowva-one/internal/models/runtime"
+	"github.com/theprometheusorg/knowva-one/internal/types"
 )
 
 // retryPolicy is the transport-error retry budget; tests shorten it.

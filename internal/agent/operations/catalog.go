@@ -1,4 +1,4 @@
-// Package operations is the catalog of WeKnora HTTP API operations an agent
+// Package operations is the catalog of KNOWVA ONE HTTP API operations an agent
 // may run on behalf of the signed-in user.
 //
 // The catalog is the allow-list: nothing outside it is reachable. Entries are
@@ -18,8 +18,8 @@ import (
 	"strings"
 	"unicode"
 
-	"github.com/Tencent/WeKnora/internal/agent/policy"
-	"github.com/Tencent/WeKnora/internal/types"
+	"github.com/theprometheusorg/knowva-one/internal/agent/policy"
+	"github.com/theprometheusorg/knowva-one/internal/types"
 )
 
 // Risk classifies an operation by its effect on user data.

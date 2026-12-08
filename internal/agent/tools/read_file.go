@@ -6,10 +6,10 @@ import (
 	"fmt"
 	"strings"
 
-	"github.com/Tencent/WeKnora/internal/agent/skills"
-	"github.com/Tencent/WeKnora/internal/sandbox"
-	"github.com/Tencent/WeKnora/internal/types"
-	"github.com/Tencent/WeKnora/internal/utils"
+	"github.com/theprometheusorg/knowva-one/internal/agent/skills"
+	"github.com/theprometheusorg/knowva-one/internal/sandbox"
+	"github.com/theprometheusorg/knowva-one/internal/types"
+	"github.com/theprometheusorg/knowva-one/internal/utils"
 )
 
 // ReadFileTool exposes one read operation over capability-scoped sources.
@@ -253,7 +253,7 @@ func (t *ReadFileTool) readSkillResource(ctx context.Context, input ReadFileInpu
 				dir = "a session directory prepared automatically from this skill package"
 			}
 			fmt.Fprintf(&b, "Execution: shell_exec(skill_name=%q, command=...). "+
-				"Use $WEKNORA_SKILL_DIR for bundled scripts (resources: %s); "+
+				"Use $KNOWVA_ONE_SKILL_DIR for bundled scripts (resources: %s); "+
 				"cwd defaults to /workspace. "+
 				"Host skill resources are staged into the session automatically "+
 				"(host virtualenvs and node_modules are not copied). "+

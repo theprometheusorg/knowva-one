@@ -12,8 +12,8 @@ import (
 	"time"
 	"unicode/utf8"
 
-	"github.com/Tencent/WeKnora/internal/im"
-	secutils "github.com/Tencent/WeKnora/internal/utils"
+	"github.com/theprometheusorg/knowva-one/internal/im"
+	secutils "github.com/theprometheusorg/knowva-one/internal/utils"
 )
 
 // Client calls Mattermost REST API v4.

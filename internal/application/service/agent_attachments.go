@@ -9,12 +9,12 @@ import (
 	"strings"
 	"time"
 
-	"github.com/Tencent/WeKnora/internal/agent/tools"
-	"github.com/Tencent/WeKnora/internal/application/attachment"
-	"github.com/Tencent/WeKnora/internal/application/repository"
-	"github.com/Tencent/WeKnora/internal/logger"
-	"github.com/Tencent/WeKnora/internal/types"
-	"github.com/Tencent/WeKnora/internal/types/interfaces"
+	"github.com/theprometheusorg/knowva-one/internal/agent/tools"
+	"github.com/theprometheusorg/knowva-one/internal/application/attachment"
+	"github.com/theprometheusorg/knowva-one/internal/application/repository"
+	"github.com/theprometheusorg/knowva-one/internal/logger"
+	"github.com/theprometheusorg/knowva-one/internal/types"
+	"github.com/theprometheusorg/knowva-one/internal/types/interfaces"
 )
 
 const defaultAgentAttachmentParseWait = 60 * time.Second
@@ -65,12 +65,12 @@ func (a *agentSessionAttachments) ReadImage(ctx context.Context, ref string) ([]
 }
 
 // agentAttachmentParseWait honours the agent's own timeout, then
-// WEKNORA_CHAT_ATTACHMENT_WAIT_TIMEOUT_SEC, then the default.
+// KNOWVA_ONE_CHAT_ATTACHMENT_WAIT_TIMEOUT_SEC, then the default.
 func agentAttachmentParseWait(config *types.AgentConfig) time.Duration {
 	if config != nil && config.AttachmentParseWaitTimeoutSec > 0 {
 		return time.Duration(config.AttachmentParseWaitTimeoutSec) * time.Second
 	}
-	if raw := strings.TrimSpace(os.Getenv("WEKNORA_CHAT_ATTACHMENT_WAIT_TIMEOUT_SEC")); raw != "" {
+	if raw := strings.TrimSpace(os.Getenv("KNOWVA_ONE_CHAT_ATTACHMENT_WAIT_TIMEOUT_SEC")); raw != "" {
 		if sec, err := strconv.Atoi(raw); err == nil && sec > 0 {
 			return time.Duration(sec) * time.Second
 		}

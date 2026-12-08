@@ -13,9 +13,9 @@ import (
 	"github.com/redis/go-redis/v9"
 	"github.com/stretchr/testify/require"
 
-	"github.com/Tencent/WeKnora/internal/agent"
-	"github.com/Tencent/WeKnora/internal/models/chat"
-	"github.com/Tencent/WeKnora/internal/types"
+	"github.com/theprometheusorg/knowva-one/internal/agent"
+	"github.com/theprometheusorg/knowva-one/internal/models/chat"
+	"github.com/theprometheusorg/knowva-one/internal/types"
 )
 
 func TestWikiInflightSlotReleasedWhenTaskContextCanceled(t *testing.T) {
@@ -678,15 +678,15 @@ func TestWikiPageModifyPromptBudgetKeepsSourceAndExistingContent(t *testing.T) {
 	svc := &wikiIngestService{}
 
 	t.Run("oversized prompt avoids the model call", func(t *testing.T) {
-		t.Setenv("WEKNORA_WIKI_REWRITE_MAX_INPUT_BYTES", "400")
+		t.Setenv("KNOWVA_ONE_WIKI_REWRITE_MAX_INPUT_BYTES", "400")
 		model := &templateCaptureChatModel{response: "SUMMARY: page\n# Alpha"}
 		_, err := svc.generateWithTemplate(t.Context(), model, agent.WikiPageModifyUserPrompt, data)
-		require.ErrorContains(t, err, "WEKNORA_WIKI_REWRITE_MAX_INPUT_BYTES")
+		require.ErrorContains(t, err, "KNOWVA_ONE_WIKI_REWRITE_MAX_INPUT_BYTES")
 		require.Empty(t, model.messages)
 	})
 
 	t.Run("continuation includes the previous answer in its input budget", func(t *testing.T) {
-		t.Setenv("WEKNORA_WIKI_REWRITE_MAX_INPUT_BYTES", "50000")
+		t.Setenv("KNOWVA_ONE_WIKI_REWRITE_MAX_INPUT_BYTES", "50000")
 		model := &scriptedTemplateChatModel{responses: []*types.ChatResponse{
 			{Content: certLedgerBlock(1, 600), FinishReason: "length"},
 		}}
@@ -696,7 +696,7 @@ func TestWikiPageModifyPromptBudgetKeepsSourceAndExistingContent(t *testing.T) {
 	})
 
 	t.Run("accepted prompt contains the complete page and evidence", func(t *testing.T) {
-		t.Setenv("WEKNORA_WIKI_REWRITE_MAX_INPUT_BYTES", "1048576")
+		t.Setenv("KNOWVA_ONE_WIKI_REWRITE_MAX_INPUT_BYTES", "1048576")
 		model := &templateCaptureChatModel{response: "SUMMARY: page\n# Alpha"}
 		_, err := svc.generateWithTemplate(t.Context(), model, agent.WikiPageModifyUserPrompt, data)
 		require.NoError(t, err)

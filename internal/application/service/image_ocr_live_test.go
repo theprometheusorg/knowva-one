@@ -8,8 +8,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/Tencent/WeKnora/internal/models/vlm"
-	"github.com/Tencent/WeKnora/internal/types"
+	"github.com/theprometheusorg/knowva-one/internal/models/vlm"
+	"github.com/theprometheusorg/knowva-one/internal/types"
 	"github.com/stretchr/testify/require"
 )
 
@@ -19,9 +19,9 @@ import (
 // Keep credentials and user images outside version control; private endpoints
 // require the usual explicit SSRF_WHITELIST environment setting.
 func TestLiveImageOCRValidation(t *testing.T) {
-	path := os.Getenv("WEKNORA_OCR_TEST_FIXTURE")
+	path := os.Getenv("KNOWVA_ONE_OCR_TEST_FIXTURE")
 	if path == "" {
-		t.Skip("set WEKNORA_OCR_TEST_FIXTURE to run live OCR verification")
+		t.Skip("set KNOWVA_ONE_OCR_TEST_FIXTURE to run live OCR verification")
 	}
 	raw, err := os.ReadFile(path)
 	require.NoError(t, err)

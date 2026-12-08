@@ -8,7 +8,7 @@ import (
 	"fmt"
 	"strings"
 
-	"github.com/Tencent/WeKnora/internal/localsandbox/core"
+	"github.com/theprometheusorg/knowva-one/internal/localsandbox/core"
 )
 
 //go:embed base.sbpl

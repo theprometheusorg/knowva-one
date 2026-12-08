@@ -8,12 +8,12 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/Tencent/WeKnora/cli/internal/cmdutil"
-	"github.com/Tencent/WeKnora/cli/internal/iostreams"
-	"github.com/Tencent/WeKnora/cli/internal/projectlink"
+	"github.com/theprometheusorg/knowva-one/cli/internal/cmdutil"
+	"github.com/theprometheusorg/knowva-one/cli/internal/iostreams"
+	"github.com/theprometheusorg/knowva-one/cli/internal/projectlink"
 )
 
-// mkLinkFile seeds .weknora/project.yaml in dir so the unlink path has
+// mkLinkFile seeds .knowva-one/project.yaml in dir so the unlink path has
 // something to remove. Returns the absolute file path.
 func mkLinkFile(t *testing.T, dir string) string {
 	t.Helper()

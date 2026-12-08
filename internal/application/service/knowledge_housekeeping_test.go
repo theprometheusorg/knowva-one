@@ -7,10 +7,10 @@ import (
 	"testing"
 	"time"
 
-	"github.com/Tencent/WeKnora/internal/config"
-	werrors "github.com/Tencent/WeKnora/internal/errors"
-	"github.com/Tencent/WeKnora/internal/types"
-	"github.com/Tencent/WeKnora/internal/types/interfaces"
+	"github.com/theprometheusorg/knowva-one/internal/config"
+	werrors "github.com/theprometheusorg/knowva-one/internal/errors"
+	"github.com/theprometheusorg/knowva-one/internal/types"
+	"github.com/theprometheusorg/knowva-one/internal/types/interfaces"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 	"gorm.io/driver/sqlite"
@@ -750,7 +750,7 @@ func TestHousekeeping_KeepsOpenSpansOnInFlightRow(t *testing.T) {
 
 // insertSoftDeletedKnowledge writes a knowledge row that the delete flow has
 // already soft-deleted (deleted_at written, parse_status left at deleting —
-// the exact residue Sweep C must recover, Tencent/WeKnora#5277).
+// the exact residue Sweep C must recover, theprometheusorg/knowva-one#5277).
 func insertSoftDeletedKnowledge(t *testing.T, db *gorm.DB, id string, updatedAt time.Time) {
 	t.Helper()
 	require.NoError(t, db.Exec(
@@ -772,7 +772,7 @@ func readSpanState(t *testing.T, db *gorm.DB, spanID string) (status, errorCode,
 // A deleting row that already carries deleted_at is invisible to the default
 // GORM scope — the Sweep C candidate query silently skipped it, so it stayed
 // deleting (and its spans running) forever. The sweep must recover it even
-// though it is soft-deleted (Tencent/WeKnora#5277).
+// though it is soft-deleted (theprometheusorg/knowva-one#5277).
 func TestHousekeeping_RecoversSoftDeletedDeletingRow(t *testing.T) {
 	db := setupHousekeepingDB(t)
 	svc := newHousekeepingSvcForTest(db)

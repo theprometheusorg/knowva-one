@@ -7,10 +7,10 @@ import (
 	"os"
 	"strings"
 
-	filesvc "github.com/Tencent/WeKnora/internal/application/service/file"
-	"github.com/Tencent/WeKnora/internal/logger"
-	"github.com/Tencent/WeKnora/internal/types"
-	"github.com/Tencent/WeKnora/internal/types/interfaces"
+	filesvc "github.com/theprometheusorg/knowva-one/internal/application/service/file"
+	"github.com/theprometheusorg/knowva-one/internal/logger"
+	"github.com/theprometheusorg/knowva-one/internal/types"
+	"github.com/theprometheusorg/knowva-one/internal/types/interfaces"
 )
 
 type kbDeleteFileTarget struct {
@@ -511,7 +511,7 @@ func (s *knowledgeBaseService) collectKBDeleteFileTargets(
 }
 
 // isExternalHTTPURL reports whether p is a third-party HTTP(S) URL (such as a
-// whitelisted KeepOriginalURL remote image) rather than a WeKnora-managed
+// whitelisted KeepOriginalURL remote image) rather than a knowva-one-managed
 // storage object. Legacy COS URLs are recognized by InferStorageFromFilePath
 // and return false so they continue to be cleaned up.
 func isExternalHTTPURL(p string) bool {

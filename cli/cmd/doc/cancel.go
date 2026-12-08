@@ -5,8 +5,8 @@ import (
 
 	"github.com/spf13/cobra"
 
-	"github.com/Tencent/WeKnora/cli/internal/cmdutil"
-	"github.com/Tencent/WeKnora/cli/internal/iostreams"
+	"github.com/theprometheusorg/knowva-one/cli/internal/cmdutil"
+	"github.com/theprometheusorg/knowva-one/cli/internal/iostreams"
 )
 
 func newCmdCancelParse(f *cmdutil.Factory) *cobra.Command {
@@ -14,7 +14,7 @@ func newCmdCancelParse(f *cmdutil.Factory) *cobra.Command {
 	cmd := &cobra.Command{
 		Use:     "cancel-parse <doc-id>",
 		Short:   "Cancel parsing for a pending or processing document, including finalization",
-		Example: "  weknora doc cancel-parse doc_abc",
+		Example: "  knowva-one doc cancel-parse doc_abc",
 		Args:    cobra.ExactArgs(1),
 		RunE: func(c *cobra.Command, args []string) error {
 			format, err := cmdutil.CheckFormatFlag(c)

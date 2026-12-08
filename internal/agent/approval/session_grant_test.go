@@ -8,11 +8,11 @@ import (
 	"testing"
 	"time"
 
-	"github.com/Tencent/WeKnora/internal/agent/hitl"
-	"github.com/Tencent/WeKnora/internal/agent/policy"
-	"github.com/Tencent/WeKnora/internal/config"
-	"github.com/Tencent/WeKnora/internal/event"
-	"github.com/Tencent/WeKnora/internal/types"
+	"github.com/theprometheusorg/knowva-one/internal/agent/hitl"
+	"github.com/theprometheusorg/knowva-one/internal/agent/policy"
+	"github.com/theprometheusorg/knowva-one/internal/config"
+	"github.com/theprometheusorg/knowva-one/internal/event"
+	"github.com/theprometheusorg/knowva-one/internal/types"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 )
@@ -92,7 +92,7 @@ func grantGate(t *testing.T, answer Decision) (*Gate, *event.EventBus, *[]event.
 func grantRequest(bus *event.EventBus, session, grant string) PendingRequest {
 	return PendingRequest{
 		TenantID: 7, UserID: "u1", SessionID: session, EventBus: bus,
-		ServiceName: "WeKnora", MCPToolName: "knowledge.update", RegisteredToolName: "run_operation",
+		ServiceName: "KNOWVA ONE", MCPToolName: "knowledge.update", RegisteredToolName: "run_operation",
 		Args: json.RawMessage(`{}`), Grant: grant, GrantScope: "Update a document",
 	}
 }

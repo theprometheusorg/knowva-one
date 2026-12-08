@@ -5,8 +5,8 @@ import (
 	"regexp"
 	"strings"
 
-	"github.com/Tencent/WeKnora/internal/models/chat"
-	"github.com/Tencent/WeKnora/internal/types"
+	"github.com/theprometheusorg/knowva-one/internal/models/chat"
+	"github.com/theprometheusorg/knowva-one/internal/types"
 )
 
 const (
@@ -163,8 +163,8 @@ var toolHandlePolicies = map[string]toolHandlePolicy{
 	},
 	// The bundled documentation is static text with public URLs; it carries no
 	// workspace identifiers.
-	"search_weknora_docs": {},
-	"read_weknora_doc":    {},
+	"search_knowva_one_docs": {},
+	"read_knowva_one_doc":    {},
 	// The operation catalog names parameters and result fields with the
 	// canonical keys below, so handles decode inside params and returned IDs
 	// come back as handles. Catalog metadata itself carries no identifiers.
@@ -261,7 +261,7 @@ func sourceArgumentAllowed(toolName, key string) bool {
 }
 
 // sourceBareTextAllowed reports structured-text arguments (SQL) whose handles
-// must decode to bare durable IDs rather than weknora:// URIs.
+// must decode to bare durable IDs rather than knowva-one:// URIs.
 func sourceBareTextAllowed(toolName, key string) bool {
 	policy, ok := toolHandlePolicies[toolName]
 	if !ok {

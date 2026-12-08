@@ -558,13 +558,13 @@ func TestSharedDaemonCrashKeepsAuthorizationAndPausesTasks(t *testing.T) {
 func TestSlowDaemonStartupDoesNotBlockStatusOrCancelledWaiter(t *testing.T) {
 	m, ctx := sharedTestManager(t)
 	gate := t.TempDir()
-	t.Setenv("WEKNORA_BSK_START_GATE", gate)
-	t.Setenv("WEKNORA_BSK_NATIVE", m.binary)
+	t.Setenv("KNOWVA_ONE_BSK_START_GATE", gate)
+	t.Setenv("KNOWVA_ONE_BSK_NATIVE", m.binary)
 	wrapper := gate + "/delayed-bsk"
 	require.NoError(t, os.WriteFile(wrapper, []byte(`#!/bin/sh
-printf ready > "$WEKNORA_BSK_START_GATE/ready"
-while [ ! -e "$WEKNORA_BSK_START_GATE/release" ]; do sleep 0.02; done
-exec "$WEKNORA_BSK_NATIVE" "$@"
+printf ready > "$KNOWVA_ONE_BSK_START_GATE/ready"
+while [ ! -e "$KNOWVA_ONE_BSK_START_GATE/release" ]; do sleep 0.02; done
+exec "$KNOWVA_ONE_BSK_NATIVE" "$@"
 `), 0o700))
 	m.binary = wrapper
 	t.Cleanup(func() { _ = os.WriteFile(gate+"/release", nil, 0o600) })

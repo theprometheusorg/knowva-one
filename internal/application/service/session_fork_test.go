@@ -8,11 +8,11 @@ import (
 	"testing"
 	"time"
 
-	"github.com/Tencent/WeKnora/internal/sandbox"
-	"github.com/Tencent/WeKnora/internal/sandbox/admission"
-	"github.com/Tencent/WeKnora/internal/sandbox/allocation"
-	"github.com/Tencent/WeKnora/internal/types"
-	"github.com/Tencent/WeKnora/internal/types/interfaces"
+	"github.com/theprometheusorg/knowva-one/internal/sandbox"
+	"github.com/theprometheusorg/knowva-one/internal/sandbox/admission"
+	"github.com/theprometheusorg/knowva-one/internal/sandbox/allocation"
+	"github.com/theprometheusorg/knowva-one/internal/types"
+	"github.com/theprometheusorg/knowva-one/internal/types/interfaces"
 	"github.com/stretchr/testify/require"
 )
 
@@ -1250,7 +1250,7 @@ func (f *fakeForkAllocations) ForkAssignment(
 }
 
 func (f *fakeForkAllocations) Digest(m allocation.UserMachine) string {
-	return m.Digest("weknora")
+	return m.Digest("knowva-one")
 }
 
 func newSharedMachineFork(
@@ -1295,7 +1295,7 @@ func TestForkOnSharedMachineCopiesAndInheritsAssignment(t *testing.T) {
 	require.NotEqual(t, "src", sessions.assigned.SessionID)
 	machine, ok := userModeForkAssignment().UserMachine()
 	require.True(t, ok)
-	require.Equal(t, machine.Digest("weknora"), sessions.assigned.MachineDigest)
+	require.Equal(t, machine.Digest("knowva-one"), sessions.assigned.MachineDigest)
 	require.NotNil(t, sessions.assignedMachine)
 	require.Equal(t, sessions.assigned.MachineDigest, sessions.assignedMachine.MachineDigest)
 	require.Equal(t, "u1", sessions.assignedMachine.OwnerID)

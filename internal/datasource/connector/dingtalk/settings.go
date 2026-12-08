@@ -3,7 +3,7 @@ package dingtalk
 import (
 	"strings"
 
-	"github.com/Tencent/WeKnora/internal/types"
+	"github.com/theprometheusorg/knowva-one/internal/types"
 )
 
 // settingBool interprets a data source settings value as a boolean, returning
@@ -35,7 +35,7 @@ func settingBool(v interface{}, def bool) bool {
 // nobody asked for.
 type documentSettings struct {
 	// IncludeUploadedFiles admits uploaded Office/PDF files (FILE/DOCUMENT
-	// nodes) that are downloaded from 钉盘 and parsed by WeKnora itself.
+	// nodes) that are downloaded from 钉盘 and parsed by KNOWVA ONE itself.
 	IncludeUploadedFiles bool
 	// PreserveFolderStructure encodes each document's DingTalk folder hierarchy
 	// into its FileName, so the document lands in the knowledge base folder

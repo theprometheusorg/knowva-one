@@ -11,22 +11,22 @@ import (
 )
 
 func TestCollectionDimensionForBase(t *testing.T) {
-	dimension, ok := collectionDimensionForBase("weknora_embeddings_1536", "weknora_embeddings")
+	dimension, ok := collectionDimensionForBase("knowva_one_embeddings_1536", "knowva_one_embeddings")
 	require.True(t, ok)
 	require.Equal(t, 1536, dimension)
 
-	_, ok = collectionDimensionForBase("weknora_embeddings_multilingual_1536", "weknora_embeddings")
+	_, ok = collectionDimensionForBase("knowva_one_embeddings_multilingual_1536", "knowva_one_embeddings")
 	require.False(t, ok)
-	_, ok = collectionDimensionForBase("weknora_embeddings", "weknora_embeddings")
+	_, ok = collectionDimensionForBase("knowva_one_embeddings", "knowva_one_embeddings")
 	require.False(t, ok)
-	_, ok = collectionDimensionForBase("weknora_embeddings_1536_backup", "weknora_embeddings")
+	_, ok = collectionDimensionForBase("knowva_one_embeddings_1536_backup", "knowva_one_embeddings")
 	require.False(t, ok)
 
 	require.True(t, matchesDimensionCollection(
-		"weknora_embeddings_multilingual_1536",
-		"weknora_embeddings_multilingual",
+		"knowva_one_embeddings_multilingual_1536",
+		"knowva_one_embeddings_multilingual",
 	))
-	require.False(t, matchesDimensionCollection("weknora_embeddings_1536", "weknora_embeddings_multilingual"))
+	require.False(t, matchesDimensionCollection("knowva_one_embeddings_1536", "knowva_one_embeddings_multilingual"))
 }
 
 func TestParseMetricType(t *testing.T) {

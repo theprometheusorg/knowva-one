@@ -6,8 +6,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/Tencent/WeKnora/internal/models/chat"
-	"github.com/Tencent/WeKnora/internal/types"
+	"github.com/theprometheusorg/knowva-one/internal/models/chat"
+	"github.com/theprometheusorg/knowva-one/internal/types"
 	"github.com/stretchr/testify/require"
 )
 
@@ -174,7 +174,7 @@ func TestDecodeToolCallsGivesFreeTextDurableFormsAndIDFieldsBareIDs(t *testing.T
 	registry.RegisterKnowledgeBase("kb-uuid-1")
 
 	// Declared ID-bearing keys resolve to real IDs; handles in free text become
-	// weknora:// URIs a later request can encode again; legacy-shaped prose
+	// knowva-one:// URIs a later request can encode again; legacy-shaped prose
 	// such as "b1" is never rewritten.
 	calls := []types.LLMToolCall{{
 		Function: types.FunctionCall{
@@ -185,7 +185,7 @@ func TestDecodeToolCallsGivesFreeTextDurableFormsAndIDFieldsBareIDs(t *testing.T
 	registry.DecodeToolCalls(calls)
 
 	require.JSONEq(t,
-		`{"query":"b1","content":"see weknora://kb/kb-uuid-1 for details","knowledge_base_ids":["kb-uuid-1"]}`,
+		`{"query":"b1","content":"see knowva-one://kb/kb-uuid-1 for details","knowledge_base_ids":["kb-uuid-1"]}`,
 		calls[0].Function.Arguments,
 	)
 }

@@ -3,8 +3,8 @@ package container
 import (
 	"testing"
 
-	"github.com/Tencent/WeKnora/internal/datasource"
-	"github.com/Tencent/WeKnora/internal/types"
+	"github.com/theprometheusorg/knowva-one/internal/datasource"
+	"github.com/theprometheusorg/knowva-one/internal/types"
 )
 
 func TestConnectorRegistryIncludesDingTalk(t *testing.T) {

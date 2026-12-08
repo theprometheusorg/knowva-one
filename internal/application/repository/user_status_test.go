@@ -9,7 +9,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/Tencent/WeKnora/internal/types"
+	"github.com/theprometheusorg/knowva-one/internal/types"
 	"github.com/google/uuid"
 	"github.com/stretchr/testify/require"
 	"gorm.io/driver/postgres"
@@ -27,9 +27,9 @@ func userStatusBackends(t *testing.T, fn func(*testing.T, *gorm.DB)) {
 			if backend == "sqlite" {
 				db, err = gorm.Open(sqlite.Open(filepath.Join(t.TempDir(), "users.db")+"?_busy_timeout=5000"), cfg)
 			} else {
-				dsn := os.Getenv("WEKNORA_REPOSITORY_TEST_POSTGRES_DSN")
+				dsn := os.Getenv("KNOWVA_ONE_REPOSITORY_TEST_POSTGRES_DSN")
 				if dsn == "" {
-					t.Skip("set WEKNORA_REPOSITORY_TEST_POSTGRES_DSN for PostgreSQL locking tests")
+					t.Skip("set KNOWVA_ONE_REPOSITORY_TEST_POSTGRES_DSN for PostgreSQL locking tests")
 				}
 				adminDB, openErr := gorm.Open(postgres.Open(dsn), cfg)
 				require.NoError(t, openErr)
