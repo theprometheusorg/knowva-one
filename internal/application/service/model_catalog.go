@@ -14,14 +14,14 @@ import (
 	"sync"
 	"time"
 
-	"github.com/hermon/knowledge-one/internal/application/repository"
-	"github.com/hermon/knowledge-one/internal/config"
-	"github.com/hermon/knowledge-one/internal/logger"
-	"github.com/hermon/knowledge-one/internal/models"
-	"github.com/hermon/knowledge-one/internal/models/api"
-	modelruntime "github.com/hermon/knowledge-one/internal/models/runtime"
-	"github.com/hermon/knowledge-one/internal/types"
-	"github.com/hermon/knowledge-one/internal/types/interfaces"
+	"github.com/theprometheusorg/knowva-one/internal/application/repository"
+	"github.com/theprometheusorg/knowva-one/internal/config"
+	"github.com/theprometheusorg/knowva-one/internal/logger"
+	"github.com/theprometheusorg/knowva-one/internal/models"
+	"github.com/theprometheusorg/knowva-one/internal/models/api"
+	modelruntime "github.com/theprometheusorg/knowva-one/internal/models/runtime"
+	"github.com/theprometheusorg/knowva-one/internal/types"
+	"github.com/theprometheusorg/knowva-one/internal/types/interfaces"
 )
 
 // ErrInvalidCatalog marks overlays rejected by validation or compilation.

@@ -3,7 +3,7 @@ package router
 import (
 	"net/http"
 
-	"github.com/hermon/knowledge-one/internal/handler"
+	"github.com/theprometheusorg/knowva-one/internal/handler"
 	"github.com/gin-gonic/gin"
 )
 

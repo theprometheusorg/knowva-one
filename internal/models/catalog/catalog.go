@@ -4,9 +4,9 @@ package catalog
 import (
 	"strings"
 
-	"github.com/hermon/knowledge-one/internal/models"
-	"github.com/hermon/knowledge-one/internal/models/internal/configcopy"
-	"github.com/hermon/knowledge-one/internal/types"
+	"github.com/theprometheusorg/knowva-one/internal/models"
+	"github.com/theprometheusorg/knowva-one/internal/models/internal/configcopy"
+	"github.com/theprometheusorg/knowva-one/internal/types"
 )
 
 // Catalog is an immutable model index for one provider. Queries return owned copies.

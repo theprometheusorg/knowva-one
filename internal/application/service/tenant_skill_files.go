@@ -12,8 +12,8 @@ import (
 	"sync"
 	"unicode/utf8"
 
-	apperrors "github.com/hermon/knowledge-one/internal/errors"
-	"github.com/hermon/knowledge-one/internal/types"
+	apperrors "github.com/theprometheusorg/knowva-one/internal/errors"
+	"github.com/theprometheusorg/knowva-one/internal/types"
 )
 
 // skillFileTextLimit is how much of a text file the admin browser is given.

@@ -9,11 +9,11 @@ import (
 
 	"github.com/spf13/cobra"
 
-	"github.com/hermon/knowledge-one/cli/internal/cmdutil"
-	"github.com/hermon/knowledge-one/cli/internal/iostreams"
-	"github.com/hermon/knowledge-one/cli/internal/output"
-	"github.com/hermon/knowledge-one/cli/internal/text"
-	sdk "github.com/hermon/knowledge-one/client"
+	"github.com/theprometheusorg/knowva-one/cli/internal/cmdutil"
+	"github.com/theprometheusorg/knowva-one/cli/internal/iostreams"
+	"github.com/theprometheusorg/knowva-one/cli/internal/output"
+	"github.com/theprometheusorg/knowva-one/cli/internal/text"
+	sdk "github.com/theprometheusorg/knowva-one/client"
 )
 
 // docsPageSize is the default --page-size on `search docs`: how many
@@ -96,7 +96,7 @@ reached or the KB is exhausted. Pass --all-pages=false to stop after one page.`,
 			}
 			fopts.ResolveDefault(iostreams.IO.IsStdoutTTY())
 			// Resolve KB via the shared flag→env→project-link chain (same as
-			// `doc list` / `chat`), so a linked directory or KNOWLEDGE_ONE_KB_ID
+			// `doc list` / `chat`), so a linked directory or KNOWVA_ONE_KB_ID
 			// works without an explicit --kb. Resolve before building the
 			// client so an unresolved KB short-circuits to local.kb_id_required
 			// without a client round-trip.
@@ -118,8 +118,8 @@ reached or the KB is exhausted. Pass --all-pages=false to stop after one page.`,
 	cmd.Flags().BoolVar(&opts.AllPages, "all-pages", true, "Walk every server page until exhausted or --limit hit")
 	cmdutil.AddFormatFlag(cmd, docsFields...)
 	cmdutil.SetAgentHelp(cmd, cmdutil.AgentHelp{
-		UsedFor:       "Find documents in a knowledge base by keyword (server-side LIKE filter on title/file_name). The KB comes from --kb (id or name), else KNOWLEDGE_ONE_KB_ID, else the linked directory. Results come with meta.count; use --limit to cap and --all-pages=false to stop after one page.",
-		RequiredFlags: []string{"<query> (positional)", "--kb (or KNOWLEDGE_ONE_KB_ID / linked directory)"},
+		UsedFor:       "Find documents in a knowledge base by keyword (server-side LIKE filter on title/file_name). The KB comes from --kb (id or name), else KNOWVA_ONE_KB_ID, else the linked directory. Results come with meta.count; use --limit to cap and --all-pages=false to stop after one page.",
+		RequiredFlags: []string{"<query> (positional)", "--kb (or KNOWVA_ONE_KB_ID / linked directory)"},
 		Examples:      []string{`kni search docs "spec" --kb engineering --format json`},
 		Output:        "envelope.data is an array of Knowledge objects with id, title, file_name, parse_status; meta.count is the returned count, meta.total_count the server's full match count, meta.has_more=true if more matched than --limit",
 	})

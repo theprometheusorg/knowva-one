@@ -6,10 +6,10 @@ import (
 	"fmt"
 	"time"
 
-	"github.com/hermon/knowledge-one/internal/automation"
-	"github.com/hermon/knowledge-one/internal/logger"
-	"github.com/hermon/knowledge-one/internal/runtime"
-	"github.com/hermon/knowledge-one/internal/types"
+	"github.com/theprometheusorg/knowva-one/internal/automation"
+	"github.com/theprometheusorg/knowva-one/internal/logger"
+	"github.com/theprometheusorg/knowva-one/internal/runtime"
+	"github.com/theprometheusorg/knowva-one/internal/types"
 	"gorm.io/gorm"
 	"gorm.io/gorm/clause"
 )

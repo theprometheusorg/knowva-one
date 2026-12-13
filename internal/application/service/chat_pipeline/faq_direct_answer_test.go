@@ -5,7 +5,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/hermon/knowledge-one/internal/types"
+	"github.com/theprometheusorg/knowva-one/internal/types"
 )
 
 // The direct-answer threshold is compared against the score before boosts,

@@ -1,8 +1,8 @@
-from knowledge_one_mcp_server import KnowledgeOneClient
+from knowva_one_mcp_server import KnowvaOneClient
 
 
 def test_resolve_agent_id_accepts_non_uuid_agent_id(monkeypatch):
-    client = KnowledgeOneClient("http://example.test/api/v1", "")
+    client = KnowvaOneClient("http://example.test/api/v1", "")
     agents = {
         "data": [
             {
@@ -20,7 +20,7 @@ def test_resolve_agent_id_accepts_non_uuid_agent_id(monkeypatch):
 
 
 def test_resolve_agent_id_accepts_agent_name_case_insensitively(monkeypatch):
-    client = KnowledgeOneClient("http://example.test/api/v1", "")
+    client = KnowvaOneClient("http://example.test/api/v1", "")
     agents = {
         "data": [
             {
@@ -35,7 +35,7 @@ def test_resolve_agent_id_accepts_agent_name_case_insensitively(monkeypatch):
 
 
 def test_resolve_agent_id_prefers_exact_id_over_earlier_name_match(monkeypatch):
-    client = KnowledgeOneClient("http://example.test/api/v1", "")
+    client = KnowvaOneClient("http://example.test/api/v1", "")
     agents = {
         "data": [
             {"id": "other-agent", "name": "builtin-wiki-researcher"},

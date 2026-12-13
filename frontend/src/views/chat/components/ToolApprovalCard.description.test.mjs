@@ -14,7 +14,7 @@ const evaluate = (description, serviceName = 'docs-mcp', delegatedTask = '') => 
     props: { description, serviceName, delegatedTask },
     argsText: { value: '{"period":2,"limit":3}' },
     computed: fn => ({ value: fn() }),
-    isOperation: { value: serviceName === 'Hermon Knowledge One' },
+    isOperation: { value: serviceName === 'Knowva One' },
     targetLabel: { value: serviceName + ' › tool' },
     t: (key, params) => key.split('.').pop() + ' ' + JSON.stringify(params),
   },
@@ -64,7 +64,7 @@ test('setting lines render as labeled fields and the title stays the headline', 
   assert.match(styles, /\.prompt-fields \{/)
 })
 
-test('a Hermon Knowledge One operation asks with its summary and target, and counts move out of labels', () => {
+test('a Knowva One operation asks with its summary and target, and counts move out of labels', () => {
   const description = [
     '创建MCP服务',
     '汇率查询 MCP',
@@ -72,7 +72,7 @@ test('a Hermon Knowledge One operation asks with its summary and target, and cou
     'URL: https://example.com/mcp',
     'Usage instructions (92 characters): 查询汇率',
   ].join('\n')
-  const { descriptionParts, question } = evaluate(description, 'Hermon Knowledge One')
+  const { descriptionParts, question } = evaluate(description, 'Knowva One')
   assert.deepEqual(JSON.parse(JSON.stringify(descriptionParts.value)), {
     head: 'This replaces the stored credentials.',
     fields: [
@@ -88,7 +88,7 @@ test('a Hermon Knowledge One operation asks with its summary and target, and cou
 })
 
 test('a warning right after the summary is not mistaken for the target', () => {
-  const { descriptionParts, question } = evaluate('Update MCP service\nThis drops existing tools.', 'Hermon Knowledge One')
+  const { descriptionParts, question } = evaluate('Update MCP service\nThis drops existing tools.', 'Knowva One')
   assert.equal(descriptionParts.value.target, '')
   assert.equal(descriptionParts.value.head, 'This drops existing tools.')
   assert.equal(question.value, 'operationQuestionNoTarget {"action":"Update MCP service"}')

@@ -144,7 +144,7 @@ export default {
       "submitFailed": "提交失敗",
       "submitted": "已提交",
       "titleDelete": "刪除檔案前需要你確認",
-      "titleDenied": "Hermon Knowledge One 想要存取以下目錄",
+      "titleDenied": "Knowva One 想要存取以下目錄",
       "titleFileWrite": "寫入工作區外的檔案",
       "titleGeneric": "需要你確認",
       "userRejected": "使用者拒絕",
@@ -645,11 +645,11 @@ export default {
       "readPage": "查看目前頁面",
       "readSandboxFile": "讀取沙箱檔案",
       "readSkill": "讀取技能",
-      "readKnowledgeOneDoc": "閱讀產品文件",
+      "readKnowvaOneDoc": "閱讀產品文件",
       "requestSecureForm": "請求登入憑證",
       "runOperation": "執行操作",
       "searchKnowledge": "知識庫檢索",
-      "searchKnowledgeOneDocs": "搜尋產品文件",
+      "searchKnowvaOneDocs": "搜尋產品文件",
       "selectTab": "切換標籤",
       "send_message": "傳送訊息",
       "shellExec": "執行沙箱命令",
@@ -663,7 +663,7 @@ export default {
       "wikiReadSourceDoc": "精讀源文件",
       "writeSandboxFile": "寫入沙箱檔案"
     },
-    "knowledgeOneDocs": {
+    "knowvaOneDocs": {
       "content": "正文",
       "empty": "沒有符合的文件",
       "failed": "讀取失敗",

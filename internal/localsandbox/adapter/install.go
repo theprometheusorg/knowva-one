@@ -8,9 +8,9 @@ import (
 	"strings"
 	"sync"
 
-	"github.com/hermon/knowledge-one/internal/localsandbox"
-	"github.com/hermon/knowledge-one/internal/logger"
-	"github.com/hermon/knowledge-one/internal/sandbox"
+	"github.com/theprometheusorg/knowva-one/internal/localsandbox"
+	"github.com/theprometheusorg/knowva-one/internal/logger"
+	"github.com/theprometheusorg/knowva-one/internal/sandbox"
 )
 
 // InstallRunner is the slice of localsandbox.Service an install needs.
@@ -127,7 +127,7 @@ func (m *InstallManager) ExecShellCommandWithOptions(
 // installEnv points package caches inside dir: the default cache locations
 // under the home directory are not writable to the install policy.
 func installEnv(dir string, extra map[string]string) map[string]string {
-	cache := filepath.Join(dir, ".knowledge-one", "cache")
+	cache := filepath.Join(dir, ".knowva-one", "cache")
 	env := make(map[string]string, len(extra)+4)
 	for k, v := range extra {
 		env[k] = v
@@ -135,7 +135,7 @@ func installEnv(dir string, extra map[string]string) map[string]string {
 	env["UV_CACHE_DIR"] = filepath.Join(cache, "uv")
 	env["PIP_CACHE_DIR"] = filepath.Join(cache, "pip")
 	env["npm_config_cache"] = filepath.Join(cache, "npm")
-	env["KNOWLEDGE_ONE_SKILL_DIR"] = dir
+	env["KNOWVA_ONE_SKILL_DIR"] = dir
 	return env
 }
 

@@ -468,10 +468,10 @@ const protectedFileCacheState = (() => {
   });
   if (typeof window === 'undefined') return fresh();
   const scope = window as typeof window & {
-    __knowledgeOneProtectedFileCacheV4__?: ProtectedFileCacheState;
+    __knowvaOneProtectedFileCacheV4__?: ProtectedFileCacheState;
   };
-  scope.__knowledgeOneProtectedFileCacheV4__ ||= fresh();
-  return scope.__knowledgeOneProtectedFileCacheV4__;
+  scope.__knowvaOneProtectedFileCacheV4__ ||= fresh();
+  return scope.__knowvaOneProtectedFileCacheV4__;
 })();
 
 const protectedFileBlobCache = protectedFileCacheState.blobByRequest;
@@ -612,9 +612,9 @@ function applyHydratedProtectedImage(root: ParentNode, sourceURL: string, file: 
 
 function ensureProtectedResourceCardClicks(): void {
   if (typeof window === 'undefined') return;
-  const scope = window as typeof window & { __knowledgeOneProtectedCardClicks__?: boolean };
-  if (scope.__knowledgeOneProtectedCardClicks__) return;
-  scope.__knowledgeOneProtectedCardClicks__ = true;
+  const scope = window as typeof window & { __knowvaOneProtectedCardClicks__?: boolean };
+  if (scope.__knowvaOneProtectedCardClicks__) return;
+  scope.__knowvaOneProtectedCardClicks__ = true;
   window.addEventListener('click', (event) => {
     const target = event.target as Element | null;
     const link = target?.closest?.('a.protected-resource-card');

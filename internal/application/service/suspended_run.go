@@ -4,11 +4,11 @@ import (
 	"context"
 	"time"
 
-	"github.com/hermon/knowledge-one/internal/agent"
-	"github.com/hermon/knowledge-one/internal/agent/hitl"
-	agenttools "github.com/hermon/knowledge-one/internal/agent/tools"
-	"github.com/hermon/knowledge-one/internal/types"
-	"github.com/hermon/knowledge-one/internal/types/interfaces"
+	"github.com/theprometheusorg/knowva-one/internal/agent"
+	"github.com/theprometheusorg/knowva-one/internal/agent/hitl"
+	agenttools "github.com/theprometheusorg/knowva-one/internal/agent/tools"
+	"github.com/theprometheusorg/knowva-one/internal/types"
+	"github.com/theprometheusorg/knowva-one/internal/types/interfaces"
 )
 
 // SuspendedRunService keeps the assistant message of a suspended run in step

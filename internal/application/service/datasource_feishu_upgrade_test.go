@@ -7,12 +7,12 @@ import (
 	"net/http/httptest"
 	"testing"
 
-	"github.com/hermon/knowledge-one/internal/datasource"
-	"github.com/hermon/knowledge-one/internal/datasource/connector/feishu/core"
-	"github.com/hermon/knowledge-one/internal/datasource/connector/feishu/drive"
-	"github.com/hermon/knowledge-one/internal/datasource/connector/feishu/wiki"
-	"github.com/hermon/knowledge-one/internal/types"
-	secutils "github.com/hermon/knowledge-one/internal/utils"
+	"github.com/theprometheusorg/knowva-one/internal/datasource"
+	"github.com/theprometheusorg/knowva-one/internal/datasource/connector/feishu/core"
+	"github.com/theprometheusorg/knowva-one/internal/datasource/connector/feishu/drive"
+	"github.com/theprometheusorg/knowva-one/internal/datasource/connector/feishu/wiki"
+	"github.com/theprometheusorg/knowva-one/internal/types"
+	secutils "github.com/theprometheusorg/knowva-one/internal/utils"
 )
 
 func TestStreamingFetch_FeishuUpgradeKeepsDeletionBaseline(t *testing.T) {

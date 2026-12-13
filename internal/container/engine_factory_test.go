@@ -3,7 +3,7 @@ package container
 import (
 	"testing"
 
-	"github.com/hermon/knowledge-one/internal/types"
+	"github.com/theprometheusorg/knowva-one/internal/types"
 )
 
 func TestBuildMilvusClientConfig_UsesDatabaseName(t *testing.T) {

@@ -5,7 +5,7 @@ import (
 
 	"github.com/stretchr/testify/require"
 
-	"github.com/hermon/knowledge-one/internal/types"
+	"github.com/theprometheusorg/knowva-one/internal/types"
 )
 
 // Identity comes from the stored row alone. Nothing about the deployment can

@@ -7,7 +7,7 @@ import (
 	"path"
 	"strings"
 
-	"github.com/hermon/knowledge-one/internal/datasource"
+	"github.com/theprometheusorg/knowva-one/internal/datasource"
 )
 
 func knowledgeFileName(p string) string {

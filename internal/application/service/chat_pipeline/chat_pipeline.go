@@ -3,7 +3,7 @@ package chatpipeline
 import (
 	"context"
 
-	"github.com/hermon/knowledge-one/internal/types"
+	"github.com/theprometheusorg/knowva-one/internal/types"
 )
 
 // Plugin defines the interface for chat pipeline plugins

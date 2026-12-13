@@ -8,9 +8,9 @@ import (
 	"strings"
 	"time"
 
-	"github.com/hermon/knowledge-one/internal/logger"
-	"github.com/hermon/knowledge-one/internal/models/vlm"
-	"github.com/hermon/knowledge-one/internal/types"
+	"github.com/theprometheusorg/knowva-one/internal/logger"
+	"github.com/theprometheusorg/knowva-one/internal/models/vlm"
+	"github.com/theprometheusorg/knowva-one/internal/types"
 )
 
 // imagePipeline is one image pipeline: a function over actions, not a data

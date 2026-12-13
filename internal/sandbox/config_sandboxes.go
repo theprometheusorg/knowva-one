@@ -17,7 +17,7 @@ import (
 	"strconv"
 	"strings"
 
-	"github.com/hermon/knowledge-one/internal/types"
+	"github.com/theprometheusorg/knowva-one/internal/types"
 )
 
 // ConfigSandboxLister is the read half of the provider client.

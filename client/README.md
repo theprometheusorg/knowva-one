@@ -1,6 +1,6 @@
-# Hermon Knowledge One HTTP 客户端
+# Knowva One HTTP 客户端
 
-这个包提供了与Hermon Knowledge One服务进行交互的客户端库，支持所有基于HTTP的接口调用，使其他模块更方便地集成Hermon Knowledge One服务，无需直接编写HTTP请求代码。
+这个包提供了与Knowva One服务进行交互的客户端库，支持所有基于HTTP的接口调用，使其他模块更方便地集成Knowva One服务，无需直接编写HTTP请求代码。
 
 ## 主要功能
 
@@ -26,7 +26,7 @@
 ```go
 import (
     "context"
-    "github.com/hermon/knowledge-one/client"
+    "github.com/theprometheusorg/knowva-one/client"
     "time"
 )
 

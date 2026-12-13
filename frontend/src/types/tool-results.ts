@@ -36,8 +36,8 @@ export type DisplayType =
     | 'mcp_call'
     | 'find_operations'
     | 'run_operation'
-    | 'search_knowledge_one_docs'
-    | 'read_knowledge_one_doc'
+    | 'search_knowva_one_docs'
+    | 'read_knowva_one_doc'
     | 'work_wait';
 
 // Search result item

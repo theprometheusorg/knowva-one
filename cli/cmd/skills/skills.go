@@ -15,10 +15,10 @@ import (
 
 	"github.com/spf13/cobra"
 
-	"github.com/hermon/knowledge-one/cli/internal/cmdutil"
-	"github.com/hermon/knowledge-one/cli/internal/iostreams"
-	"github.com/hermon/knowledge-one/cli/internal/output"
-	skillsfs "github.com/hermon/knowledge-one/cli/skills"
+	"github.com/theprometheusorg/knowva-one/cli/internal/cmdutil"
+	"github.com/theprometheusorg/knowva-one/cli/internal/iostreams"
+	"github.com/theprometheusorg/knowva-one/cli/internal/output"
+	skillsfs "github.com/theprometheusorg/knowva-one/cli/skills"
 )
 
 // NewCmd builds the `kni skills` parent command.

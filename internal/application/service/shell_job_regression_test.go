@@ -14,10 +14,10 @@ import (
 	"testing"
 	"time"
 
-	"github.com/hermon/knowledge-one/internal/agent/tools"
-	"github.com/hermon/knowledge-one/internal/background"
-	"github.com/hermon/knowledge-one/internal/sandbox"
-	"github.com/hermon/knowledge-one/internal/types/interfaces"
+	"github.com/theprometheusorg/knowva-one/internal/agent/tools"
+	"github.com/theprometheusorg/knowva-one/internal/background"
+	"github.com/theprometheusorg/knowva-one/internal/sandbox"
+	"github.com/theprometheusorg/knowva-one/internal/types/interfaces"
 	"github.com/stretchr/testify/require"
 )
 

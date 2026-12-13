@@ -7,9 +7,9 @@ import (
 	"strings"
 	"time"
 
-	"github.com/hermon/knowledge-one/internal/common"
-	"github.com/hermon/knowledge-one/internal/types"
-	"github.com/hermon/knowledge-one/internal/types/interfaces"
+	"github.com/theprometheusorg/knowva-one/internal/common"
+	"github.com/theprometheusorg/knowva-one/internal/types"
+	"github.com/theprometheusorg/knowva-one/internal/types/interfaces"
 	"gorm.io/gorm"
 )
 

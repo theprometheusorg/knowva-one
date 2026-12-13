@@ -4,10 +4,10 @@ import (
 	"net/http"
 	"testing"
 
-	"github.com/hermon/knowledge-one/internal/handler"
-	sessionhandler "github.com/hermon/knowledge-one/internal/handler/session"
-	"github.com/hermon/knowledge-one/internal/middleware"
-	"github.com/hermon/knowledge-one/internal/types"
+	"github.com/theprometheusorg/knowva-one/internal/handler"
+	sessionhandler "github.com/theprometheusorg/knowva-one/internal/handler/session"
+	"github.com/theprometheusorg/knowva-one/internal/middleware"
+	"github.com/theprometheusorg/knowva-one/internal/types"
 	"github.com/gin-gonic/gin"
 )
 

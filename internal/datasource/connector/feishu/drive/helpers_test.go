@@ -7,9 +7,9 @@ import (
 	"os"
 	"testing"
 
-	"github.com/hermon/knowledge-one/internal/datasource/connector/feishu/core"
-	"github.com/hermon/knowledge-one/internal/types"
-	secutils "github.com/hermon/knowledge-one/internal/utils"
+	"github.com/theprometheusorg/knowva-one/internal/datasource/connector/feishu/core"
+	"github.com/theprometheusorg/knowva-one/internal/types"
+	secutils "github.com/theprometheusorg/knowva-one/internal/utils"
 )
 
 func TestMain(m *testing.M) {

@@ -162,7 +162,7 @@ func TestCubeRemoteClientListTemplatesSurfacesLastError(t *testing.T) {
 			"templateID": "tpl-broken",
 			"status":     "FAILED",
 			"imageInfo":  DefaultDockerImage,
-			"lastError":  "pull access denied for hermon/knowledge-one-sandbox",
+			"lastError":  "pull access denied for theprometheusorg/knowva-one-sandbox",
 		}},
 		nil,
 	))
@@ -170,7 +170,7 @@ func TestCubeRemoteClientListTemplatesSurfacesLastError(t *testing.T) {
 	templates, err := client.ListTemplates(context.Background())
 	require.NoError(t, err)
 	require.Len(t, templates, 1)
-	require.Equal(t, "pull access denied for hermon/knowledge-one-sandbox", templates[0].Error)
+	require.Equal(t, "pull access denied for theprometheusorg/knowva-one-sandbox", templates[0].Error)
 }
 
 // Cube stores snapshots in the template store. The settings step is for
@@ -180,13 +180,13 @@ func TestCubeRemoteClientListTemplatesHidesSnapPrefixedIDs(t *testing.T) {
 	client := newCubeTemplateClient(t, cubeCatalogHandler(
 		[]map[string]any{
 			{
-				"templateID": "tpl-knowledge-one",
-				"name":       "knowledge-one",
+				"templateID": "tpl-knowva-one",
+				"name":       "knowva-one",
 				"status":     "READY",
 			},
 			{
 				"templateID": "snap-1546901f7e5e40bdb8794c78",
-				"aliases":    []string{"knowledge-one-sk-c838ac20-g2"},
+				"aliases":    []string{"knowva-one-sk-c838ac20-g2"},
 				"status":     "READY",
 			},
 			{
@@ -200,7 +200,7 @@ func TestCubeRemoteClientListTemplatesHidesSnapPrefixedIDs(t *testing.T) {
 	templates, err := client.ListTemplates(context.Background())
 	require.NoError(t, err)
 	require.Len(t, templates, 1)
-	require.Equal(t, "tpl-knowledge-one", templates[0].ID)
+	require.Equal(t, "tpl-knowva-one", templates[0].ID)
 }
 
 // Snapshot IDs that do not use the snap- prefix still belong to GET
@@ -208,18 +208,18 @@ func TestCubeRemoteClientListTemplatesHidesSnapPrefixedIDs(t *testing.T) {
 func TestCubeRemoteClientListTemplatesHidesListedSnapshots(t *testing.T) {
 	client := newCubeTemplateClient(t, cubeCatalogHandler(
 		[]map[string]any{
-			{"templateID": "tpl-knowledge-one", "name": "knowledge-one", "status": "READY"},
-			{"templateID": "abc123unprefixed", "aliases": []string{"knowledge-one-sk-cfg-g1"}, "status": "READY"},
+			{"templateID": "tpl-knowva-one", "name": "knowva-one", "status": "READY"},
+			{"templateID": "abc123unprefixed", "aliases": []string{"knowva-one-sk-cfg-g1"}, "status": "READY"},
 		},
 		[]map[string]any{
-			{"snapshotID": "abc123unprefixed", "names": []string{"knowledge-one-sk-cfg-g1"}},
+			{"snapshotID": "abc123unprefixed", "names": []string{"knowva-one-sk-cfg-g1"}},
 		},
 	))
 
 	templates, err := client.ListTemplates(context.Background())
 	require.NoError(t, err)
 	require.Len(t, templates, 1)
-	require.Equal(t, "tpl-knowledge-one", templates[0].ID)
+	require.Equal(t, "tpl-knowva-one", templates[0].ID)
 }
 
 func TestCubeRemoteClientListTemplatesKeepsTemplatesWhenSnapshotListFails(t *testing.T) {
@@ -227,7 +227,7 @@ func TestCubeRemoteClientListTemplatesKeepsTemplatesWhenSnapshotListFails(t *tes
 		switch r.URL.Path {
 		case "/templates":
 			writeJSON(w, http.StatusOK, []map[string]any{
-				{"templateID": "tpl-knowledge-one", "status": "READY"},
+				{"templateID": "tpl-knowva-one", "status": "READY"},
 				{"templateID": "snap-orphan", "status": "READY"},
 			})
 		case "/snapshots":
@@ -240,7 +240,7 @@ func TestCubeRemoteClientListTemplatesKeepsTemplatesWhenSnapshotListFails(t *tes
 	templates, err := client.ListTemplates(context.Background())
 	require.NoError(t, err)
 	require.Len(t, templates, 1)
-	require.Equal(t, "tpl-knowledge-one", templates[0].ID)
+	require.Equal(t, "tpl-knowva-one", templates[0].ID)
 }
 
 func TestCubeTemplateIsSnapshot(t *testing.T) {
@@ -248,7 +248,7 @@ func TestCubeTemplateIsSnapshot(t *testing.T) {
 	require.True(t, cubeTemplateIsSnapshot("snap-1", nil))
 	require.True(t, cubeTemplateIsSnapshot("SNAP-1", nil))
 	require.True(t, cubeTemplateIsSnapshot("listed-id", listed))
-	require.False(t, cubeTemplateIsSnapshot("tpl-knowledge-one", listed))
+	require.False(t, cubeTemplateIsSnapshot("tpl-knowva-one", listed))
 	require.False(t, cubeTemplateIsSnapshot("", listed))
 }
 
@@ -271,7 +271,7 @@ func cubeCatalogHandler(templates, snapshots []map[string]any) http.HandlerFunc 
 	}
 }
 
-// The bug this guards: an unnamed Hermon Knowledge One template was invisible to the
+// The bug this guards: an unnamed Knowva One template was invisible to the
 // idempotency check, so every visit to the template step queued another build.
 func TestCubeRemoteClientEnsureStandardTemplateSkipsBuildForNamelessTemplate(t *testing.T) {
 	var builds atomic.Int32
@@ -586,18 +586,18 @@ func TestCubeTemplateImageIsRecognisedAsStandard(t *testing.T) {
 func TestIsStandardTemplateImage(t *testing.T) {
 	for _, image := range []string{
 		DefaultDockerImage,
-		"hermon/knowledge-one-sandbox",
-		"docker.io/hermon/knowledge-one-sandbox:latest",
-		"docker.io/hermon/knowledge-one-sandbox@sha256:abc",
-		"registry.internal:5000/hermon/knowledge-one-sandbox:v1",
+		"theprometheusorg/knowva-one-sandbox",
+		"docker.io/theprometheusorg/knowva-one-sandbox:latest",
+		"docker.io/theprometheusorg/knowva-one-sandbox@sha256:abc",
+		"registry.internal:5000/theprometheusorg/knowva-one-sandbox:v1",
 	} {
 		require.True(t, isStandardTemplateImage(image), image)
 	}
 	for _, image := range []string{
 		"",
 		"python:3.11",
-		"hermon/knowledge-one-docreader:latest",
-		"someone-else/knowledge-one-sandbox:latest",
+		"theprometheusorg/knowva-one-docreader:latest",
+		"someone-else/knowva-one-sandbox:latest",
 	} {
 		require.False(t, isStandardTemplateImage(image), image)
 	}

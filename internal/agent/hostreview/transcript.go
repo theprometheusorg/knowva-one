@@ -1,6 +1,6 @@
 package hostreview
 
-import "github.com/hermon/knowledge-one/internal/types"
+import "github.com/theprometheusorg/knowva-one/internal/types"
 
 const (
 	transcriptFetch    = 20

@@ -1,16 +1,16 @@
 apiVersion: v2
-name: knowledge-one
+name: knowva-one
 description: |
-  Hermon Knowledge One - AI-powered Knowledge RAG Platform for building intelligent knowledge bases
+  Knowva One - AI-powered Knowledge RAG Platform for building intelligent knowledge bases
   with document parsing, vector search, and LLM integration.
 type: application
 version: 0.1.1
 appVersion: "v0.9.1"
 kubeVersion: ">=1.25.0-0"
-home: https://github.com/hermon/knowledge-one
-icon: https://raw.githubusercontent.com/hermon/knowledge-one/main/docs/images/logo.png
+home: https://github.com/theprometheusorg/knowva-one
+icon: https://raw.githubusercontent.com/theprometheusorg/knowva-one/main/docs/images/logo.png
 sources:
-  - https://github.com/hermon/knowledge-one
+  - https://github.com/theprometheusorg/knowva-one
 keywords:
   - ai
   - rag
@@ -20,7 +20,7 @@ keywords:
   - vector-search
   - chatbot
 maintainers:
-  - name: Hermon Knowledge One Community
-    url: https://github.com/hermon/knowledge-one
+  - name: Knowva One Community
+    url: https://github.com/theprometheusorg/knowva-one
 annotations:
   artifacthub.io/license: MIT

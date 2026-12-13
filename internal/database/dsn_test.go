@@ -70,7 +70,7 @@ func TestBuildPostgresURLAcceptedByURLAndLibPQDriver(t *testing.T) {
 		"p@ss!#%&/=? 密码",
 		"::1",
 		"5432",
-		"knowledge-one",
+		"knowva-one",
 		"verify-full",
 		"false",
 	)
@@ -78,7 +78,7 @@ func TestBuildPostgresURLAcceptedByURLAndLibPQDriver(t *testing.T) {
 	if err != nil {
 		t.Fatalf("url.Parse(%q): %v", uStr, err)
 	}
-	if parsed.Scheme != "postgres" || parsed.Host != "[::1]:5432" || parsed.Path != "/knowledge-one" {
+	if parsed.Scheme != "postgres" || parsed.Host != "[::1]:5432" || parsed.Path != "/knowva-one" {
 		t.Fatalf("unexpected parsed URL: %+v", parsed)
 	}
 	if pass, ok := parsed.User.Password(); !ok || pass != "p@ss!#%&/=? 密码" {
@@ -124,7 +124,7 @@ func TestBuildPostgresURLAcceptedByURLAndLibPQDriver(t *testing.T) {
 	}
 
 	for mode := range validPostgresSSLModes {
-		dsn := BuildPostgresURL("postgres", "p@ss!#", host, port, "knowledge-one", mode, "true")
+		dsn := BuildPostgresURL("postgres", "p@ss!#", host, port, "knowva-one", mode, "true")
 		db, err := sql.Open("postgres", dsn)
 		if err != nil {
 			t.Fatalf("sql.Open(postgres, mode=%s): %v", mode, err)
@@ -152,19 +152,19 @@ func TestBuildPostgresGORMDSNParsedByPGX(t *testing.T) {
 	}{
 		{
 			name: "standard", host: "db.internal", port: "5432", user: "postgres",
-			password: "secret", dbName: "knowledge-one", sslMode: "require", wantPort: 5432,
+			password: "secret", dbName: "knowva-one", sslMode: "require", wantPort: 5432,
 		},
 		{
 			name: "empty_port_defaults_to_5432", host: "db.internal", port: "", user: "postgres",
-			password: "", dbName: "knowledge-one", sslMode: "disable", wantPort: 5432,
+			password: "", dbName: "knowva-one", sslMode: "disable", wantPort: 5432,
 		},
 		{
 			name: "special_and_utf8_password", host: "db.internal", port: "15432", user: "pg_user",
-			password: `a'b c\d 密码`, dbName: "knowledge-one", sslMode: "verify-ca", wantPort: 15432,
+			password: `a'b c\d 密码`, dbName: "knowva-one", sslMode: "verify-ca", wantPort: 15432,
 		},
 		{
 			name: "verify_full", host: "::1", port: "5432", user: "postgres",
-			password: "p", dbName: "knowledge-one", sslMode: "verify-full", wantPort: 5432,
+			password: "p", dbName: "knowva-one", sslMode: "verify-full", wantPort: 5432,
 		},
 	}
 
@@ -195,7 +195,7 @@ func TestVerifyCATLSHandshakeParityBetweenPGXAndLibPQ(t *testing.T) {
 	}
 	caTmpl := &x509.Certificate{
 		SerialNumber:          big.NewInt(1),
-		Subject:               pkix.Name{CommonName: "Hermon Knowledge One Test CA"},
+		Subject:               pkix.Name{CommonName: "Knowva One Test CA"},
 		NotBefore:             time.Now().Add(-time.Hour),
 		NotAfter:              time.Now().Add(time.Hour),
 		KeyUsage:              x509.KeyUsageCertSign | x509.KeyUsageCRLSign,
@@ -290,7 +290,7 @@ func TestVerifyCATLSHandshakeParityBetweenPGXAndLibPQ(t *testing.T) {
 	}
 
 	// 1. GORM / pgx/v5 verify-ca via "localhost" (not in cert SAN).
-	pgxDSN := BuildPostgresGORMDSN("localhost", port, "postgres", "secret", "knowledge-one", "verify-ca")
+	pgxDSN := BuildPostgresGORMDSN("localhost", port, "postgres", "secret", "knowva-one", "verify-ca")
 	pgxCfg, err := pgconn.ParseConfig(pgxDSN)
 	if err != nil {
 		t.Fatalf("pgconn.ParseConfig: %v", err)
@@ -306,7 +306,7 @@ func TestVerifyCATLSHandshakeParityBetweenPGXAndLibPQ(t *testing.T) {
 	}
 
 	// 2. golang-migrate / lib/pq verify-ca via "localhost" (not in cert SAN).
-	pqURL := BuildPostgresURL("postgres", "secret", "localhost", port, "knowledge-one", "verify-ca", "true")
+	pqURL := BuildPostgresURL("postgres", "secret", "localhost", port, "knowva-one", "verify-ca", "true")
 	db, err := sql.Open("postgres", pqURL)
 	if err != nil {
 		t.Fatalf("sql.Open(postgres): %v", err)

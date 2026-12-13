@@ -333,7 +333,7 @@ func newCopyMilvusHarness(t *testing.T, rows []copyTestRow) *copyMilvusHarness {
 	return &copyMilvusHarness{
 		repo: &milvusRepository{
 			client:             c,
-			collectionBaseName: "knowledge_one_embeddings",
+			collectionBaseName: "knowva_one_embeddings",
 			metricType:         entity.IP,
 		},
 		fake: fake,

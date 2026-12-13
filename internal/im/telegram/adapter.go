@@ -18,9 +18,9 @@ import (
 
 	"github.com/gin-gonic/gin"
 
-	"github.com/hermon/knowledge-one/internal/im"
-	"github.com/hermon/knowledge-one/internal/logger"
-	secutils "github.com/hermon/knowledge-one/internal/utils"
+	"github.com/theprometheusorg/knowva-one/internal/im"
+	"github.com/theprometheusorg/knowva-one/internal/logger"
+	secutils "github.com/theprometheusorg/knowva-one/internal/utils"
 )
 
 // Compile-time checks.

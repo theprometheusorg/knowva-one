@@ -9,9 +9,9 @@ import (
 	"sort"
 	"strings"
 
-	"github.com/hermon/knowledge-one/internal/logger"
-	"github.com/hermon/knowledge-one/internal/sandbox"
-	"github.com/hermon/knowledge-one/internal/types"
+	"github.com/theprometheusorg/knowva-one/internal/logger"
+	"github.com/theprometheusorg/knowva-one/internal/sandbox"
+	"github.com/theprometheusorg/knowva-one/internal/types"
 )
 
 // SecretHandles resolves credential handles for the caller that created them.

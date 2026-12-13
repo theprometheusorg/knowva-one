@@ -3,7 +3,7 @@ package access
 import (
 	"context"
 
-	"github.com/hermon/knowledge-one/internal/types"
+	"github.com/theprometheusorg/knowva-one/internal/types"
 )
 
 // KBSharePermissions resolves organization grants for one caller during one

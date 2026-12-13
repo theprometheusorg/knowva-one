@@ -6,7 +6,7 @@ import (
 
 	"github.com/stretchr/testify/require"
 
-	"github.com/hermon/knowledge-one/internal/localsandbox"
+	"github.com/theprometheusorg/knowva-one/internal/localsandbox"
 )
 
 func TestAdapterSwitchesTheSessionApprovalMode(t *testing.T) {

@@ -11,11 +11,11 @@ import (
 
 	"github.com/stretchr/testify/require"
 
-	"github.com/hermon/knowledge-one/cli/cmd"
-	"github.com/hermon/knowledge-one/cli/internal/cmdutil"
-	"github.com/hermon/knowledge-one/cli/internal/iostreams"
-	"github.com/hermon/knowledge-one/cli/internal/prompt"
-	sdk "github.com/hermon/knowledge-one/client"
+	"github.com/theprometheusorg/knowva-one/cli/cmd"
+	"github.com/theprometheusorg/knowva-one/cli/internal/cmdutil"
+	"github.com/theprometheusorg/knowva-one/cli/internal/iostreams"
+	"github.com/theprometheusorg/knowva-one/cli/internal/prompt"
+	sdk "github.com/theprometheusorg/knowva-one/client"
 )
 
 func TestAgentUpdate_NamePreservesReasoningEffort(t *testing.T) {
@@ -37,7 +37,7 @@ func TestAgentUpdate_NamePreservesReasoningEffort(t *testing.T) {
 	}
 	for _, tc := range cases {
 		t.Run(tc.name, func(t *testing.T) {
-			t.Setenv("KNOWLEDGE_ONE_PROFILE", "")
+			t.Setenv("KNOWVA_ONE_PROFILE", "")
 			out, _ := iostreams.SetForTest(t)
 			config := map[string]any{
 				"thinking": tc.thinking, "agent_mode": "smart-reasoning",

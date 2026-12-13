@@ -5,10 +5,10 @@ import (
 	"testing"
 	"time"
 
-	"github.com/hermon/knowledge-one/internal/logger"
-	"github.com/hermon/knowledge-one/internal/sandbox/admission"
-	"github.com/hermon/knowledge-one/internal/stream"
-	"github.com/hermon/knowledge-one/internal/types"
+	"github.com/theprometheusorg/knowva-one/internal/logger"
+	"github.com/theprometheusorg/knowva-one/internal/sandbox/admission"
+	"github.com/theprometheusorg/knowva-one/internal/stream"
+	"github.com/theprometheusorg/knowva-one/internal/types"
 	"github.com/stretchr/testify/require"
 )
 

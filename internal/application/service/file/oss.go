@@ -12,9 +12,9 @@ import (
 	"strings"
 	"time"
 
-	"github.com/hermon/knowledge-one/internal/logger"
-	"github.com/hermon/knowledge-one/internal/types/interfaces"
-	"github.com/hermon/knowledge-one/internal/utils"
+	"github.com/theprometheusorg/knowva-one/internal/logger"
+	"github.com/theprometheusorg/knowva-one/internal/types/interfaces"
+	"github.com/theprometheusorg/knowva-one/internal/utils"
 	"github.com/aliyun/alibabacloud-oss-go-sdk-v2/oss"
 	"github.com/aliyun/alibabacloud-oss-go-sdk-v2/oss/credentials"
 	"github.com/google/uuid"

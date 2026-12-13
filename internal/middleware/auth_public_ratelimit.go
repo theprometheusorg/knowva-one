@@ -7,9 +7,9 @@ import (
 	"sync"
 	"time"
 
-	apperrors "github.com/hermon/knowledge-one/internal/errors"
-	"github.com/hermon/knowledge-one/internal/ratelimit"
-	"github.com/hermon/knowledge-one/internal/types/interfaces"
+	apperrors "github.com/theprometheusorg/knowva-one/internal/errors"
+	"github.com/theprometheusorg/knowva-one/internal/ratelimit"
+	"github.com/theprometheusorg/knowva-one/internal/types/interfaces"
 	"github.com/gin-gonic/gin"
 	"github.com/redis/go-redis/v9"
 )
@@ -36,7 +36,7 @@ const publicAuthRateLimitMax = 30
 const publicAuthRateLimitKeyBase = "auth:public:ratelimit:"
 
 func publicAuthRateLimitKeyPrefix() string {
-	if ns := strings.TrimSpace(os.Getenv("KNOWLEDGE_ONE_REDIS_NAMESPACE")); ns != "" {
+	if ns := strings.TrimSpace(os.Getenv("KNOWVA_ONE_REDIS_NAMESPACE")); ns != "" {
 		return ns + ":" + publicAuthRateLimitKeyBase
 	}
 	return publicAuthRateLimitKeyBase

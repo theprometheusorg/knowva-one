@@ -15,8 +15,8 @@ import (
 	"gorm.io/driver/sqlite"
 	"gorm.io/gorm"
 
-	"github.com/hermon/knowledge-one/internal/sandbox"
-	"github.com/hermon/knowledge-one/internal/types"
+	"github.com/theprometheusorg/knowva-one/internal/sandbox"
+	"github.com/theprometheusorg/knowva-one/internal/types"
 )
 
 type fakeDesktopShell struct {

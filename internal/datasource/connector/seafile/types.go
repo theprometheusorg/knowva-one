@@ -1,4 +1,4 @@
-// Package seafile implements the Hermon Knowledge One data source connector for Seafile
+// Package seafile implements the Knowva One data source connector for Seafile
 // Server (community edition 10.0.1, api2). A data source selects nodes of a
 // single library; the connector scans the selected scope one directory level
 // at a time, downloads files through the two-step link + fileserver flow and
@@ -13,8 +13,8 @@ import (
 	"strings"
 	"unicode"
 
-	"github.com/hermon/knowledge-one/internal/datasource"
-	"github.com/hermon/knowledge-one/internal/types"
+	"github.com/theprometheusorg/knowva-one/internal/datasource"
+	"github.com/theprometheusorg/knowva-one/internal/types"
 )
 
 // config is the parsed credential set. The selection lives entirely in

@@ -33,7 +33,7 @@ async function bootstrap() {
 
   // 全局错误处理：捕获未处理的组件错误，防止白屏
   app.config.errorHandler = (err, instance, info) => {
-    console.error("[Hermon Knowledge One] Unhandled Vue error:", err, "\nComponent:", instance, "\nInfo:", info);
+    console.error("[Knowva One] Unhandled Vue error:", err, "\nComponent:", instance, "\nInfo:", info);
   };
 
   app.use(TDesign);
@@ -43,13 +43,13 @@ async function bootstrap() {
   try {
     await initI18n();
   } catch (err) {
-    console.error("[Hermon Knowledge One] Failed to load initial locale bundle:", err);
+    console.error("[Knowva One] Failed to load initial locale bundle:", err);
   }
 
   // Capabilities (can_create_tenant, auto_accept_invitation) are not cached
   // in localStorage — reconcile once before first paint when a session exists.
   const authStore = useAuthStore();
-  if (localStorage.getItem("knowledge_one_token")) {
+  if (localStorage.getItem("knowva_one_token")) {
     try {
       await authStore.refreshFromAuthMe();
     } catch {

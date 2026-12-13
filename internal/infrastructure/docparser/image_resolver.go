@@ -31,11 +31,11 @@ import (
 	_ "golang.org/x/image/bmp"  // Register BMP decoding for image.Decode and DecodeConfig.
 	_ "golang.org/x/image/webp" // Register WebP decoding for image.Decode and DecodeConfig.
 
-	"github.com/hermon/knowledge-one/internal/searchutil"
-	secutils "github.com/hermon/knowledge-one/internal/utils"
+	"github.com/theprometheusorg/knowva-one/internal/searchutil"
+	secutils "github.com/theprometheusorg/knowva-one/internal/utils"
 
-	"github.com/hermon/knowledge-one/internal/types"
-	"github.com/hermon/knowledge-one/internal/types/interfaces"
+	"github.com/theprometheusorg/knowva-one/internal/types"
+	"github.com/theprometheusorg/knowva-one/internal/types/interfaces"
 	"github.com/google/uuid"
 )
 
@@ -1974,7 +1974,7 @@ func downloadImage(ctx context.Context, client *http.Client, remoteURL string) (
 		return nil, "", fmt.Errorf("create request: %w", err)
 	}
 	// Some CDNs require a browser-like User-Agent.
-	req.Header.Set("User-Agent", "Mozilla/5.0 (compatible; knowledge-one/1.0)")
+	req.Header.Set("User-Agent", "Mozilla/5.0 (compatible; knowva-one/1.0)")
 
 	resp, err := client.Do(req)
 	if err != nil {

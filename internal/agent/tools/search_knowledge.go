@@ -12,13 +12,13 @@ import (
 	"sync"
 	"unicode/utf8"
 
-	"github.com/hermon/knowledge-one/internal/config"
-	"github.com/hermon/knowledge-one/internal/logger"
-	"github.com/hermon/knowledge-one/internal/models/rerank"
-	"github.com/hermon/knowledge-one/internal/reranking"
-	"github.com/hermon/knowledge-one/internal/searchutil"
-	"github.com/hermon/knowledge-one/internal/types"
-	"github.com/hermon/knowledge-one/internal/types/interfaces"
+	"github.com/theprometheusorg/knowva-one/internal/config"
+	"github.com/theprometheusorg/knowva-one/internal/logger"
+	"github.com/theprometheusorg/knowva-one/internal/models/rerank"
+	"github.com/theprometheusorg/knowva-one/internal/reranking"
+	"github.com/theprometheusorg/knowva-one/internal/searchutil"
+	"github.com/theprometheusorg/knowva-one/internal/types"
+	"github.com/theprometheusorg/knowva-one/internal/types/interfaces"
 )
 
 // Retrieval modes accepted by search_knowledge.

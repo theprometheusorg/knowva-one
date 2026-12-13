@@ -10,10 +10,10 @@ import (
 
 	"github.com/gin-gonic/gin"
 
-	apperrors "github.com/hermon/knowledge-one/internal/errors"
-	"github.com/hermon/knowledge-one/internal/middleware"
-	"github.com/hermon/knowledge-one/internal/types"
-	"github.com/hermon/knowledge-one/internal/types/interfaces"
+	apperrors "github.com/theprometheusorg/knowva-one/internal/errors"
+	"github.com/theprometheusorg/knowva-one/internal/middleware"
+	"github.com/theprometheusorg/knowva-one/internal/types"
+	"github.com/theprometheusorg/knowva-one/internal/types/interfaces"
 )
 
 // CreateKnowledgeBase typed-error preservation — the handler must surface

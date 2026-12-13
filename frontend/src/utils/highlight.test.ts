@@ -18,7 +18,7 @@ test('curated highlight.js core highlights mainstream languages and aliases', ()
     ['sql', 'SELECT id, name FROM documents WHERE active = TRUE;'],
     ['bash', 'if [ -f "$FILE" ]; then echo "ok"; fi'],
     ['json', '{"enabled": true, "count": 3}'],
-    ['yaml', 'name: knowledge-one\nreplicas: 2'],
+    ['yaml', 'name: knowva-one\nreplicas: 2'],
     ['diff', '+added line\n-removed line'],
     ['vue', '<template><div class="app">Hello</div></template>'],
     ['toml', '[server]\nport = 8080'],

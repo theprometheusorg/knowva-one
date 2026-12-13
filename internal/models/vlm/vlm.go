@@ -6,11 +6,11 @@ import (
 	"fmt"
 	"strings"
 
-	"github.com/hermon/knowledge-one/internal/logger"
-	"github.com/hermon/knowledge-one/internal/models/providers"
-	modelruntime "github.com/hermon/knowledge-one/internal/models/runtime"
-	"github.com/hermon/knowledge-one/internal/models/utils/ollama"
-	"github.com/hermon/knowledge-one/internal/types"
+	"github.com/theprometheusorg/knowva-one/internal/logger"
+	"github.com/theprometheusorg/knowva-one/internal/models/providers"
+	modelruntime "github.com/theprometheusorg/knowva-one/internal/models/runtime"
+	"github.com/theprometheusorg/knowva-one/internal/models/utils/ollama"
+	"github.com/theprometheusorg/knowva-one/internal/types"
 )
 
 // ErrTruncatedCompletion means the model exhausted its output budget

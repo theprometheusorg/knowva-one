@@ -11,7 +11,7 @@ import (
 	"strings"
 	"sync"
 
-	"github.com/hermon/knowledge-one/internal/logger"
+	"github.com/theprometheusorg/knowva-one/internal/logger"
 )
 
 const (

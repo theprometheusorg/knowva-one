@@ -4,7 +4,7 @@ import (
 	"context"
 	"testing"
 
-	"github.com/hermon/knowledge-one/internal/types/interfaces"
+	"github.com/theprometheusorg/knowva-one/internal/types/interfaces"
 )
 
 func mustAppendEvents(t *testing.T, m *MemoryStreamManager, sessionID, messageID string, ids ...string) {

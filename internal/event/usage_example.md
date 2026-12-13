@@ -8,7 +8,7 @@
 // internal/container/container.go 或 main.go
 
 import (
-    "github.com/hermon/knowledge-one/internal/event"
+    "github.com/theprometheusorg/knowva-one/internal/event"
 )
 
 func InitializeEventSystem() {
@@ -37,7 +37,7 @@ func InitializeEventSystem() {
 // internal/application/service/chat_pipline/search.go
 
 import (
-    "github.com/hermon/knowledge-one/internal/event"
+    "github.com/theprometheusorg/knowva-one/internal/event"
     "time"
 )
 
@@ -251,7 +251,7 @@ package monitoring
 
 import (
     "context"
-    "github.com/hermon/knowledge-one/internal/event"
+    "github.com/theprometheusorg/knowva-one/internal/event"
     "github.com/prometheus/client_golang/prometheus"
 )
 
@@ -310,8 +310,8 @@ package logging
 import (
     "context"
     "encoding/json"
-    "github.com/hermon/knowledge-one/internal/event"
-    "github.com/hermon/knowledge-one/internal/logger"
+    "github.com/theprometheusorg/knowva-one/internal/event"
+    "github.com/theprometheusorg/knowva-one/internal/logger"
 )
 
 func SetupEventLogging() {

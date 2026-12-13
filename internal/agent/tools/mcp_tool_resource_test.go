@@ -4,7 +4,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/hermon/knowledge-one/internal/mcp"
+	"github.com/theprometheusorg/knowva-one/internal/mcp"
 	"github.com/stretchr/testify/assert"
 )
 

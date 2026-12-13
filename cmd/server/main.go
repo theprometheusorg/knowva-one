@@ -1,13 +1,13 @@
-// Package main is the main package for the Hermon Knowledge One server
+// Package main is the main package for the Knowva One server
 // It contains the main function and the entry point for the server
 //
-// @title           Hermon Knowledge One API
+// @title           Knowva One API
 // @version         1.0
-// @description     Hermon Knowledge One 知识库管理系统 API 文档
+// @description     Knowva One 知识库管理系统 API 文档
 // @termsOfService  http://swagger.io/terms/
 //
-// @contact.name   Hermon Knowledge One Github
-// @contact.url    https://github.com/hermon/knowledge-one
+// @contact.name   Knowva One Github
+// @contact.url    https://github.com/theprometheusorg/knowva-one
 //
 // @BasePath  /api/v1
 //
@@ -32,15 +32,15 @@ import (
 
 	"github.com/gin-gonic/gin"
 
-	"github.com/hermon/knowledge-one/internal/application/service"
-	"github.com/hermon/knowledge-one/internal/config"
-	"github.com/hermon/knowledge-one/internal/container"
-	"github.com/hermon/knowledge-one/internal/envfile"
-	"github.com/hermon/knowledge-one/internal/handler"
-	"github.com/hermon/knowledge-one/internal/logger"
-	"github.com/hermon/knowledge-one/internal/router"
-	"github.com/hermon/knowledge-one/internal/runtime"
-	"github.com/hermon/knowledge-one/internal/types/interfaces"
+	"github.com/theprometheusorg/knowva-one/internal/application/service"
+	"github.com/theprometheusorg/knowva-one/internal/config"
+	"github.com/theprometheusorg/knowva-one/internal/container"
+	"github.com/theprometheusorg/knowva-one/internal/envfile"
+	"github.com/theprometheusorg/knowva-one/internal/handler"
+	"github.com/theprometheusorg/knowva-one/internal/logger"
+	"github.com/theprometheusorg/knowva-one/internal/router"
+	"github.com/theprometheusorg/knowva-one/internal/runtime"
+	"github.com/theprometheusorg/knowva-one/internal/types/interfaces"
 )
 
 func main() {

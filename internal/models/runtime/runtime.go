@@ -8,9 +8,9 @@ import (
 	"fmt"
 	"strings"
 
-	"github.com/hermon/knowledge-one/internal/models"
-	"github.com/hermon/knowledge-one/internal/models/api"
-	"github.com/hermon/knowledge-one/internal/models/providers"
+	"github.com/theprometheusorg/knowva-one/internal/models"
+	"github.com/theprometheusorg/knowva-one/internal/models/api"
+	"github.com/theprometheusorg/knowva-one/internal/models/providers"
 )
 
 // Initialize is the application composition entry point. A failed deployment

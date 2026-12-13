@@ -4,10 +4,10 @@ import (
 	"context"
 	"errors"
 
-	"github.com/hermon/knowledge-one/internal/datasource"
-	"github.com/hermon/knowledge-one/internal/datasource/connector/feishu/core"
-	"github.com/hermon/knowledge-one/internal/logger"
-	"github.com/hermon/knowledge-one/internal/types"
+	"github.com/theprometheusorg/knowva-one/internal/datasource"
+	"github.com/theprometheusorg/knowva-one/internal/datasource/connector/feishu/core"
+	"github.com/theprometheusorg/knowva-one/internal/logger"
+	"github.com/theprometheusorg/knowva-one/internal/types"
 )
 
 // This file implements the P1 directory mapping for the Drive connector:

@@ -5,8 +5,8 @@ import (
 	"encoding/json"
 	"testing"
 
-	"github.com/hermon/knowledge-one/internal/config"
-	"github.com/hermon/knowledge-one/internal/event"
+	"github.com/theprometheusorg/knowva-one/internal/config"
+	"github.com/theprometheusorg/knowva-one/internal/event"
 	"github.com/stretchr/testify/require"
 )
 

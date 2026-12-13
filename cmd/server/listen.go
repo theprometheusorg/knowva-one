@@ -5,7 +5,7 @@ import (
 	"net"
 	"time"
 
-	"github.com/hermon/knowledge-one/internal/logger"
+	"github.com/theprometheusorg/knowva-one/internal/logger"
 )
 
 func listenWithRetry(addr string, maxRetries int, baseDelay time.Duration) (net.Listener, error) {

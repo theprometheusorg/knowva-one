@@ -136,7 +136,7 @@ test('domain-split locale layout has disjoint namespaces and round-trips lossles
     }
   }
 
-  const tmpDir = mkdtempSync(join(tmpdir(), 'knowledge-one-i18n-roundtrip-'))
+  const tmpDir = mkdtempSync(join(tmpdir(), 'knowva-one-i18n-roundtrip-'))
   try {
     writePrunedLocaleFiles(
       LOCALE_BUNDLES as unknown as Record<LocaleName, Record<string, unknown>>,

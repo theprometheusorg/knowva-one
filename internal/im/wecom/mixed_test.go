@@ -3,7 +3,7 @@ package wecom
 import (
 	"testing"
 
-	"github.com/hermon/knowledge-one/internal/im"
+	"github.com/theprometheusorg/knowva-one/internal/im"
 )
 
 // mixedMsg builds a botMessage with msgtype "mixed" from text/image parts.
@@ -86,7 +86,7 @@ func TestConvertMixedMessage(t *testing.T) {
 		},
 		{
 			name:        "group chat: mention stripped from caption",
-			msg:         mixedMsg(textItem("@Hermon Knowledge One Bot  这张图里是什么？"), imageItem("https://img.example/1", "key1")),
+			msg:         mixedMsg(textItem("@Knowva One Bot  这张图里是什么？"), imageItem("https://img.example/1", "key1")),
 			chatType:    im.ChatTypeGroup,
 			wantType:    im.MessageTypeImage,
 			wantContent: "这张图里是什么？",

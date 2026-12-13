@@ -10,9 +10,9 @@ import (
 	"sync"
 	"time"
 
-	"github.com/hermon/knowledge-one/internal/event"
-	"github.com/hermon/knowledge-one/internal/logger"
-	"github.com/hermon/knowledge-one/internal/types"
+	"github.com/theprometheusorg/knowva-one/internal/event"
+	"github.com/theprometheusorg/knowva-one/internal/logger"
+	"github.com/theprometheusorg/knowva-one/internal/types"
 	"github.com/google/uuid"
 	"github.com/mark3labs/mcp-go/mcp"
 )
@@ -29,13 +29,13 @@ const (
 // remains four minutes for compatibility; operators can raise it for long
 // agentic MCP calls without changing unrelated chat endpoints.
 func askTimeoutFromEnv() time.Duration {
-	value := strings.TrimSpace(os.Getenv("KNOWLEDGE_ONE_MCP_ASK_TIMEOUT"))
+	value := strings.TrimSpace(os.Getenv("KNOWVA_ONE_MCP_ASK_TIMEOUT"))
 	if value == "" {
 		return defaultAskTimeout
 	}
 	timeout, err := time.ParseDuration(value)
 	if err != nil {
-		// Match other Hermon Knowledge One timeout variables that accept bare seconds.
+		// Match other Knowva One timeout variables that accept bare seconds.
 		timeout, err = time.ParseDuration(value + "s")
 	}
 	if err != nil || timeout <= 0 {
@@ -86,7 +86,7 @@ func startAskProgress(ctx context.Context, interval time.Duration, report func(f
 func askTool() mcp.Tool {
 	return mcp.NewTool(types.MCPEndpointToolAsk,
 		mcp.WithDescription("Ask the workspace a question and get a synthesized answer with citations. "+
-			"Hermon Knowledge One retrieves from the knowledge bases in scope and runs the agent configured on this "+
+			"Knowva One retrieves from the knowledge bases in scope and runs the agent configured on this "+
 			"endpoint. Pass the returned session_id on follow-up questions to keep the conversation going. "+
 			"This can take up to a few minutes for agentic runs; prefer search_knowledge when you only need "+
 			"raw passages."),
@@ -154,7 +154,7 @@ func (s *Server) handleAsk(ctx context.Context, req mcp.CallToolRequest) (*mcp.C
 			err := s.mcp.SendNotificationToClient(ctx, string(mcp.MethodNotificationProgress), map[string]any{
 				"progressToken": token,
 				"progress":      progress,
-				"message":       "Hermon Knowledge One is still generating the answer.",
+				"message":       "Knowva One is still generating the answer.",
 			})
 			if err != nil {
 				// Progress is best effort: notification failure must never cancel QA.

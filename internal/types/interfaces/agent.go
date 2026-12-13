@@ -4,10 +4,10 @@ import (
 	"context"
 	"encoding/json"
 
-	"github.com/hermon/knowledge-one/internal/event"
-	"github.com/hermon/knowledge-one/internal/models/chat"
-	"github.com/hermon/knowledge-one/internal/models/rerank"
-	"github.com/hermon/knowledge-one/internal/types"
+	"github.com/theprometheusorg/knowva-one/internal/event"
+	"github.com/theprometheusorg/knowva-one/internal/models/chat"
+	"github.com/theprometheusorg/knowva-one/internal/models/rerank"
+	"github.com/theprometheusorg/knowva-one/internal/types"
 )
 
 // AgentStreamEvent represents a streaming event from the agent

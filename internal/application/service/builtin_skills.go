@@ -4,10 +4,10 @@ import (
 	"context"
 	_ "embed"
 
-	"github.com/hermon/knowledge-one/internal/agent/skills"
-	"github.com/hermon/knowledge-one/internal/logger"
-	"github.com/hermon/knowledge-one/internal/sandbox"
-	"github.com/hermon/knowledge-one/internal/types"
+	"github.com/theprometheusorg/knowva-one/internal/agent/skills"
+	"github.com/theprometheusorg/knowva-one/internal/logger"
+	"github.com/theprometheusorg/knowva-one/internal/sandbox"
+	"github.com/theprometheusorg/knowva-one/internal/types"
 )
 
 // agentBrowserSkillMD teaches the model the agent-browser CLI that the desktop

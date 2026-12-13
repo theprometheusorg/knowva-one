@@ -3,10 +3,10 @@ package chatpipeline
 import (
 	"context"
 
-	"github.com/hermon/knowledge-one/internal/config"
-	"github.com/hermon/knowledge-one/internal/logger"
-	"github.com/hermon/knowledge-one/internal/types"
-	"github.com/hermon/knowledge-one/internal/types/interfaces"
+	"github.com/theprometheusorg/knowva-one/internal/config"
+	"github.com/theprometheusorg/knowva-one/internal/logger"
+	"github.com/theprometheusorg/knowva-one/internal/types"
+	"github.com/theprometheusorg/knowva-one/internal/types/interfaces"
 )
 
 // PluginSearchParallel implements parallel search functionality combining chunk search and entity search

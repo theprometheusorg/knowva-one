@@ -7,11 +7,11 @@ import (
 	"html"
 	"strings"
 
-	"github.com/hermon/knowledge-one/internal/reranking"
-	"github.com/hermon/knowledge-one/internal/searchutil"
-	"github.com/hermon/knowledge-one/internal/types"
-	"github.com/hermon/knowledge-one/internal/types/interfaces"
-	"github.com/hermon/knowledge-one/internal/utils"
+	"github.com/theprometheusorg/knowva-one/internal/reranking"
+	"github.com/theprometheusorg/knowva-one/internal/searchutil"
+	"github.com/theprometheusorg/knowva-one/internal/types"
+	"github.com/theprometheusorg/knowva-one/internal/types/interfaces"
+	"github.com/theprometheusorg/knowva-one/internal/utils"
 )
 
 // PluginIntoChatMessage handles the transformation of search results into chat messages

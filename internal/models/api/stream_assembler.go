@@ -7,8 +7,8 @@ import (
 	"strings"
 	"time"
 
-	"github.com/hermon/knowledge-one/internal/logger"
-	"github.com/hermon/knowledge-one/internal/types"
+	"github.com/theprometheusorg/knowva-one/internal/logger"
+	"github.com/theprometheusorg/knowva-one/internal/types"
 )
 
 // ToolCallDelta is one streamed fragment of a tool call, already lifted out

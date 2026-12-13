@@ -7,8 +7,8 @@ import (
 	"testing"
 	"text/template"
 
-	"github.com/hermon/knowledge-one/internal/agent"
-	"github.com/hermon/knowledge-one/internal/types"
+	"github.com/theprometheusorg/knowva-one/internal/agent"
+	"github.com/theprometheusorg/knowva-one/internal/types"
 )
 
 // Wiki work is enqueued from background paths (clone/move, reparse, internal

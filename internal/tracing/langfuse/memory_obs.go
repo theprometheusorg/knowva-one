@@ -1,7 +1,7 @@
 package langfuse
 
 import (
-	"github.com/hermon/knowledge-one/internal/types"
+	"github.com/theprometheusorg/knowva-one/internal/types"
 )
 
 // SummarizeMemoryRecallOutput builds Langfuse output for a memory.recall span.

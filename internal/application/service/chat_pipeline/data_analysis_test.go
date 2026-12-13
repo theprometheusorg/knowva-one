@@ -9,10 +9,10 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/hermon/knowledge-one/internal/agent/tools"
-	filesvc "github.com/hermon/knowledge-one/internal/application/service/file"
-	"github.com/hermon/knowledge-one/internal/models/chat"
-	"github.com/hermon/knowledge-one/internal/types"
+	"github.com/theprometheusorg/knowva-one/internal/agent/tools"
+	filesvc "github.com/theprometheusorg/knowva-one/internal/application/service/file"
+	"github.com/theprometheusorg/knowva-one/internal/models/chat"
+	"github.com/theprometheusorg/knowva-one/internal/types"
 	"github.com/stretchr/testify/require"
 	"github.com/xuri/excelize/v2"
 )

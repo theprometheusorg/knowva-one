@@ -4,12 +4,12 @@ import (
 	"context"
 	"fmt"
 
-	apperrors "github.com/hermon/knowledge-one/internal/errors"
-	"github.com/hermon/knowledge-one/internal/logger"
-	"github.com/hermon/knowledge-one/internal/reranking"
-	"github.com/hermon/knowledge-one/internal/types"
-	"github.com/hermon/knowledge-one/internal/types/interfaces"
-	secutils "github.com/hermon/knowledge-one/internal/utils"
+	apperrors "github.com/theprometheusorg/knowva-one/internal/errors"
+	"github.com/theprometheusorg/knowva-one/internal/logger"
+	"github.com/theprometheusorg/knowva-one/internal/reranking"
+	"github.com/theprometheusorg/knowva-one/internal/types"
+	"github.com/theprometheusorg/knowva-one/internal/types/interfaces"
+	secutils "github.com/theprometheusorg/knowva-one/internal/utils"
 )
 
 // resolveRerankModelID picks the rerank model for a retrieval API request:

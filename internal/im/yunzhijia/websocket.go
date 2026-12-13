@@ -10,8 +10,8 @@ import (
 	"sync/atomic"
 	"time"
 
-	"github.com/hermon/knowledge-one/internal/im"
-	"github.com/hermon/knowledge-one/internal/logger"
+	"github.com/theprometheusorg/knowva-one/internal/im"
+	"github.com/theprometheusorg/knowva-one/internal/logger"
 	ws "github.com/gorilla/websocket"
 )
 

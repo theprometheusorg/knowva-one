@@ -1,7 +1,7 @@
 <!-- Title should follow Conventional Commits, e.g. `feat: ...`, `fix: ...`, `docs: ...` -->
 <!--
 Before opening this PR, please read CONTRIBUTING.md:
-https://github.com/hermon/knowledge-one/blob/main/CONTRIBUTING.md
+https://github.com/theprometheusorg/knowva-one/blob/main/CONTRIBUTING.md
 - Contributor limits: max 3 PRs per 24 hours, max 20 open PRs per contributor (maintainers exempt).
 - AI Agents must NOT batch-submit PRs; every PR requires human confirmation, local self-review, and re-testing.
 - Do not submit PRs targeting extreme, contrived, or practically impossible edge cases.
@@ -29,13 +29,13 @@ Fixes #
 <!-- Describe how these changes were tested. Include reproduction or verification steps. -->
 <!--
 For a focused change, run checks scoped to the files/packages you changed.
-See CONTRIBUTING.md (https://github.com/hermon/knowledge-one/blob/main/CONTRIBUTING.md) for validation commands.
+See CONTRIBUTING.md (https://github.com/theprometheusorg/knowva-one/blob/main/CONTRIBUTING.md) for validation commands.
 If a full-repository check is blocked by unrelated baseline or environment failures, record the
 exact command and failure here.
 -->
 
 ## Checklist
-- [ ] I have read [CONTRIBUTING.md](https://github.com/hermon/knowledge-one/blob/main/CONTRIBUTING.md) and confirmed this PR addresses a real-world issue (not an extreme, contrived, or practically impossible edge case)
+- [ ] I have read [CONTRIBUTING.md](https://github.com/theprometheusorg/knowva-one/blob/main/CONTRIBUTING.md) and confirmed this PR addresses a real-world issue (not an extreme, contrived, or practically impossible edge case)
 - [ ] This PR was manually confirmed before submission (not batch-submitted by an AI agent), locally self-reviewed line by line, and re-tested after the final edit
 - [ ] `git diff --check origin/main...HEAD` passes
 - [ ] Changed source files are formatted

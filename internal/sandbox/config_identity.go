@@ -19,7 +19,7 @@
 package sandbox
 
 import (
-	"github.com/hermon/knowledge-one/internal/types"
+	"github.com/theprometheusorg/knowva-one/internal/types"
 )
 
 // SandboxIdentity is the comparable projection of a config: two configs with

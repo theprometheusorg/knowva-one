@@ -885,7 +885,7 @@ import {
   wrapChatMarkdownTables,
 } from '@/utils/chatMarkdownRenderer';
 import { getChunkByIdOnly, getKnowledgeDetails } from '@/api/knowledge-base';
-import { KNOWLEDGE_ONE_ENTITY_LINK_CLASS, type KnowledgeOneEntityKind } from '@/utils/knowledgeOneEntityLinks';
+import { KNOWVA_ONE_ENTITY_LINK_CLASS, type KnowvaOneEntityKind } from '@/utils/knowvaOneEntityLinks';
 import {
   appendMermaidSvgCache,
   createMermaidCodeRenderer,
@@ -968,8 +968,8 @@ const TOOL_NAME_KEYS: Record<string, string> = {
   read_page: 'agentStream.tools.readPage',
   select_tab: 'agentStream.tools.selectTab',
   fill_page: 'agentStream.tools.fillPage',
-  search_knowledge_one_docs: 'agentStream.tools.searchKnowledgeOneDocs',
-  read_knowledge_one_doc: 'agentStream.tools.readKnowledgeOneDoc',
+  search_knowva_one_docs: 'agentStream.tools.searchKnowvaOneDocs',
+  read_knowva_one_doc: 'agentStream.tools.readKnowvaOneDoc',
 };
 
 const getLocalizedToolName = (toolName?: string | null): string => {
@@ -1161,7 +1161,7 @@ const openRouteInNewTab = (path: string) => {
   window.open(href, '_blank', 'noopener,noreferrer');
 };
 
-const resolveEntityRoute = async (kind: KnowledgeOneEntityKind, id: string) => {
+const resolveEntityRoute = async (kind: KnowvaOneEntityKind, id: string) => {
   if (kind === 'kb') return { path: `/platform/knowledge-bases/${encodeURIComponent(id)}` };
   const res: any = kind === 'doc' ? await getKnowledgeDetails(id) : await getChunkByIdOnly(id);
   const data = res?.data;
@@ -1177,8 +1177,8 @@ const resolveEntityRoute = async (kind: KnowledgeOneEntityKind, id: string) => {
 // Documents and chunks need a lookup to find their knowledge base, so the tab
 // is opened synchronously (keeping the click's popup permission) and pointed
 // at the route once it resolves. Access is still checked by the target page.
-const openKnowledgeOneEntity = async (el: HTMLElement) => {
-  const kind = el.getAttribute('data-entity-kind') as KnowledgeOneEntityKind | null;
+const openKnowvaOneEntity = async (el: HTMLElement) => {
+  const kind = el.getAttribute('data-entity-kind') as KnowvaOneEntityKind | null;
   const id = el.getAttribute('data-entity-id') || '';
   if (!kind || !id || props.embedToken) return;
   const win = kind === 'kb' ? null : window.open('about:blank', '_blank');
@@ -1194,7 +1194,7 @@ const openKnowledgeOneEntity = async (el: HTMLElement) => {
     }
   } catch (error) {
     win?.close();
-    console.error('Failed to open Hermon Knowledge One entity link:', error);
+    console.error('Failed to open Knowva One entity link:', error);
     MessagePlugin.warning(t('agentStream.citation.loadFailed'));
   }
 };
@@ -2763,11 +2763,11 @@ const onRootClick = (e: Event) => {
     return;
   }
 
-  const entityEl = target.closest?.(`.${KNOWLEDGE_ONE_ENTITY_LINK_CLASS}`) as HTMLElement | null;
+  const entityEl = target.closest?.(`.${KNOWVA_ONE_ENTITY_LINK_CLASS}`) as HTMLElement | null;
   if (entityEl) {
     e.preventDefault();
     e.stopPropagation();
-    void openKnowledgeOneEntity(entityEl);
+    void openKnowvaOneEntity(entityEl);
     return;
   }
 
@@ -2859,11 +2859,11 @@ const onRootKeydown = (e: KeyboardEvent) => {
     return;
   }
 
-  const entityEl = target.closest?.(`.${KNOWLEDGE_ONE_ENTITY_LINK_CLASS}`) as HTMLElement | null;
+  const entityEl = target.closest?.(`.${KNOWVA_ONE_ENTITY_LINK_CLASS}`) as HTMLElement | null;
   if (entityEl) {
     if (e.key === 'Enter' || e.key === ' ') {
       e.preventDefault();
-      void openKnowledgeOneEntity(entityEl);
+      void openKnowvaOneEntity(entityEl);
     }
     return;
   }

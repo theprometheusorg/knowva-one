@@ -10,7 +10,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/hermon/knowledge-one/internal/datasource"
+	"github.com/theprometheusorg/knowva-one/internal/datasource"
 )
 
 func TestFetchIncrementalSearchFailure(t *testing.T) {

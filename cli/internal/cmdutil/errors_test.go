@@ -5,7 +5,7 @@ import (
 	"fmt"
 	"testing"
 
-	sdk "github.com/hermon/knowledge-one/client"
+	sdk "github.com/theprometheusorg/knowva-one/client"
 	"github.com/stretchr/testify/assert"
 )
 

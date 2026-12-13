@@ -5,7 +5,7 @@ import (
 	"net/http/httptest"
 	"testing"
 
-	"github.com/hermon/knowledge-one/internal/config"
+	"github.com/theprometheusorg/knowva-one/internal/config"
 	"github.com/gin-gonic/gin"
 )
 
@@ -22,8 +22,8 @@ func TestOIDCRedirectCallback_SubpathAndRoot(t *testing.T) {
 		},
 		{
 			name:    "subpath deployment",
-			baseURL: "https://example.com/knowledge-one/",
-			want:    "https://example.com/knowledge-one/#oidc_error=access_denied",
+			baseURL: "https://example.com/knowva-one/",
+			want:    "https://example.com/knowva-one/#oidc_error=access_denied",
 		},
 	}
 

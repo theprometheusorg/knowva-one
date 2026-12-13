@@ -15,9 +15,9 @@ import (
 	"strings"
 	"time"
 
-	"github.com/hermon/knowledge-one/internal/logger"
-	"github.com/hermon/knowledge-one/internal/types"
-	secutils "github.com/hermon/knowledge-one/internal/utils"
+	"github.com/theprometheusorg/knowva-one/internal/logger"
+	"github.com/theprometheusorg/knowva-one/internal/types"
+	secutils "github.com/theprometheusorg/knowva-one/internal/utils"
 )
 
 const embedWebhookTimeout = 5 * time.Second
@@ -91,11 +91,11 @@ func DispatchEmbedWebhook(ch *types.EmbedChannel, eventType, sessionID string, p
 			return
 		}
 		req.Header.Set("Content-Type", "application/json")
-		req.Header.Set("User-Agent", "knowledge-one-Embed-Webhook/1.0")
+		req.Header.Set("User-Agent", "knowva-one-Embed-Webhook/1.0")
 		if secret != "" {
 			mac := hmac.New(sha256.New, []byte(secret))
 			_, _ = mac.Write(raw)
-			req.Header.Set("X-KnowledgeOne-Signature", "sha256="+hex.EncodeToString(mac.Sum(nil)))
+			req.Header.Set("X-KnowvaOne-Signature", "sha256="+hex.EncodeToString(mac.Sum(nil)))
 		}
 		resp, err := newEmbedWebhookHTTPClient().Do(req)
 		if err != nil {

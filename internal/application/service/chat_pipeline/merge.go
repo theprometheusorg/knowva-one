@@ -4,9 +4,9 @@ import (
 	"context"
 	"sort"
 
-	"github.com/hermon/knowledge-one/internal/searchutil"
-	"github.com/hermon/knowledge-one/internal/types"
-	"github.com/hermon/knowledge-one/internal/types/interfaces"
+	"github.com/theprometheusorg/knowva-one/internal/searchutil"
+	"github.com/theprometheusorg/knowva-one/internal/types"
+	"github.com/theprometheusorg/knowva-one/internal/types/interfaces"
 )
 
 // PluginMerge handles merging of search result chunks

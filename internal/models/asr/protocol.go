@@ -8,13 +8,13 @@ import (
 	"strings"
 	"time"
 
-	"github.com/hermon/knowledge-one/internal/logger"
-	"github.com/hermon/knowledge-one/internal/models/api"
-	"github.com/hermon/knowledge-one/internal/models/api/openaichataudio"
-	"github.com/hermon/knowledge-one/internal/models/api/openaitranscriptions"
-	"github.com/hermon/knowledge-one/internal/models/providers"
-	modelruntime "github.com/hermon/knowledge-one/internal/models/runtime"
-	"github.com/hermon/knowledge-one/internal/types"
+	"github.com/theprometheusorg/knowva-one/internal/logger"
+	"github.com/theprometheusorg/knowva-one/internal/models/api"
+	"github.com/theprometheusorg/knowva-one/internal/models/api/openaichataudio"
+	"github.com/theprometheusorg/knowva-one/internal/models/api/openaitranscriptions"
+	"github.com/theprometheusorg/knowva-one/internal/models/providers"
+	modelruntime "github.com/theprometheusorg/knowva-one/internal/models/runtime"
+	"github.com/theprometheusorg/knowva-one/internal/types"
 )
 
 // retryPolicy is the transport-error retry budget, which is none. The

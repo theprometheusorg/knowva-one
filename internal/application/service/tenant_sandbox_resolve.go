@@ -9,10 +9,10 @@ import (
 	"fmt"
 	"time"
 
-	"github.com/hermon/knowledge-one/internal/application/repository"
-	"github.com/hermon/knowledge-one/internal/logger"
-	"github.com/hermon/knowledge-one/internal/sandbox"
-	"github.com/hermon/knowledge-one/internal/types"
+	"github.com/theprometheusorg/knowva-one/internal/application/repository"
+	"github.com/theprometheusorg/knowva-one/internal/logger"
+	"github.com/theprometheusorg/knowva-one/internal/sandbox"
+	"github.com/theprometheusorg/knowva-one/internal/types"
 )
 
 // tenantSandboxConfigLoader reads one named sandbox config for a workspace.

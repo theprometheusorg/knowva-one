@@ -3,7 +3,7 @@ package text_test
 import (
 	"testing"
 
-	"github.com/hermon/knowledge-one/cli/internal/text"
+	"github.com/theprometheusorg/knowva-one/cli/internal/text"
 )
 
 func TestTruncate(t *testing.T) {

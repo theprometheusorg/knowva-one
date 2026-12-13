@@ -13,8 +13,8 @@ import (
 	"sync"
 	"time"
 
-	"github.com/hermon/knowledge-one/internal/logger"
-	"github.com/hermon/knowledge-one/migrations"
+	"github.com/theprometheusorg/knowva-one/internal/logger"
+	"github.com/theprometheusorg/knowva-one/migrations"
 	"github.com/golang-migrate/migrate/v4"
 	migratedb "github.com/golang-migrate/migrate/v4/database"
 	postgresmigrate "github.com/golang-migrate/migrate/v4/database/postgres"
@@ -487,7 +487,7 @@ func GetMigrationVersion() (uint, bool, error) {
 	case DialectSQLite:
 		dbPath := os.Getenv("DB_PATH")
 		if dbPath == "" {
-			dbPath = "./data/knowledge-one.db"
+			dbPath = "./data/knowva-one.db"
 		}
 		return GetMigrationVersionWithOptions("sqlite3://"+dbPath, MigrationOptions{
 			SQLiteDBPath: dbPath,

@@ -7,9 +7,9 @@ import (
 	"net/http/httptest"
 	"testing"
 
-	"github.com/hermon/knowledge-one/internal/application/service"
-	"github.com/hermon/knowledge-one/internal/handler"
-	"github.com/hermon/knowledge-one/internal/sandbox"
+	"github.com/theprometheusorg/knowva-one/internal/application/service"
+	"github.com/theprometheusorg/knowva-one/internal/handler"
+	"github.com/theprometheusorg/knowva-one/internal/sandbox"
 	"github.com/gin-gonic/gin"
 )
 

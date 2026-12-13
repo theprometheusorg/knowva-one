@@ -5,7 +5,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/hermon/knowledge-one/internal/im"
+	"github.com/theprometheusorg/knowva-one/internal/im"
 )
 
 // The two regions must stay distinct in every dimension that reaches the

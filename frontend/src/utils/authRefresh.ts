@@ -9,15 +9,15 @@
 import { getApiBaseUrl } from './api-base'
 
 const AUTH_STORAGE_KEYS = [
-  'knowledge_one_token',
-  'knowledge_one_refresh_token',
-  'knowledge_one_user',
-  'knowledge_one_tenant',
-  'knowledge_one_knowledge_bases',
-  'knowledge_one_current_kb',
-  'knowledge_one_selected_tenant_id',
-  'knowledge_one_selected_tenant_name',
-  'knowledge_one_memberships',
+  'knowva_one_token',
+  'knowva_one_refresh_token',
+  'knowva_one_user',
+  'knowva_one_tenant',
+  'knowva_one_knowledge_bases',
+  'knowva_one_current_kb',
+  'knowva_one_selected_tenant_id',
+  'knowva_one_selected_tenant_name',
+  'knowva_one_memberships',
 ] as const
 
 type AuthSession = {
@@ -53,8 +53,8 @@ function assertCurrentSession(session: AuthSession) {
     throw new AuthSessionChangedError()
   }
   // Storage may have changed in another tab, without running our logout hook.
-  if (localStorage.getItem('knowledge_one_refresh_token') !== session.refreshToken
-    || localStorage.getItem('knowledge_one_token') !== session.accessToken) {
+  if (localStorage.getItem('knowva_one_refresh_token') !== session.refreshToken
+    || localStorage.getItem('knowva_one_token') !== session.accessToken) {
     throw new AuthSessionChangedError()
   }
 }
@@ -142,8 +142,8 @@ export async function refreshAccessTokenShared(
   try {
     session = {
       generation: sessionGeneration,
-      accessToken: localStorage.getItem('knowledge_one_token'),
-      refreshToken: localStorage.getItem('knowledge_one_refresh_token'),
+      accessToken: localStorage.getItem('knowva_one_token'),
+      refreshToken: localStorage.getItem('knowva_one_refresh_token'),
     }
   } catch (error) {
     forceReloginRedirect()
@@ -169,8 +169,8 @@ export async function refreshAccessTokenShared(
 
       const { token, refreshToken: newRefreshToken } = response.data
       committing = true
-      localStorage.setItem('knowledge_one_token', token)
-      if (newRefreshToken) localStorage.setItem('knowledge_one_refresh_token', newRefreshToken)
+      localStorage.setItem('knowva_one_token', token)
+      if (newRefreshToken) localStorage.setItem('knowva_one_refresh_token', newRefreshToken)
       return token
     } catch (error) {
       if (error instanceof AuthSessionChangedError) throw error

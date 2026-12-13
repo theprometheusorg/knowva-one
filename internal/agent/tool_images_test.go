@@ -9,11 +9,11 @@ import (
 	"sync/atomic"
 	"testing"
 
-	"github.com/hermon/knowledge-one/internal/agent/tools"
-	"github.com/hermon/knowledge-one/internal/modelcontext"
-	"github.com/hermon/knowledge-one/internal/models/api"
-	"github.com/hermon/knowledge-one/internal/models/api/openaicompletions"
-	"github.com/hermon/knowledge-one/internal/types"
+	"github.com/theprometheusorg/knowva-one/internal/agent/tools"
+	"github.com/theprometheusorg/knowva-one/internal/modelcontext"
+	"github.com/theprometheusorg/knowva-one/internal/models/api"
+	"github.com/theprometheusorg/knowva-one/internal/models/api/openaicompletions"
+	"github.com/theprometheusorg/knowva-one/internal/types"
 	"github.com/stretchr/testify/require"
 )
 

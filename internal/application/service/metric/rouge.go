@@ -1,6 +1,6 @@
 package metric
 
-import "github.com/hermon/knowledge-one/internal/types"
+import "github.com/theprometheusorg/knowva-one/internal/types"
 
 // reference: https://github.com/dd-Rebecca/rouge
 

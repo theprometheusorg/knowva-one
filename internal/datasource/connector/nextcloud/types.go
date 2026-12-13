@@ -12,9 +12,9 @@ import (
 	"time"
 	"unicode"
 
-	"github.com/hermon/knowledge-one/internal/datasource"
-	"github.com/hermon/knowledge-one/internal/types"
-	"github.com/hermon/knowledge-one/internal/utils"
+	"github.com/theprometheusorg/knowva-one/internal/datasource"
+	"github.com/theprometheusorg/knowva-one/internal/types"
+	"github.com/theprometheusorg/knowva-one/internal/utils"
 )
 
 type config struct {

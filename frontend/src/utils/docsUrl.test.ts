@@ -41,6 +41,6 @@ test('every linked doc page and anchor exists in website-docs', () => {
 })
 
 test('docsUrl points at the public docs site', () => {
-  assert.equal(docsUrl('home'), 'https://github.com/hermon/knowledge-one/blob/main/website-docs/index.md')
-  assert.equal(docsUrl('models'), 'https://github.com/hermon/knowledge-one/blob/main/website-docs/03-features/06-models.md')
+  assert.equal(docsUrl('home'), 'https://github.com/theprometheusorg/knowva-one/blob/main/website-docs/index.md')
+  assert.equal(docsUrl('models'), 'https://github.com/theprometheusorg/knowva-one/blob/main/website-docs/03-features/06-models.md')
 })

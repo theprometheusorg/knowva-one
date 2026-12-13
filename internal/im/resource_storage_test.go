@@ -13,12 +13,12 @@ import (
 	"testing"
 	"time"
 
-	"github.com/hermon/knowledge-one/internal/application/repository"
-	appsvc "github.com/hermon/knowledge-one/internal/application/service"
-	filesvc "github.com/hermon/knowledge-one/internal/application/service/file"
-	"github.com/hermon/knowledge-one/internal/event"
-	"github.com/hermon/knowledge-one/internal/types"
-	"github.com/hermon/knowledge-one/internal/types/interfaces"
+	"github.com/theprometheusorg/knowva-one/internal/application/repository"
+	appsvc "github.com/theprometheusorg/knowva-one/internal/application/service"
+	filesvc "github.com/theprometheusorg/knowva-one/internal/application/service/file"
+	"github.com/theprometheusorg/knowva-one/internal/event"
+	"github.com/theprometheusorg/knowva-one/internal/types"
+	"github.com/theprometheusorg/knowva-one/internal/types/interfaces"
 	"github.com/stretchr/testify/require"
 	"gorm.io/driver/sqlite"
 	"gorm.io/gorm"
@@ -222,9 +222,9 @@ func TestIMResourceStoragePreservesShortLinksAndRejectsUnavailableInstances(t *t
 	s, _, _, _ := newFullOutputHarness(f.answer)
 	f.wire(s)
 	ctx := f.context()
-	t.Setenv("APP_EXTERNAL_URL", "https://knowledge-one.example")
+	t.Setenv("APP_EXTERNAL_URL", "https://knowva-one.example")
 	out := cleanIMContent(ctx, f.answer, s.newOutboundFileServiceResolver(f.tenant, nil, nil))
-	require.Equal(t, 3, strings.Count(out, "https://knowledge-one.example/r/"))
+	require.Equal(t, 3, strings.Count(out, "https://knowva-one.example/r/"))
 	require.NotContains(t, out, "resource://")
 
 	t.Setenv("APP_EXTERNAL_URL", "")

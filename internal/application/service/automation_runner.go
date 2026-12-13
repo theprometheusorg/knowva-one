@@ -8,14 +8,14 @@ import (
 	"sync"
 	"time"
 
-	"github.com/hermon/knowledge-one/internal/agent"
-	"github.com/hermon/knowledge-one/internal/agent/hitl"
-	"github.com/hermon/knowledge-one/internal/agent/tools"
-	"github.com/hermon/knowledge-one/internal/automation"
-	"github.com/hermon/knowledge-one/internal/event"
-	"github.com/hermon/knowledge-one/internal/logger"
-	"github.com/hermon/knowledge-one/internal/types"
-	"github.com/hermon/knowledge-one/internal/types/interfaces"
+	"github.com/theprometheusorg/knowva-one/internal/agent"
+	"github.com/theprometheusorg/knowva-one/internal/agent/hitl"
+	"github.com/theprometheusorg/knowva-one/internal/agent/tools"
+	"github.com/theprometheusorg/knowva-one/internal/automation"
+	"github.com/theprometheusorg/knowva-one/internal/event"
+	"github.com/theprometheusorg/knowva-one/internal/logger"
+	"github.com/theprometheusorg/knowva-one/internal/types"
+	"github.com/theprometheusorg/knowva-one/internal/types/interfaces"
 	"github.com/google/uuid"
 	"gorm.io/gorm"
 	"gorm.io/gorm/clause"
@@ -363,7 +363,7 @@ func (s *AutomationService) runSession(
 		ID: uuid.NewString(), TenantID: a.TenantID, UserID: a.OwnerUserID, Kind: types.SessionKindAutomation,
 		Title: clipRunes(title, 200), CreatedAt: now, UpdatedAt: now,
 		LastRequestState: &types.SessionLastRequestState{
-			AgentID: types.BuiltinKnowledgeOneAssistantID, AgentEnabled: true, ModelID: a.ModelID,
+			AgentID: types.BuiltinKnowvaOneAssistantID, AgentEnabled: true, ModelID: a.ModelID,
 		},
 	}
 	if err := s.db.WithContext(ctx).Session(&gorm.Session{SkipHooks: true}).

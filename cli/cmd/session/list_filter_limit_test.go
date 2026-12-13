@@ -9,9 +9,9 @@ import (
 	"testing"
 	"time"
 
-	"github.com/hermon/knowledge-one/cli/internal/cmdutil"
-	"github.com/hermon/knowledge-one/cli/internal/iostreams"
-	sdk "github.com/hermon/knowledge-one/client"
+	"github.com/theprometheusorg/knowva-one/cli/internal/cmdutil"
+	"github.com/theprometheusorg/knowva-one/cli/internal/iostreams"
+	sdk "github.com/theprometheusorg/knowva-one/client"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 )

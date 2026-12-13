@@ -1,5 +1,5 @@
 #!/bin/bash
-# 该脚本用于从源码构建Hermon Knowledge One的所有Docker镜像
+# 该脚本用于从源码构建Knowva One的所有Docker镜像
 
 # 设置颜色
 GREEN='\033[0;32m'
@@ -21,7 +21,7 @@ SCRIPT_NAME=$(basename "$0")
 
 # 显示帮助信息
 show_help() {
-    echo -e "${GREEN}Hermon Knowledge One 镜像构建脚本 v${VERSION}${NC}"
+    echo -e "${GREEN}Knowva One 镜像构建脚本 v${VERSION}${NC}"
     echo -e "${GREEN}用法:${NC} $0 [选项]"
     echo "选项:"
     echo "  -h, --help     显示帮助信息"
@@ -37,7 +37,7 @@ show_help() {
 
 # 显示版本信息
 show_version() {
-    echo -e "${GREEN}Hermon Knowledge One 镜像构建脚本 v${VERSION}${NC}"
+    echo -e "${GREEN}Knowva One 镜像构建脚本 v${VERSION}${NC}"
     exit 0
 }
 
@@ -121,7 +121,7 @@ get_version_info() {
 
 # 构建应用镜像
 build_app_image() {
-    log_info "构建应用镜像 (knowledge-one-app)..."
+    log_info "构建应用镜像 (knowva-one-app)..."
     
     cd "$PROJECT_ROOT"
     
@@ -139,7 +139,7 @@ build_app_image() {
         --build-arg BUILD_TIME_ARG="$BUILD_TIME" \
         --build-arg WITH_ANYDOC=${WITH_ANYDOC:-1} \
         -f docker/Dockerfile.app \
-        -t hermon/knowledge-one-app:latest \
+        -t theprometheusorg/knowva-one-app:latest \
         .
     
     if [ $? -eq 0 ]; then
@@ -153,7 +153,7 @@ build_app_image() {
 
 # 构建文档读取器镜像
 build_docreader_image() {
-    log_info "构建文档读取器镜像 (knowledge-one-docreader)..."
+    log_info "构建文档读取器镜像 (knowva-one-docreader)..."
     
     cd "$PROJECT_ROOT"
 
@@ -170,7 +170,7 @@ build_docreader_image() {
         --build-arg VERSION_ARG="$VERSION" \
         --build-arg COMMIT_ID_ARG="$COMMIT_ID" \
         -f docker/Dockerfile.docreader \
-        -t hermon/knowledge-one-docreader:latest \
+        -t theprometheusorg/knowva-one-docreader:latest \
         .
     
     if [ $? -eq 0 ]; then
@@ -184,7 +184,7 @@ build_docreader_image() {
 
 # 构建前端镜像（多阶段：npm 在 builder 内执行，无需宿主机预构建 dist）
 build_frontend_image() {
-    log_info "构建前端镜像 (knowledge-one-ui)..."
+    log_info "构建前端镜像 (knowva-one-ui)..."
     
     cd "$PROJECT_ROOT"
     
@@ -197,7 +197,7 @@ build_frontend_image() {
         ${NPM_REGISTRY:+--build-arg NPM_REGISTRY="$NPM_REGISTRY"} \
         ${NODE_MAX_OLD_SPACE_SIZE:+--build-arg NODE_MAX_OLD_SPACE_SIZE="$NODE_MAX_OLD_SPACE_SIZE"} \
         -f frontend/Dockerfile \
-        -t hermon/knowledge-one-ui:latest \
+        -t theprometheusorg/knowva-one-ui:latest \
         frontend/
     
     if [ $? -eq 0 ]; then
@@ -211,7 +211,7 @@ build_frontend_image() {
 
 # 构建沙箱镜像
 build_sandbox_image() {
-    log_info "构建沙箱镜像 (knowledge-one-sandbox)..."
+    log_info "构建沙箱镜像 (knowva-one-sandbox)..."
 
     cd "$PROJECT_ROOT"
 
@@ -222,8 +222,8 @@ build_sandbox_image() {
         --build-arg TARGETPLATFORM=$PLATFORM \
         -f docker/Dockerfile.sandbox \
         --target sandbox \
-        -t hermon/knowledge-one-sandbox:latest \
-        -t hermon/knowledge-one-sandbox:main \
+        -t theprometheusorg/knowva-one-sandbox:latest \
+        -t theprometheusorg/knowva-one-sandbox:main \
         .
 
     if [ $? -ne 0 ]; then
@@ -233,15 +233,15 @@ build_sandbox_image() {
 
     # Cube 从镜像直接构建模板，并以 :49983/health 探活，缺 envd 必然失败，
     # 因此 Cube 用的是注入了 envd 的变体镜像。详见 website-docs/06-development/04-sandbox-deployment.md。
-    log_info "构建沙箱镜像 Cube 变体 (knowledge-one-sandbox:main-cube)..."
+    log_info "构建沙箱镜像 Cube 变体 (knowva-one-sandbox:main-cube)..."
 
     docker build \
         --platform $PLATFORM \
         --build-arg TARGETPLATFORM=$PLATFORM \
         -f docker/Dockerfile.sandbox \
         --target cube \
-        -t hermon/knowledge-one-sandbox:latest-cube \
-        -t hermon/knowledge-one-sandbox:main-cube \
+        -t theprometheusorg/knowva-one-sandbox:latest-cube \
+        -t theprometheusorg/knowva-one-sandbox:main-cube \
         .
 
     if [ $? -ne 0 ]; then
@@ -251,15 +251,15 @@ build_sandbox_image() {
 
     # Desktop variant: XFCE + x11vnc + websockify. Tagged for E2B template
     # builds; the Docker backend does not consume this image yet.
-    log_info "构建沙箱镜像桌面变体 (knowledge-one-sandbox:main-desktop)..."
+    log_info "构建沙箱镜像桌面变体 (knowva-one-sandbox:main-desktop)..."
 
     docker build \
         --platform $PLATFORM \
         --build-arg TARGETPLATFORM=$PLATFORM \
         -f docker/Dockerfile.sandbox \
         --target desktop \
-        -t hermon/knowledge-one-sandbox:latest-desktop \
-        -t hermon/knowledge-one-sandbox:main-desktop \
+        -t theprometheusorg/knowva-one-sandbox:latest-desktop \
+        -t theprometheusorg/knowva-one-sandbox:main-desktop \
         .
 
     if [ $? -ne 0 ]; then
@@ -267,15 +267,15 @@ build_sandbox_image() {
         return 1
     fi
 
-    log_info "构建沙箱镜像桌面 Cube 变体 (knowledge-one-sandbox:main-desktop-cube)..."
+    log_info "构建沙箱镜像桌面 Cube 变体 (knowva-one-sandbox:main-desktop-cube)..."
 
     docker build \
         --platform $PLATFORM \
         --build-arg TARGETPLATFORM=$PLATFORM \
         -f docker/Dockerfile.sandbox \
         --target desktop-cube \
-        -t hermon/knowledge-one-sandbox:latest-desktop-cube \
-        -t hermon/knowledge-one-sandbox:main-desktop-cube \
+        -t theprometheusorg/knowva-one-sandbox:latest-desktop-cube \
+        -t theprometheusorg/knowva-one-sandbox:main-desktop-cube \
         .
 
     if [ $? -eq 0 ]; then
@@ -350,33 +350,33 @@ build_all_images() {
 
 # 清理本地镜像
 clean_images() {
-    log_info "清理本地Hermon Knowledge One镜像..."
+    log_info "清理本地Knowva One镜像..."
     
     # 停止相关容器
     log_info "停止相关容器..."
-    docker stop $(docker ps -q --filter "ancestor=hermon/knowledge-one-app:latest" 2>/dev/null) 2>/dev/null || true
-    docker stop $(docker ps -q --filter "ancestor=hermon/knowledge-one-docreader:latest" 2>/dev/null) 2>/dev/null || true
-    docker stop $(docker ps -q --filter "ancestor=hermon/knowledge-one-ui:latest" 2>/dev/null) 2>/dev/null || true
+    docker stop $(docker ps -q --filter "ancestor=theprometheusorg/knowva-one-app:latest" 2>/dev/null) 2>/dev/null || true
+    docker stop $(docker ps -q --filter "ancestor=theprometheusorg/knowva-one-docreader:latest" 2>/dev/null) 2>/dev/null || true
+    docker stop $(docker ps -q --filter "ancestor=theprometheusorg/knowva-one-ui:latest" 2>/dev/null) 2>/dev/null || true
     
     # 删除相关容器
     log_info "删除相关容器..."
-    docker rm $(docker ps -aq --filter "ancestor=hermon/knowledge-one-app:latest" 2>/dev/null) 2>/dev/null || true
-    docker rm $(docker ps -aq --filter "ancestor=hermon/knowledge-one-docreader:latest" 2>/dev/null) 2>/dev/null || true
-    docker rm $(docker ps -aq --filter "ancestor=hermon/knowledge-one-ui:latest" 2>/dev/null) 2>/dev/null || true
+    docker rm $(docker ps -aq --filter "ancestor=theprometheusorg/knowva-one-app:latest" 2>/dev/null) 2>/dev/null || true
+    docker rm $(docker ps -aq --filter "ancestor=theprometheusorg/knowva-one-docreader:latest" 2>/dev/null) 2>/dev/null || true
+    docker rm $(docker ps -aq --filter "ancestor=theprometheusorg/knowva-one-ui:latest" 2>/dev/null) 2>/dev/null || true
     
     # 删除镜像
     log_info "删除本地镜像..."
-    docker rmi hermon/knowledge-one-app:latest 2>/dev/null || true
-    docker rmi hermon/knowledge-one-docreader:latest 2>/dev/null || true
-    docker rmi hermon/knowledge-one-ui:latest 2>/dev/null || true
-    docker rmi hermon/knowledge-one-sandbox:latest 2>/dev/null || true
-    docker rmi hermon/knowledge-one-sandbox:latest-cube 2>/dev/null || true
-    docker rmi hermon/knowledge-one-sandbox:latest-desktop 2>/dev/null || true
-    docker rmi hermon/knowledge-one-sandbox:latest-desktop-cube 2>/dev/null || true
-    docker rmi hermon/knowledge-one-sandbox:main 2>/dev/null || true
-    docker rmi hermon/knowledge-one-sandbox:main-cube 2>/dev/null || true
-    docker rmi hermon/knowledge-one-sandbox:main-desktop 2>/dev/null || true
-    docker rmi hermon/knowledge-one-sandbox:main-desktop-cube 2>/dev/null || true
+    docker rmi theprometheusorg/knowva-one-app:latest 2>/dev/null || true
+    docker rmi theprometheusorg/knowva-one-docreader:latest 2>/dev/null || true
+    docker rmi theprometheusorg/knowva-one-ui:latest 2>/dev/null || true
+    docker rmi theprometheusorg/knowva-one-sandbox:latest 2>/dev/null || true
+    docker rmi theprometheusorg/knowva-one-sandbox:latest-cube 2>/dev/null || true
+    docker rmi theprometheusorg/knowva-one-sandbox:latest-desktop 2>/dev/null || true
+    docker rmi theprometheusorg/knowva-one-sandbox:latest-desktop-cube 2>/dev/null || true
+    docker rmi theprometheusorg/knowva-one-sandbox:main 2>/dev/null || true
+    docker rmi theprometheusorg/knowva-one-sandbox:main-cube 2>/dev/null || true
+    docker rmi theprometheusorg/knowva-one-sandbox:main-desktop 2>/dev/null || true
+    docker rmi theprometheusorg/knowva-one-sandbox:main-desktop-cube 2>/dev/null || true
     
     docker image prune -f
     

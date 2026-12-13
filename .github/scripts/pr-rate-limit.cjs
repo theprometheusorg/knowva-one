@@ -250,7 +250,7 @@ function buildComment({
   }
 
   return [
-    `Thanks for your interest in contributing to Hermon Knowledge One, @${author}!`,
+    `Thanks for your interest in contributing to Knowva One, @${author}!`,
     '',
     'This pull request has been automatically closed because your account exceeded our contributor PR limits:',
     '',
@@ -264,7 +264,7 @@ function buildComment({
     '',
     '---',
     '',
-    `感谢关注并参与 Hermon Knowledge One 社区贡献，@${author}！`,
+    `感谢关注并参与 Knowva One 社区贡献，@${author}！`,
     '',
     '由于当前账号触发了社区贡献者 PR 限流策略，本 PR 已被自动关闭：',
     '',

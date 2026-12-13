@@ -24,13 +24,13 @@ import (
 	"github.com/gorilla/websocket"
 	"github.com/redis/go-redis/v9"
 
-	"github.com/hermon/knowledge-one/internal/application/service"
-	"github.com/hermon/knowledge-one/internal/common/redislock"
-	"github.com/hermon/knowledge-one/internal/errors"
-	"github.com/hermon/knowledge-one/internal/logger"
-	"github.com/hermon/knowledge-one/internal/middleware"
-	"github.com/hermon/knowledge-one/internal/sandbox"
-	"github.com/hermon/knowledge-one/internal/types"
+	"github.com/theprometheusorg/knowva-one/internal/application/service"
+	"github.com/theprometheusorg/knowva-one/internal/common/redislock"
+	"github.com/theprometheusorg/knowva-one/internal/errors"
+	"github.com/theprometheusorg/knowva-one/internal/logger"
+	"github.com/theprometheusorg/knowva-one/internal/middleware"
+	"github.com/theprometheusorg/knowva-one/internal/sandbox"
+	"github.com/theprometheusorg/knowva-one/internal/types"
 )
 
 const (
@@ -636,11 +636,11 @@ var (
 )
 
 func desktopSlotKey(sessionID string) string {
-	return "knowledge-one:desktop-slot:" + sessionID
+	return "knowva-one:desktop-slot:" + sessionID
 }
 
 func desktopMachineSlotKey(machineID string) string {
-	return "knowledge-one:desktop-slot:machine:" + machineID
+	return "knowva-one:desktop-slot:machine:" + machineID
 }
 
 // acquireSharedDesktopSlot takes the one-desktop-per-machine lock when this

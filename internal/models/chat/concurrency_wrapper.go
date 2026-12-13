@@ -3,8 +3,8 @@ package chat
 import (
 	"context"
 
-	"github.com/hermon/knowledge-one/internal/models/limiter"
-	"github.com/hermon/knowledge-one/internal/types"
+	"github.com/theprometheusorg/knowva-one/internal/models/limiter"
+	"github.com/theprometheusorg/knowva-one/internal/types"
 )
 
 // Model provider budgets are the real bottleneck shared by every LLM-backed

@@ -9,10 +9,10 @@ import (
 	"gorm.io/gorm"
 	"gorm.io/gorm/clause"
 
-	"github.com/hermon/knowledge-one/internal/database/dialect"
-	"github.com/hermon/knowledge-one/internal/sandbox/workspace"
-	"github.com/hermon/knowledge-one/internal/types"
-	"github.com/hermon/knowledge-one/internal/types/interfaces"
+	"github.com/theprometheusorg/knowva-one/internal/database/dialect"
+	"github.com/theprometheusorg/knowva-one/internal/sandbox/workspace"
+	"github.com/theprometheusorg/knowva-one/internal/types"
+	"github.com/theprometheusorg/knowva-one/internal/types/interfaces"
 )
 
 // errWebUserDeleted means the canonical web user row is already soft-deleted.

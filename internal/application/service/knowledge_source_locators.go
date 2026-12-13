@@ -7,11 +7,11 @@ import (
 	"time"
 	"unicode/utf8"
 
-	"github.com/hermon/knowledge-one/internal/infrastructure/docparser"
-	"github.com/hermon/knowledge-one/internal/logger"
-	"github.com/hermon/knowledge-one/internal/models/asr"
-	"github.com/hermon/knowledge-one/internal/sourceloc"
-	"github.com/hermon/knowledge-one/internal/types"
+	"github.com/theprometheusorg/knowva-one/internal/infrastructure/docparser"
+	"github.com/theprometheusorg/knowva-one/internal/logger"
+	"github.com/theprometheusorg/knowva-one/internal/models/asr"
+	"github.com/theprometheusorg/knowva-one/internal/sourceloc"
+	"github.com/theprometheusorg/knowva-one/internal/types"
 )
 
 // attachStructureBlocks gives a parse result source blocks when the parser

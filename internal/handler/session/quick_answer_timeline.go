@@ -5,8 +5,8 @@ import (
 	"sync"
 	"time"
 
-	"github.com/hermon/knowledge-one/internal/event"
-	"github.com/hermon/knowledge-one/internal/types"
+	"github.com/theprometheusorg/knowva-one/internal/event"
+	"github.com/theprometheusorg/knowva-one/internal/types"
 )
 
 // quickAnswerTimelineTools are the stages a fast-answer turn draws on its

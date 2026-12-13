@@ -4,10 +4,10 @@ import (
 	"context"
 	"strings"
 
-	"github.com/hermon/knowledge-one/internal/logger"
-	"github.com/hermon/knowledge-one/internal/modelcontext"
-	"github.com/hermon/knowledge-one/internal/models/chat"
-	"github.com/hermon/knowledge-one/internal/types"
+	"github.com/theprometheusorg/knowva-one/internal/logger"
+	"github.com/theprometheusorg/knowva-one/internal/modelcontext"
+	"github.com/theprometheusorg/knowva-one/internal/models/chat"
+	"github.com/theprometheusorg/knowva-one/internal/types"
 )
 
 // prepareMessagesWithModelContext replaces positional retrieval IDs with

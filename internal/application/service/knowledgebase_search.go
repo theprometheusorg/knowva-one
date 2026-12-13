@@ -4,14 +4,14 @@ import (
 	"context"
 	"fmt"
 
-	"github.com/hermon/knowledge-one/internal/application/service/retriever"
-	apperrors "github.com/hermon/knowledge-one/internal/errors"
-	"github.com/hermon/knowledge-one/internal/logger"
-	"github.com/hermon/knowledge-one/internal/models/embedding"
-	"github.com/hermon/knowledge-one/internal/models/imageprep"
-	"github.com/hermon/knowledge-one/internal/tracing/langfuse"
-	"github.com/hermon/knowledge-one/internal/types"
-	secutils "github.com/hermon/knowledge-one/internal/utils"
+	"github.com/theprometheusorg/knowva-one/internal/application/service/retriever"
+	apperrors "github.com/theprometheusorg/knowva-one/internal/errors"
+	"github.com/theprometheusorg/knowva-one/internal/logger"
+	"github.com/theprometheusorg/knowva-one/internal/models/embedding"
+	"github.com/theprometheusorg/knowva-one/internal/models/imageprep"
+	"github.com/theprometheusorg/knowva-one/internal/tracing/langfuse"
+	"github.com/theprometheusorg/knowva-one/internal/types"
+	secutils "github.com/theprometheusorg/knowva-one/internal/utils"
 )
 
 // maxRetrievalPoolSize bounds every retrieval depth derived from MatchCount:

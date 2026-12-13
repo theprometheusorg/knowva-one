@@ -17,7 +17,7 @@ import (
 
 func TestOpenSQLiteConcurrentReadsUnblockedDuringWriteTx(t *testing.T) {
 	// Include spaces in the path to exercise macOS "Application Support"-style URIs.
-	dbDir := filepath.Join(t.TempDir(), "App Support", "Hermon Knowledge One Data")
+	dbDir := filepath.Join(t.TempDir(), "App Support", "Knowva One Data")
 	dbPath := filepath.Join(dbDir, "wal concurrent.db")
 	require.NoError(t, createParentDir(dbPath))
 

@@ -11,7 +11,7 @@ import (
 )
 
 // AgentPromptKindPageAction asks the user's browser to read or fill the
-// Hermon Knowledge One page beside the assistant. The browser answers on its own; no card
+// Knowva One page beside the assistant. The browser answers on its own; no card
 // is shown.
 const AgentPromptKindPageAction = "page_action"
 

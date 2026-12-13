@@ -1,7 +1,7 @@
 # Licence compliance
 
-> This document records the obligations that apply to redistributing Hermon
-> Knowledge One. It is not legal advice; it is an engineering inventory of what
+> This document records the obligations that apply to redistributing Knowva One.
+> It is not legal advice; it is an engineering inventory of what
 > the build must ship.
 
 ## Primary licence: MIT
@@ -11,9 +11,9 @@ Tencent copyright line and the full MIT permission notice. Both are preserved
 verbatim and must remain so in every redistribution, as MIT requires that the
 copyright notice and permission notice accompany the software.
 
-**Do not substitute a Hermon copyright line for the upstream one.** A
+**Do not substitute a Prometheus copyright line for the upstream one.** A
 downstream fork may add its own notice *alongside* the existing one; it may not
-replace it. Adding a Hermon line is deliberately deferred until the ownership of
+replace it. Adding a Prometheus line is deliberately deferred until the ownership of
 the modifications is a settled legal question rather than an assumption made in
 a build script.
 
@@ -32,7 +32,7 @@ build that drops this directory ships the software without the notices it owes.
 
 | Module | Path | Note |
 |---|---|---|
-| `anydoc-go` | `third_party/anydoc-go/` | upstream module path `github.com/firecrawl/anydoc/go` is retained; it is not a Hermon component |
+| `anydoc-go` | `third_party/anydoc-go/` | upstream module path `github.com/firecrawl/anydoc/go` is retained; it is not a Prometheus component |
 | MCP server | `mcp-server/` | carries its own `LICENSE` |
 
 ## Obligations checklist for a release

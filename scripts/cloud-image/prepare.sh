@@ -1,15 +1,15 @@
 #!/usr/bin/env bash
-# prepare.sh - 在干净的 Linux 实例上部署 Hermon Knowledge One 运行时, 用于制作云镜像模板。
-# 不需要 clone 整个 Hermon Knowledge One 仓库, 只下载 4 个运行时文件 (~100KB)。
+# prepare.sh - 在干净的 Linux 实例上部署 Knowva One 运行时, 用于制作云镜像模板。
+# 不需要 clone 整个 Knowva One 仓库, 只下载 4 个运行时文件 (~100KB)。
 # 兼容: Ubuntu / Debian / CentOS / Rocky / TencentOS 等带 systemd + Docker 的发行版。
 # 使用方式:  sudo bash prepare.sh
 # 可调环境变量:
-#   KNOWLEDGE_ONE_REF              要拉取的 git ref (tag / branch / commit), 默认 main
-#   KNOWLEDGE_ONE_DIR              部署目录, 默认 /opt/knowledge-one
-#   KNOWLEDGE_ONE_REPO             仓库地址, 默认 https://github.com/hermon/knowledge-one
-#   KNOWLEDGE_ONE_GH_PROXY         GitHub 加速前缀, 默认空。中国大陆机器可设
+#   KNOWVA_ONE_REF              要拉取的 git ref (tag / branch / commit), 默认 main
+#   KNOWVA_ONE_DIR              部署目录, 默认 /opt/knowva-one
+#   KNOWVA_ONE_REPO             仓库地址, 默认 https://github.com/theprometheusorg/knowva-one
+#   KNOWVA_ONE_GH_PROXY         GitHub 加速前缀, 默认空。中国大陆机器可设
 #                            https://gh-proxy.com/ 或 https://ghfast.top/
-#                            (实际下载地址变成 ${KNOWLEDGE_ONE_GH_PROXY}${KNOWLEDGE_ONE_REPO}/archive/...)
+#                            (实际下载地址变成 ${KNOWVA_ONE_GH_PROXY}${KNOWVA_ONE_REPO}/archive/...)
 #   DOCKER_INSTALL_MIRROR    Docker 安装包镜像源, 默认空 (走 get.docker.com)。
 #                            中国大陆机器境外 CDN 不通时设为, 例如:
 #                              https://mirrors.tencent.com/docker-ce/linux/ubuntu
@@ -23,14 +23,14 @@
 #   PRUNE_OLD_IMAGES         升级场景下是否清理 dangling / 旧版本 tag 镜像,
 #                            默认 false。设为 true 时在拉新镜像之后执行
 #                            `docker image prune -af`, 把没有容器引用的镜像
-#                            (含旧 KNOWLEDGE_ONE_VERSION 的 hermon/knowledge-one-*)
+#                            (含旧 KNOWVA_ONE_VERSION 的 theprometheusorg/knowva-one-*)
 #                            一次性删掉, 减少要打进云镜像的体积。
 set -euo pipefail
 
-KNOWLEDGE_ONE_REF="${KNOWLEDGE_ONE_REF:-main}"
-KNOWLEDGE_ONE_DIR="${KNOWLEDGE_ONE_DIR:-/opt/knowledge-one}"
-KNOWLEDGE_ONE_REPO="${KNOWLEDGE_ONE_REPO:-https://github.com/hermon/knowledge-one}"
-KNOWLEDGE_ONE_GH_PROXY="${KNOWLEDGE_ONE_GH_PROXY:-}"
+KNOWVA_ONE_REF="${KNOWVA_ONE_REF:-main}"
+KNOWVA_ONE_DIR="${KNOWVA_ONE_DIR:-/opt/knowva-one}"
+KNOWVA_ONE_REPO="${KNOWVA_ONE_REPO:-https://github.com/theprometheusorg/knowva-one}"
+KNOWVA_ONE_GH_PROXY="${KNOWVA_ONE_GH_PROXY:-}"
 DOCKER_INSTALL_MIRROR="${DOCKER_INSTALL_MIRROR:-}"
 DOCKER_REGISTRY_MIRROR="${DOCKER_REGISTRY_MIRROR:-}"
 PRUNE_OLD_IMAGES="${PRUNE_OLD_IMAGES:-false}"
@@ -120,14 +120,14 @@ EOF
   done
 fi
 
-echo "[prepare] 2/6 拉取 Hermon Knowledge One 运行时文件 (ref=${KNOWLEDGE_ONE_REF})"
+echo "[prepare] 2/6 拉取 Knowva One 运行时文件 (ref=${KNOWVA_ONE_REF})"
 # 只下载实际需要的 4 个文件, 不 clone 整个仓库 (~MB 级 -> ~KB 级)
-mkdir -p "${KNOWLEDGE_ONE_DIR}/config"
+mkdir -p "${KNOWVA_ONE_DIR}/config"
 
 tmp=$(mktemp -d)
 trap 'rm -rf "${tmp}"' EXIT
 
-tarball_url="${KNOWLEDGE_ONE_GH_PROXY}${KNOWLEDGE_ONE_REPO}/archive/${KNOWLEDGE_ONE_REF}.tar.gz"
+tarball_url="${KNOWVA_ONE_GH_PROXY}${KNOWVA_ONE_REPO}/archive/${KNOWVA_ONE_REF}.tar.gz"
 echo "[prepare]   tarball: ${tarball_url}"
 curl -fsSL "${tarball_url}" -o "${tmp}/repo.tar.gz"
 # 仅解压需要的路径, 显著加速且省空间
@@ -136,41 +136,41 @@ tar -xzf "${tmp}/repo.tar.gz" -C "${tmp}" \
   '*/docker-compose.yml' \
   '*/.env.example' \
   '*/config/config.yaml'
-src=$(find "${tmp}" -maxdepth 1 -mindepth 1 -type d -name 'knowledge-one-*' | head -1)
+src=$(find "${tmp}" -maxdepth 1 -mindepth 1 -type d -name 'knowva-one-*' | head -1)
 if [[ -z "${src}" ]]; then
-  echo "[prepare] 解压失败, 未找到 knowledge-one-* 目录" >&2
+  echo "[prepare] 解压失败, 未找到 knowva-one-* 目录" >&2
   exit 1
 fi
 
-cp    "${src}/docker-compose.yml" "${KNOWLEDGE_ONE_DIR}/"
-cp    "${src}/.env.example"       "${KNOWLEDGE_ONE_DIR}/"
-cp    "${src}/config/config.yaml" "${KNOWLEDGE_ONE_DIR}/config/"
+cp    "${src}/docker-compose.yml" "${KNOWVA_ONE_DIR}/"
+cp    "${src}/.env.example"       "${KNOWVA_ONE_DIR}/"
+cp    "${src}/config/config.yaml" "${KNOWVA_ONE_DIR}/config/"
 
 # 记录元信息, 供 firstboot / 升级时参考
-cat >"${KNOWLEDGE_ONE_DIR}/.cloud-image-meta" <<EOF
-KNOWLEDGE_ONE_REF=${KNOWLEDGE_ONE_REF}
-KNOWLEDGE_ONE_REPO=${KNOWLEDGE_ONE_REPO}
+cat >"${KNOWVA_ONE_DIR}/.cloud-image-meta" <<EOF
+KNOWVA_ONE_REF=${KNOWVA_ONE_REF}
+KNOWVA_ONE_REPO=${KNOWVA_ONE_REPO}
 PREPARED_AT=$(date -Iseconds)
 EOF
 
 echo "[prepare] 3/6 准备 .env (默认值, firstboot 会替换为随机密钥)"
-cd "${KNOWLEDGE_ONE_DIR}"
+cd "${KNOWVA_ONE_DIR}"
 [[ -f .env ]] || cp .env.example .env
 sed -i 's/^GIN_MODE=.*/GIN_MODE=release/' .env || true
 
-# 把 KNOWLEDGE_ONE_VERSION 与 KNOWLEDGE_ONE_REF 对齐, 让 docker compose 拉取与 ref 一致的
+# 把 KNOWVA_ONE_VERSION 与 KNOWVA_ONE_REF 对齐, 让 docker compose 拉取与 ref 一致的
 # 镜像 tag。无条件覆盖, 避免 .env 残留上一次 prepare 留下的旧版本号。
-# Docker Hub 上 hermon/knowledge-one-* 的 tag 命名约定：
+# Docker Hub 上 theprometheusorg/knowva-one-* 的 tag 命名约定：
 #   - 浮动 tag：main（持续指向最新构建）
 #   - 固定 release tag：v 前缀 + semver（如 v0.7.2、v0.5.2）
 # 因此这里不剥 v、也不映射到 latest。
-KNOWLEDGE_ONE_VERSION_VAL="${KNOWLEDGE_ONE_REF}"
-if grep -qE '^KNOWLEDGE_ONE_VERSION=' .env; then
-  sed -i "s|^KNOWLEDGE_ONE_VERSION=.*|KNOWLEDGE_ONE_VERSION=${KNOWLEDGE_ONE_VERSION_VAL}|" .env
+KNOWVA_ONE_VERSION_VAL="${KNOWVA_ONE_REF}"
+if grep -qE '^KNOWVA_ONE_VERSION=' .env; then
+  sed -i "s|^KNOWVA_ONE_VERSION=.*|KNOWVA_ONE_VERSION=${KNOWVA_ONE_VERSION_VAL}|" .env
 else
-  echo "KNOWLEDGE_ONE_VERSION=${KNOWLEDGE_ONE_VERSION_VAL}" >>.env
+  echo "KNOWVA_ONE_VERSION=${KNOWVA_ONE_VERSION_VAL}" >>.env
 fi
-echo "[prepare]   -> KNOWLEDGE_ONE_VERSION=${KNOWLEDGE_ONE_VERSION_VAL}"
+echo "[prepare]   -> KNOWVA_ONE_VERSION=${KNOWVA_ONE_VERSION_VAL}"
 
 echo "[prepare] 4/6 拉取并启动默认 5 个常驻容器 (frontend/app/docreader/postgres/redis)"
 docker compose pull
@@ -183,22 +183,22 @@ docker compose --profile full pull sandbox || true
 
 # 其他向量库 / 可观测组件 (qdrant, milvus, weaviate, doris, neo4j, langfuse-*, minio, dex)
 # 不预拉, 体积可省 5-15GB. 用户如需启用:
-#   cd /opt/knowledge-one && docker compose --profile <name> up -d
+#   cd /opt/knowva-one && docker compose --profile <name> up -d
 
-# 升级场景: 清理旧版本 tag 的 hermon/knowledge-one-* 镜像。
+# 升级场景: 清理旧版本 tag 的 theprometheusorg/knowva-one-* 镜像。
 # 默认关闭, 保留回滚路径; 制作镜像前显式打开以减小体积。
 #
 # 注意: 不用 `docker image prune -af`!
 # sandbox 镜像在 compose 里只 pull 不 up (Agent Skills 由 app 按需 docker run),
 # 没有任何容器引用它, 一旦 `prune -a` 会把当前版本的 sandbox 一起删掉,
 # 反而违背 prepare.sh 4.5 步预拉 sandbox 的目的。
-# 这里精确按 tag 比对, 只删 hermon/knowledge-one-* 仓库下、tag 不等于当前
-# KNOWLEDGE_ONE_VERSION 的镜像, 基础设施镜像 (paradedb / redis) 不动。
+# 这里精确按 tag 比对, 只删 theprometheusorg/knowva-one-* 仓库下、tag 不等于当前
+# KNOWVA_ONE_VERSION 的镜像, 基础设施镜像 (paradedb / redis) 不动。
 if [[ "${PRUNE_OLD_IMAGES,,}" == "true" || "${PRUNE_OLD_IMAGES}" == "1" ]]; then
-  echo "[prepare] 4.6/6 清理 hermon/knowledge-one-* 仓库下旧版本镜像 (PRUNE_OLD_IMAGES=true, keep=${KNOWLEDGE_ONE_VERSION_VAL})"
+  echo "[prepare] 4.6/6 清理 theprometheusorg/knowva-one-* 仓库下旧版本镜像 (PRUNE_OLD_IMAGES=true, keep=${KNOWVA_ONE_VERSION_VAL})"
   docker image ls --format '{{.Repository}}:{{.Tag}}' \
-    | grep -E '^hermon/knowledge-one-' \
-    | grep -vE ":${KNOWLEDGE_ONE_VERSION_VAL}\$" \
+    | grep -E '^theprometheusorg/knowva-one-' \
+    | grep -vE ":${KNOWVA_ONE_VERSION_VAL}\$" \
     | xargs -r docker rmi -f 2>/dev/null || true
 fi
 
@@ -211,22 +211,22 @@ if [[ -z "${DOCKER_BIN}" ]]; then
 fi
 echo "[prepare]   docker binary: ${DOCKER_BIN}"
 
-install -m 0644 "${SCRIPT_DIR}/systemd/knowledge-one.service"           /etc/systemd/system/knowledge-one.service
-install -m 0644 "${SCRIPT_DIR}/systemd/knowledge-one-firstboot.service" /etc/systemd/system/knowledge-one-firstboot.service
-install -m 0755 "${SCRIPT_DIR}/firstboot.sh"                      /usr/local/sbin/knowledge-one-firstboot.sh
+install -m 0644 "${SCRIPT_DIR}/systemd/knowva-one.service"           /etc/systemd/system/knowva-one.service
+install -m 0644 "${SCRIPT_DIR}/systemd/knowva-one-firstboot.service" /etc/systemd/system/knowva-one-firstboot.service
+install -m 0755 "${SCRIPT_DIR}/firstboot.sh"                      /usr/local/sbin/knowva-one-firstboot.sh
 
 # 把 systemd 单元里的 docker 路径模板替换为实际路径
-sed -i "s|@DOCKER_BIN@|${DOCKER_BIN}|g" /etc/systemd/system/knowledge-one.service
+sed -i "s|@DOCKER_BIN@|${DOCKER_BIN}|g" /etc/systemd/system/knowva-one.service
 
 systemctl daemon-reload
-systemctl enable knowledge-one.service
-systemctl enable knowledge-one-firstboot.service
+systemctl enable knowva-one.service
+systemctl enable knowva-one-firstboot.service
 
 echo "[prepare] 6/6 完成"
 echo
-echo "  Hermon Knowledge One 运行时已部署到 ${KNOWLEDGE_ONE_DIR}"
+echo "  Knowva One 运行时已部署到 ${KNOWVA_ONE_DIR}"
 echo "    docker-compose.yml / config/config.yaml / .env"
-echo "  版本: ${KNOWLEDGE_ONE_REF}  (见 ${KNOWLEDGE_ONE_DIR}/.cloud-image-meta)"
+echo "  版本: ${KNOWVA_ONE_REF}  (见 ${KNOWVA_ONE_DIR}/.cloud-image-meta)"
 echo
 echo "  打开浏览器访问  http://<本机公网IP>  验证功能"
 echo

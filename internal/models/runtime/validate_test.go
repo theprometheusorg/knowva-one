@@ -3,8 +3,8 @@ package runtime_test
 import (
 	"testing"
 
-	modelruntime "github.com/hermon/knowledge-one/internal/models/runtime"
-	"github.com/hermon/knowledge-one/internal/types"
+	modelruntime "github.com/theprometheusorg/knowva-one/internal/models/runtime"
+	"github.com/theprometheusorg/knowva-one/internal/types"
 )
 
 func TestValidateRow(t *testing.T) {

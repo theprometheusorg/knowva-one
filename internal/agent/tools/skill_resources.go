@@ -1,7 +1,7 @@
 package tools
 
 import (
-	"github.com/hermon/knowledge-one/internal/agent/skills"
+	"github.com/theprometheusorg/knowva-one/internal/agent/skills"
 	"sort"
 	"strings"
 )

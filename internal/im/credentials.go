@@ -10,7 +10,7 @@ import (
 	"log"
 	"strings"
 
-	"github.com/hermon/knowledge-one/internal/utils"
+	"github.com/theprometheusorg/knowva-one/internal/utils"
 )
 
 // Credentials stores an IM channel's JSON credentials object.

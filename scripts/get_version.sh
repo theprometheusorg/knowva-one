@@ -71,7 +71,7 @@ EOF
         ;;
     "ldflags")
         # 输出Go ldflags格式
-        echo "-X 'github.com/hermon/knowledge-one/internal/handler.Version=$VERSION' -X 'github.com/hermon/knowledge-one/internal/handler.Edition=$EDITION' -X 'github.com/hermon/knowledge-one/internal/handler.CommitID=$COMMIT_ID' -X 'github.com/hermon/knowledge-one/internal/handler.BuildTime=$BUILD_TIME' -X 'github.com/hermon/knowledge-one/internal/handler.GoVersion=$GO_VERSION'"
+        echo "-X 'github.com/theprometheusorg/knowva-one/internal/handler.Version=$VERSION' -X 'github.com/theprometheusorg/knowva-one/internal/handler.Edition=$EDITION' -X 'github.com/theprometheusorg/knowva-one/internal/handler.CommitID=$COMMIT_ID' -X 'github.com/theprometheusorg/knowva-one/internal/handler.BuildTime=$BUILD_TIME' -X 'github.com/theprometheusorg/knowva-one/internal/handler.GoVersion=$GO_VERSION'"
         ;;
     "info")
         # 输出信息格式

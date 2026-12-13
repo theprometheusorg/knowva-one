@@ -7,5 +7,5 @@
 // Sub-packages:
 //
 //	contract/    - envelope JSON shape golden + error.code registry consistency
-//	e2e/         - real Hermon Knowledge One server blackbox tests (testscript-style)
+//	e2e/         - real Knowva One server blackbox tests (testscript-style)
 package acceptance

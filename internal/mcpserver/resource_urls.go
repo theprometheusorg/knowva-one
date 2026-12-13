@@ -8,13 +8,13 @@ import (
 	"slices"
 	"strings"
 
-	"github.com/hermon/knowledge-one/internal/application/access"
-	filesvc "github.com/hermon/knowledge-one/internal/application/service/file"
-	"github.com/hermon/knowledge-one/internal/logger"
-	"github.com/hermon/knowledge-one/internal/storageurl"
-	"github.com/hermon/knowledge-one/internal/types"
-	"github.com/hermon/knowledge-one/internal/types/interfaces"
-	secutils "github.com/hermon/knowledge-one/internal/utils"
+	"github.com/theprometheusorg/knowva-one/internal/application/access"
+	filesvc "github.com/theprometheusorg/knowva-one/internal/application/service/file"
+	"github.com/theprometheusorg/knowva-one/internal/logger"
+	"github.com/theprometheusorg/knowva-one/internal/storageurl"
+	"github.com/theprometheusorg/knowva-one/internal/types"
+	"github.com/theprometheusorg/knowva-one/internal/types/interfaces"
+	secutils "github.com/theprometheusorg/knowva-one/internal/utils"
 	"github.com/mark3labs/mcp-go/mcp"
 )
 

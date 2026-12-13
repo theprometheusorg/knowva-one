@@ -4,7 +4,7 @@ import (
 	"strings"
 	"sync"
 
-	"github.com/hermon/knowledge-one/internal/sandbox"
+	"github.com/theprometheusorg/knowva-one/internal/sandbox"
 )
 
 // SessionBusyGate is process-local exclusion between send and rewind when

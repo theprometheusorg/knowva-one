@@ -11,13 +11,13 @@ import (
 	"testing"
 	"time"
 
-	"github.com/hermon/knowledge-one/internal/agent/tools"
-	"github.com/hermon/knowledge-one/internal/application/attachment"
-	"github.com/hermon/knowledge-one/internal/application/repository"
-	"github.com/hermon/knowledge-one/internal/infrastructure/docparser"
-	"github.com/hermon/knowledge-one/internal/sandbox"
-	"github.com/hermon/knowledge-one/internal/types"
-	"github.com/hermon/knowledge-one/internal/types/interfaces"
+	"github.com/theprometheusorg/knowva-one/internal/agent/tools"
+	"github.com/theprometheusorg/knowva-one/internal/application/attachment"
+	"github.com/theprometheusorg/knowva-one/internal/application/repository"
+	"github.com/theprometheusorg/knowva-one/internal/infrastructure/docparser"
+	"github.com/theprometheusorg/knowva-one/internal/sandbox"
+	"github.com/theprometheusorg/knowva-one/internal/types"
+	"github.com/theprometheusorg/knowva-one/internal/types/interfaces"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 )
@@ -206,10 +206,10 @@ func TestSentAttachmentRemainsReadableAfterExpiryAndFork(t *testing.T) {
 }
 
 func TestAgentAttachmentParseWaitConfiguration(t *testing.T) {
-	t.Setenv("KNOWLEDGE_ONE_CHAT_ATTACHMENT_WAIT_TIMEOUT_SEC", "90")
+	t.Setenv("KNOWVA_ONE_CHAT_ATTACHMENT_WAIT_TIMEOUT_SEC", "90")
 	assert.Equal(t, 90*time.Second, agentAttachmentParseWait(&types.AgentConfig{}))
 	assert.Equal(t, 120*time.Second, agentAttachmentParseWait(&types.AgentConfig{AttachmentParseWaitTimeoutSec: 120}))
-	t.Setenv("KNOWLEDGE_ONE_CHAT_ATTACHMENT_WAIT_TIMEOUT_SEC", "invalid")
+	t.Setenv("KNOWVA_ONE_CHAT_ATTACHMENT_WAIT_TIMEOUT_SEC", "invalid")
 	assert.Equal(t, defaultAgentAttachmentParseWait, agentAttachmentParseWait(nil))
 }
 

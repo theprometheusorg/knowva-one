@@ -4,8 +4,8 @@ import (
 	"context"
 	"sort"
 
-	"github.com/hermon/knowledge-one/internal/searchutil"
-	"github.com/hermon/knowledge-one/internal/types"
+	"github.com/theprometheusorg/knowva-one/internal/searchutil"
+	"github.com/theprometheusorg/knowva-one/internal/types"
 )
 
 // PluginFilterTopK is a plugin that filters search results to keep only the top K items

@@ -15,8 +15,8 @@ import (
 	"sync"
 	"time"
 
-	"github.com/hermon/knowledge-one/internal/common"
-	secutils "github.com/hermon/knowledge-one/internal/utils"
+	"github.com/theprometheusorg/knowva-one/internal/common"
+	secutils "github.com/theprometheusorg/knowva-one/internal/utils"
 )
 
 // ErrSkillSourceInvalid marks every rejection of a registry / git / URL
@@ -38,7 +38,7 @@ func (e *skillSourceHTTPError) Unwrap() error {
 
 const (
 	defaultSkillRegistryOrigin = "https://clawhub.ai"
-	skillSourceUserAgent       = "knowledge-one-SkillInstaller (+https://github.com/hermon/knowledge-one)"
+	skillSourceUserAgent       = "knowva-one-SkillInstaller (+https://github.com/theprometheusorg/knowva-one)"
 	skillSourceFetchTimeout    = 5 * time.Minute
 	skillSourceMaxHops         = 3
 )

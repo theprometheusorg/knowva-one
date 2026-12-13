@@ -10,9 +10,9 @@ import (
 	"testing"
 	"time"
 
-	docclient "github.com/hermon/knowledge-one/docreader/client"
-	pb "github.com/hermon/knowledge-one/docreader/proto"
-	"github.com/hermon/knowledge-one/internal/types"
+	docclient "github.com/theprometheusorg/knowva-one/docreader/client"
+	pb "github.com/theprometheusorg/knowva-one/docreader/proto"
+	"github.com/theprometheusorg/knowva-one/internal/types"
 	"google.golang.org/grpc"
 	"google.golang.org/grpc/codes"
 	"google.golang.org/grpc/status"

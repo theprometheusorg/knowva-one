@@ -3,7 +3,7 @@ package metric
 import (
 	"math"
 
-	"github.com/hermon/knowledge-one/internal/types"
+	"github.com/theprometheusorg/knowva-one/internal/types"
 )
 
 // NDCGMetric calculates Normalized Discounted Cumulative Gain

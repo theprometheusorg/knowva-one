@@ -3,7 +3,7 @@ package agent
 import (
 	"testing"
 
-	"github.com/hermon/knowledge-one/internal/types"
+	"github.com/theprometheusorg/knowva-one/internal/types"
 )
 
 func TestTurnUsageNilWhenNothingReported(t *testing.T) {

@@ -1,6 +1,6 @@
 package providers
 
-import "github.com/hermon/knowledge-one/internal/models/api"
+import "github.com/theprometheusorg/knowva-one/internal/models/api"
 
 // VendorCompat carries a vendor's defaults for every protocol it may speak.
 type VendorCompat struct {

@@ -15,8 +15,8 @@ import (
 	"github.com/spf13/cobra"
 	"github.com/spf13/pflag"
 
-	"github.com/hermon/knowledge-one/cli/cmd"
-	"github.com/hermon/knowledge-one/cli/internal/cmdutil"
+	"github.com/theprometheusorg/knowva-one/cli/cmd"
+	"github.com/theprometheusorg/knowva-one/cli/internal/cmdutil"
 )
 
 var (

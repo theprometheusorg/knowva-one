@@ -5,8 +5,8 @@ import (
 	"errors"
 	"testing"
 
-	"github.com/hermon/knowledge-one/cli/internal/secrets"
-	sdk "github.com/hermon/knowledge-one/client"
+	"github.com/theprometheusorg/knowva-one/cli/internal/secrets"
+	sdk "github.com/theprometheusorg/knowva-one/client"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 )

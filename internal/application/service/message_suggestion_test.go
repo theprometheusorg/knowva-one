@@ -4,7 +4,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/hermon/knowledge-one/internal/types"
+	"github.com/theprometheusorg/knowva-one/internal/types"
 )
 
 func TestParseGeneratedSuggestionsFiltersAndDeduplicates(t *testing.T) {
@@ -238,7 +238,7 @@ func TestMergeHybridSuggestionItemsReservesKnowledgeSlots(t *testing.T) {
 		{Text: "model three", Source: "model"},
 	}
 	knowledge := types.SuggestionItems{
-		{Text: "knowledge one", Source: "document"},
+		{Text: "knowva one", Source: "document"},
 		{Text: "knowledge two", Source: "faq"},
 	}
 

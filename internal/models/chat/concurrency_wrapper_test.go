@@ -5,8 +5,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/hermon/knowledge-one/internal/models/limiter"
-	"github.com/hermon/knowledge-one/internal/types"
+	"github.com/theprometheusorg/knowva-one/internal/models/limiter"
+	"github.com/theprometheusorg/knowva-one/internal/types"
 )
 
 // fakeChat is a minimal Chat whose stream emits continuously until ctx is done,

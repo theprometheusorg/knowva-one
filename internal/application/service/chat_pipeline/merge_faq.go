@@ -4,7 +4,7 @@ import (
 	"context"
 	"strings"
 
-	"github.com/hermon/knowledge-one/internal/types"
+	"github.com/theprometheusorg/knowva-one/internal/types"
 )
 
 // populateFAQAnswers populates FAQ answers for the search results.

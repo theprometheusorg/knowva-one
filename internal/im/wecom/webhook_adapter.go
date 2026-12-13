@@ -1,4 +1,4 @@
-// Package wecom implements the WeCom (企业微信) IM adapter for Hermon Knowledge One.
+// Package wecom implements the WeCom (企业微信) IM adapter for Knowva One.
 //
 // WeCom Smart Bot flow:
 // 1. User sends a message to the bot (direct or @mention in group)
@@ -32,9 +32,9 @@ import (
 	"time"
 	"unicode/utf8"
 
-	"github.com/hermon/knowledge-one/internal/im"
-	"github.com/hermon/knowledge-one/internal/logger"
-	secutils "github.com/hermon/knowledge-one/internal/utils"
+	"github.com/theprometheusorg/knowva-one/internal/im"
+	"github.com/theprometheusorg/knowva-one/internal/logger"
+	secutils "github.com/theprometheusorg/knowva-one/internal/utils"
 	"github.com/gin-gonic/gin"
 )
 

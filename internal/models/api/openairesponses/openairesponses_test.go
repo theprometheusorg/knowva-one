@@ -10,8 +10,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/hermon/knowledge-one/internal/models/api"
-	"github.com/hermon/knowledge-one/internal/types"
+	"github.com/theprometheusorg/knowva-one/internal/models/api"
+	"github.com/theprometheusorg/knowva-one/internal/types"
 )
 
 func newTestClient(t *testing.T, server *httptest.Server, reasoning bool) *Client {

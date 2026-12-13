@@ -6,7 +6,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/hermon/knowledge-one/cli/internal/format"
+	"github.com/theprometheusorg/knowva-one/cli/internal/format"
 )
 
 func TestWriteJSON_BareArray(t *testing.T) {

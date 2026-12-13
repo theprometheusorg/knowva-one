@@ -7,7 +7,7 @@ import (
 	"path/filepath"
 	"strings"
 
-	"github.com/hermon/knowledge-one/internal/localsandbox"
+	"github.com/theprometheusorg/knowva-one/internal/localsandbox"
 )
 
 const desktopPrefsFileName = "desktop-prefs.json"
@@ -39,7 +39,7 @@ func desktopPrefsDir() (string, error) {
 	if err != nil {
 		return "", err
 	}
-	dir := filepath.Join(cfg, "Hermon Knowledge One Lite")
+	dir := filepath.Join(cfg, "Knowva One Lite")
 	if err := os.MkdirAll(dir, 0o755); err != nil {
 		return "", err
 	}

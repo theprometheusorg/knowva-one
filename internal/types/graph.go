@@ -1,4 +1,4 @@
-// Package types defines the core data structures and interfaces used throughout the Hermon Knowledge One system.
+// Package types defines the core data structures and interfaces used throughout the Knowva One system.
 package types
 
 import "context"

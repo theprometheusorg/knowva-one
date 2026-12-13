@@ -5,7 +5,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/hermon/knowledge-one/internal/types"
+	"github.com/theprometheusorg/knowva-one/internal/types"
 )
 
 // DataSourceResponse mirrors types.DataSource for response bodies, with the

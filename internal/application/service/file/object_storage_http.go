@@ -6,7 +6,7 @@ import (
 	"net/http"
 	"time"
 
-	"github.com/hermon/knowledge-one/internal/utils"
+	"github.com/theprometheusorg/knowva-one/internal/utils"
 )
 
 const (

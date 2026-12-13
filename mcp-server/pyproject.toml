@@ -3,18 +3,18 @@ requires = ["setuptools>=45", "wheel", "setuptools_scm[toml]>=6.2"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "hermon-knowledge-one-mcp"
+name = "knowva-one-mcp"
 version = "1.1.1"
-description = "Hermon Knowledge One MCP Server - Model Context Protocol server for Hermon Knowledge One API"
+description = "Knowva One MCP Server - Model Context Protocol server for Knowva One API"
 readme = "README.md"
 license = {text = "MIT"}
 authors = [
-    {name = "Hermon Knowledge One Team"}
+    {name = "Knowva One Team"}
 ]
 maintainers = [
-    {name = "Hermon Knowledge One Team"}
+    {name = "Knowva One Team"}
 ]
-keywords = ["mcp", "model-context-protocol", "knowledge-one", "knowledge-management", "api-server"]
+keywords = ["mcp", "model-context-protocol", "knowva-one", "knowledge-management", "api-server"]
 classifiers = [
     "Development Status :: 4 - Beta",
     "Intended Audience :: Developers",
@@ -51,18 +51,18 @@ test = [
 ]
 
 [project.urls]
-Homepage = "https://github.com/hermon/knowledge-one"
-Documentation = "https://github.com/hermon/knowledge-one/tree/main/mcp-server"
-Repository = "https://github.com/hermon/knowledge-one/tree/main/mcp-server"
-"Bug Reports" = "https://github.com/hermon/knowledge-one/issues"
-Changelog = "https://github.com/hermon/knowledge-one/blob/main/mcp-server/CHANGELOG.md"
+Homepage = "https://github.com/theprometheusorg/knowva-one"
+Documentation = "https://github.com/theprometheusorg/knowva-one/tree/main/mcp-server"
+Repository = "https://github.com/theprometheusorg/knowva-one/tree/main/mcp-server"
+"Bug Reports" = "https://github.com/theprometheusorg/knowva-one/issues"
+Changelog = "https://github.com/theprometheusorg/knowva-one/blob/main/mcp-server/CHANGELOG.md"
 
 [project.scripts]
-knowledge-one-mcp-server = "main:sync_main"
-knowledge-one-server = "run_server:main"
+knowva-one-mcp-server = "main:sync_main"
+knowva-one-server = "run_server:main"
 
 [tool.setuptools]
-py-modules = ["knowledge_one_mcp_server", "upload_paths", "main", "run_server", "run", "test_module"]
+py-modules = ["knowva_one_mcp_server", "upload_paths", "main", "run_server", "run", "test_module"]
 include-package-data = true
 
 [tool.setuptools.package-data]

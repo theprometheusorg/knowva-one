@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Hermon Knowledge One MCP Server 安装脚本
+Knowva One MCP Server 安装脚本
 """
 
 from setuptools import setup
@@ -12,7 +12,7 @@ def read_readme():
         with open("README.md", "r", encoding="utf-8") as f:
             return f.read()
     except FileNotFoundError:
-        return "Hermon Knowledge One MCP Server - Model Context Protocol server for Hermon Knowledge One API"
+        return "Knowva One MCP Server - Model Context Protocol server for Knowva One API"
 
 
 # 读取依赖
@@ -32,14 +32,14 @@ def read_requirements():
 
 
 setup(
-    name="hermon-knowledge-one-mcp",
+    name="knowva-one-mcp",
     version="1.1.1",
-    author="Hermon Knowledge One Team",
-    description="Hermon Knowledge One MCP Server - Model Context Protocol server for Hermon Knowledge One API",
+    author="Knowva One Team",
+    description="Knowva One MCP Server - Model Context Protocol server for Knowva One API",
     long_description=read_readme(),
     long_description_content_type="text/markdown",
-    url="https://github.com/hermon/knowledge-one/tree/main/mcp-server",
-    py_modules=["knowledge_one_mcp_server", "upload_paths", "main", "run_server", "run", "test_module"],
+    url="https://github.com/theprometheusorg/knowva-one/tree/main/mcp-server",
+    py_modules=["knowva_one_mcp_server", "upload_paths", "main", "run_server", "run", "test_module"],
     classifiers=[
         "Development Status :: 4 - Beta",
         "Intended Audience :: Developers",
@@ -57,13 +57,13 @@ setup(
     install_requires=read_requirements(),
     entry_points={
         "console_scripts": [
-            "knowledge-one-mcp-server=main:sync_main",
-            "knowledge-one-server=run_server:main",
+            "knowva-one-mcp-server=main:sync_main",
+            "knowva-one-server=run_server:main",
         ],
     },
     include_package_data=True,
     data_files=[
         ("", ["README.md", "requirements.txt", "LICENSE"]),
     ],
-    keywords="mcp model-context-protocol knowledge-one knowledge-management api-server",
+    keywords="mcp model-context-protocol knowva-one knowledge-management api-server",
 )

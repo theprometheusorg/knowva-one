@@ -4,7 +4,7 @@ import (
 	"errors"
 	"testing"
 
-	werrors "github.com/hermon/knowledge-one/internal/errors"
+	werrors "github.com/theprometheusorg/knowva-one/internal/errors"
 )
 
 func TestValidateJSONUploadContent(t *testing.T) {

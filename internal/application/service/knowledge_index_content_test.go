@@ -6,9 +6,9 @@ import (
 	"errors"
 	"testing"
 
-	"github.com/hermon/knowledge-one/internal/application/access"
-	"github.com/hermon/knowledge-one/internal/types"
-	"github.com/hermon/knowledge-one/internal/types/interfaces"
+	"github.com/theprometheusorg/knowva-one/internal/application/access"
+	"github.com/theprometheusorg/knowva-one/internal/types"
+	"github.com/theprometheusorg/knowva-one/internal/types/interfaces"
 	"github.com/hibiken/asynq"
 	"github.com/stretchr/testify/require"
 )
@@ -16,13 +16,13 @@ import (
 func TestBuildKnowledgeIndexContentExcludesCustomMetadata(t *testing.T) {
 	t.Parallel()
 	knowledge := &types.Knowledge{
-		Title:          "  Hermon Knowledge One Handbook  ",
+		Title:          "  Knowva One Handbook  ",
 		CustomMetadata: types.JSON(`{"region":"Shanghai","department":"R&D"}`),
 	}
 
 	content := buildKnowledgeIndexContent(knowledge, "Chunk body")
 
-	require.Equal(t, "Hermon Knowledge One Handbook\nChunk body", content)
+	require.Equal(t, "Knowva One Handbook\nChunk body", content)
 	require.NotContains(t, content, "Shanghai")
 	require.NotContains(t, content, "department")
 }

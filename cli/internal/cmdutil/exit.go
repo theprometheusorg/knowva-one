@@ -6,7 +6,7 @@ import (
 	"io"
 	"strings"
 
-	"github.com/hermon/knowledge-one/cli/internal/output"
+	"github.com/theprometheusorg/knowva-one/cli/internal/output"
 )
 
 // globalFormatMode tracks the resolved --format value for the current invocation.
@@ -182,7 +182,7 @@ func defaultHint(code ErrorCode) string {
 	case CodeKBNotFound:
 		return "list available with `kni kb list`"
 	case CodeProjectLinkCorrupt:
-		return "remove .knowledge-one/project.yaml and run `kni link` again"
+		return "remove .knowva-one/project.yaml and run `kni link` again"
 	case CodeUserAborted:
 		return "no action taken; pass -y/--yes to skip the confirmation prompt"
 	case CodeUploadFileNotFound:

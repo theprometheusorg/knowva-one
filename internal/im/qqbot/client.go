@@ -11,8 +11,8 @@ import (
 	"sync"
 	"time"
 
-	"github.com/hermon/knowledge-one/internal/im"
-	secutils "github.com/hermon/knowledge-one/internal/utils"
+	"github.com/theprometheusorg/knowva-one/internal/im"
+	secutils "github.com/theprometheusorg/knowva-one/internal/utils"
 )
 
 type Client struct {

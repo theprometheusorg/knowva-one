@@ -6,7 +6,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/hermon/knowledge-one/internal/logger"
+	"github.com/theprometheusorg/knowva-one/internal/logger"
 )
 
 // debugEmbedder wraps an Embedder with LLM debug logging.

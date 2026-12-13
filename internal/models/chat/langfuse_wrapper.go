@@ -6,8 +6,8 @@ import (
 	"strings"
 	"time"
 
-	"github.com/hermon/knowledge-one/internal/tracing/langfuse"
-	"github.com/hermon/knowledge-one/internal/types"
+	"github.com/theprometheusorg/knowva-one/internal/tracing/langfuse"
+	"github.com/theprometheusorg/knowva-one/internal/types"
 )
 
 // langfuseChat wraps a Chat implementation and emits a Langfuse generation

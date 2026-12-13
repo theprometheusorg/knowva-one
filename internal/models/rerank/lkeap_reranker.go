@@ -3,9 +3,9 @@ package rerank
 import (
 	"strings"
 
-	"github.com/hermon/knowledge-one/internal/models/api"
-	"github.com/hermon/knowledge-one/internal/models/api/tencentlkeap"
-	modelruntime "github.com/hermon/knowledge-one/internal/models/runtime"
+	"github.com/theprometheusorg/knowva-one/internal/models/api"
+	"github.com/theprometheusorg/knowva-one/internal/models/api/tencentlkeap"
+	modelruntime "github.com/theprometheusorg/knowva-one/internal/models/runtime"
 )
 
 // Tencent action defaults retained for existing callers.

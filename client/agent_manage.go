@@ -1,4 +1,4 @@
-// Package client provides the implementation for interacting with the Hermon Knowledge One API
+// Package client provides the implementation for interacting with the Knowva One API
 // The Agent management interfaces are used to manage custom agents (CRUD operations)
 package client
 

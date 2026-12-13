@@ -6,8 +6,8 @@ import (
 
 	"github.com/stretchr/testify/require"
 
-	"github.com/hermon/knowledge-one/internal/agent/policy"
-	"github.com/hermon/knowledge-one/internal/types"
+	"github.com/theprometheusorg/knowva-one/internal/agent/policy"
+	"github.com/theprometheusorg/knowva-one/internal/types"
 )
 
 type riskChecker struct {

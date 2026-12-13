@@ -3,12 +3,12 @@ package sandbox
 import "testing"
 
 func TestIsStandardTemplateRecognizesProviderScopedName(t *testing.T) {
-	for _, name := range []string{"knowledge-one", "team/knowledge-one", "project-b89e/knowledge-one"} {
+	for _, name := range []string{"knowva-one", "team/knowva-one", "project-b89e/knowva-one"} {
 		if !isStandardTemplate(name) {
-			t.Fatalf("expected %q to identify the Hermon Knowledge One standard template", name)
+			t.Fatalf("expected %q to identify the Knowva One standard template", name)
 		}
 	}
-	if isStandardTemplate("knowledge-one-custom") {
+	if isStandardTemplate("knowva-one-custom") {
 		t.Fatal("custom template must not be treated as the standard template")
 	}
 	if isStandardTemplate(DesktopTemplateName) {
@@ -17,28 +17,28 @@ func TestIsStandardTemplateRecognizesProviderScopedName(t *testing.T) {
 }
 
 func TestIsDesktopTemplateRecognizesProviderScopedName(t *testing.T) {
-	for _, name := range []string{"knowledge-one-desktop", "team/knowledge-one-desktop", "project-b89e/knowledge-one-Desktop"} {
+	for _, name := range []string{"knowva-one-desktop", "team/knowva-one-desktop", "project-b89e/knowva-one-Desktop"} {
 		if !isDesktopTemplate(name) {
-			t.Fatalf("expected %q to identify the Hermon Knowledge One desktop template", name)
+			t.Fatalf("expected %q to identify the Knowva One desktop template", name)
 		}
 	}
-	if isDesktopTemplate("knowledge-one") {
+	if isDesktopTemplate("knowva-one") {
 		t.Fatal("the CLI template must not be classified as desktop")
 	}
-	if isDesktopTemplate("knowledge-one-desktop-custom") {
+	if isDesktopTemplate("knowva-one-desktop-custom") {
 		t.Fatal("a similarly prefixed custom name must not be the desktop template")
 	}
 }
 
-func TestClassifyKnowledgeOneTemplatePrefersNameOverImage(t *testing.T) {
-	standard, desktop := classifyKnowledgeOneTemplate(DesktopTemplateName, DefaultDockerImage)
+func TestClassifyKnowvaOneTemplatePrefersNameOverImage(t *testing.T) {
+	standard, desktop := classifyKnowvaOneTemplate(DesktopTemplateName, DefaultDockerImage)
 	if standard || !desktop {
 		t.Fatalf(
 			"named desktop template must be desktop even if the image repo matches CLI, got standard=%v desktop=%v",
 			standard, desktop,
 		)
 	}
-	standard, desktop = classifyKnowledgeOneTemplate(StandardTemplateName, DefaultDesktopDockerImage)
+	standard, desktop = classifyKnowvaOneTemplate(StandardTemplateName, DefaultDesktopDockerImage)
 	if !standard || desktop {
 		t.Fatalf(
 			"named CLI template must stay CLI even if the image tag is desktop, got standard=%v desktop=%v",
@@ -47,16 +47,16 @@ func TestClassifyKnowledgeOneTemplatePrefersNameOverImage(t *testing.T) {
 	}
 }
 
-func TestClassifyKnowledgeOneTemplateNamelessImageUsesTag(t *testing.T) {
-	standard, desktop := classifyKnowledgeOneTemplate("", DefaultDockerImage)
+func TestClassifyKnowvaOneTemplateNamelessImageUsesTag(t *testing.T) {
+	standard, desktop := classifyKnowvaOneTemplate("", DefaultDockerImage)
 	if !standard || desktop {
 		t.Fatalf("CLI image with no name must be standard, got standard=%v desktop=%v", standard, desktop)
 	}
-	standard, desktop = classifyKnowledgeOneTemplate("", DefaultDesktopDockerImage)
+	standard, desktop = classifyKnowvaOneTemplate("", DefaultDesktopDockerImage)
 	if standard || !desktop {
 		t.Fatalf("desktop image with no name must be desktop, got standard=%v desktop=%v", standard, desktop)
 	}
-	standard, desktop = classifyKnowledgeOneTemplate("", DefaultCubeDesktopTemplateImage)
+	standard, desktop = classifyKnowvaOneTemplate("", DefaultCubeDesktopTemplateImage)
 	if standard || !desktop {
 		t.Fatalf("Cube desktop image with no name must be desktop, got standard=%v desktop=%v", standard, desktop)
 	}

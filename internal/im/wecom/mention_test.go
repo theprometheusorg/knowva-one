@@ -16,10 +16,10 @@ func TestStripAtMentionBasic(t *testing.T) {
 		{"single-word bot double-space", "@Bot  /stop", "/stop"},
 		{"single-word bot single-space", "@Bot /stop", "/stop"},
 		{"single-word bot double-space chinese", "@Bot  你好世界", "你好世界"},
-		{"multi-word bot double-space", "@Hermon Knowledge One Bot  /stop", "/stop"},
-		{"multi-word bot double-space chinese", "@Hermon Knowledge One Bot  什么是上下文工程", "什么是上下文工程"},
-		{"multi-word bot single-space command", "@Hermon Knowledge One Bot /stop", "/stop"},
-		{"multi-word bot single-space chinese", "@Hermon Knowledge One Bot 什么是老登", "什么是老登"},
+		{"multi-word bot double-space", "@Knowva One Bot  /stop", "/stop"},
+		{"multi-word bot double-space chinese", "@Knowva One Bot  什么是上下文工程", "什么是上下文工程"},
+		{"multi-word bot single-space command", "@Knowva One Bot /stop", "/stop"},
+		{"multi-word bot single-space chinese", "@Knowva One Bot 什么是老登", "什么是老登"},
 		{"leading whitespace", "  @Bot  hello  ", "hello"},
 		{"double-space in user content", "@Bot  hello  world", "hello  world"},
 	}
@@ -37,25 +37,25 @@ func TestLongConnClient_StripAtMention(t *testing.T) {
 	t.Run("learns bot name from double-space then handles single-space", func(t *testing.T) {
 		c := &LongConnClient{}
 
-		// First message: double-space → learn "Hermon Knowledge One Bot"
-		got := c.stripAtMention("@Hermon Knowledge One Bot  什么是上下文工程")
+		// First message: double-space → learn "Knowva One Bot"
+		got := c.stripAtMention("@Knowva One Bot  什么是上下文工程")
 		if got != "什么是上下文工程" {
 			t.Errorf("first message: got %q, want %q", got, "什么是上下文工程")
 		}
 
 		// Verify bot name was cached
-		if name, _ := c.botDisplayName.Load().(string); name != "Hermon Knowledge One Bot" {
-			t.Errorf("cached bot name = %q, want %q", name, "Hermon Knowledge One Bot")
+		if name, _ := c.botDisplayName.Load().(string); name != "Knowva One Bot" {
+			t.Errorf("cached bot name = %q, want %q", name, "Knowva One Bot")
 		}
 
 		// Second message: single-space → should use cached name
-		got = c.stripAtMention("@Hermon Knowledge One Bot /stop")
+		got = c.stripAtMention("@Knowva One Bot /stop")
 		if got != "/stop" {
 			t.Errorf("second message: got %q, want %q", got, "/stop")
 		}
 
 		// Single-space with chinese content
-		got = c.stripAtMention("@Hermon Knowledge One Bot 什么是B+树")
+		got = c.stripAtMention("@Knowva One Bot 什么是B+树")
 		if got != "什么是B+树" {
 			t.Errorf("chinese single-space: got %q, want %q", got, "什么是B+树")
 		}
@@ -63,10 +63,10 @@ func TestLongConnClient_StripAtMention(t *testing.T) {
 
 	t.Run("preconfigured bot name", func(t *testing.T) {
 		c := &LongConnClient{}
-		c.botDisplayName.Store("Hermon Knowledge One Bot")
+		c.botDisplayName.Store("Knowva One Bot")
 
 		// Single-space should work immediately without learning
-		got := c.stripAtMention("@Hermon Knowledge One Bot /stop")
+		got := c.stripAtMention("@Knowva One Bot /stop")
 		if got != "/stop" {
 			t.Errorf("got %q, want %q", got, "/stop")
 		}
@@ -131,7 +131,7 @@ func TestLongConnClient_StripAtMention(t *testing.T) {
 	t.Run("cold start single-space command", func(t *testing.T) {
 		c := &LongConnClient{}
 		// No cached name, single space → heuristic detects " /" boundary
-		got := c.stripAtMention("@Hermon Knowledge One Bot /stop")
+		got := c.stripAtMention("@Knowva One Bot /stop")
 		if got != "/stop" {
 			t.Errorf("got %q, want %q", got, "/stop")
 		}
@@ -140,7 +140,7 @@ func TestLongConnClient_StripAtMention(t *testing.T) {
 	t.Run("cold start single-space chinese", func(t *testing.T) {
 		c := &LongConnClient{}
 		// No cached name, single space → heuristic detects non-ASCII boundary
-		got := c.stripAtMention("@Hermon Knowledge One Bot 什么是老登")
+		got := c.stripAtMention("@Knowva One Bot 什么是老登")
 		if got != "什么是老登" {
 			t.Errorf("got %q, want %q", got, "什么是老登")
 		}
@@ -149,7 +149,7 @@ func TestLongConnClient_StripAtMention(t *testing.T) {
 	t.Run("cold start all-ascii content falls back to first word", func(t *testing.T) {
 		c := &LongConnClient{}
 		// No cached name, all ASCII → heuristic can't find boundary, strips first @word
-		got := c.stripAtMention("@Hermon Knowledge One Bot hello")
+		got := c.stripAtMention("@Knowva One Bot hello")
 		if got != "Bot hello" {
 			t.Errorf("got %q, want %q", got, "Bot hello")
 		}

@@ -11,19 +11,19 @@ import (
 	"testing"
 	"time"
 
-	"github.com/hermon/knowledge-one/internal/im"
+	"github.com/theprometheusorg/knowva-one/internal/im"
 	ws "github.com/gorilla/websocket"
 )
 
 const testBusinessMessage = `{
   "type": 2,
   "robotId": "bot-1",
-  "robotName": "Hermon Knowledge One",
+  "robotName": "Knowva One",
   "operatorOpenid": "user-1",
   "operatorName": "User",
   "time": 1719648000000,
   "msgId": "msg-1",
-  "content": "@Hermon Knowledge One hello",
+  "content": "@Knowva One hello",
   "groupType": 1
 }`
 

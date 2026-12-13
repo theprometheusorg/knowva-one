@@ -5,8 +5,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/hermon/knowledge-one/cli/internal/cmdutil"
-	"github.com/hermon/knowledge-one/cli/internal/output"
+	"github.com/theprometheusorg/knowva-one/cli/internal/cmdutil"
+	"github.com/theprometheusorg/knowva-one/cli/internal/output"
 )
 
 func TestEmit_WrapsInEnvelope(t *testing.T) {

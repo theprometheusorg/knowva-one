@@ -9,7 +9,7 @@ import (
 	"testing"
 	"testing/fstest"
 
-	websitedocs "github.com/hermon/knowledge-one/website-docs"
+	websitedocs "github.com/theprometheusorg/knowva-one/website-docs"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 )
@@ -150,7 +150,7 @@ func TestNormalizeRefAcceptsSiteForms(t *testing.T) {
 	for _, ref := range []string{
 		PublicBaseURL + "03-features/14-wiki#抽取粒度",
 		PublicBaseURL + "03-features/14-wiki#%E6%8A%BD%E5%8F%96%E7%B2%92%E5%BA%A6",
-		"https://github.com/hermon/knowledge-one/blob/main/website-docs/03-features/14-wiki.md#抽取粒度",
+		"https://github.com/theprometheusorg/knowva-one/blob/main/website-docs/03-features/14-wiki.md#抽取粒度",
 	} {
 		p, anchor := normalizeRef(ref)
 		assert.Equal(t, "03-features/14-wiki", p, ref)

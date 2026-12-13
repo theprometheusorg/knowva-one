@@ -6,9 +6,9 @@ import (
 	"fmt"
 	"sort"
 
-	"github.com/hermon/knowledge-one/internal/models/api"
-	"github.com/hermon/knowledge-one/internal/models/imageprep"
-	"github.com/hermon/knowledge-one/internal/tracing/langfuse"
+	"github.com/theprometheusorg/knowva-one/internal/models/api"
+	"github.com/theprometheusorg/knowva-one/internal/models/imageprep"
+	"github.com/theprometheusorg/knowva-one/internal/tracing/langfuse"
 	"golang.org/x/sync/errgroup"
 )
 

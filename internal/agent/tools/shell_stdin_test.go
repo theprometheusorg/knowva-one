@@ -10,7 +10,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/hermon/knowledge-one/internal/sandbox"
+	"github.com/theprometheusorg/knowva-one/internal/sandbox"
 	"github.com/stretchr/testify/require"
 )
 

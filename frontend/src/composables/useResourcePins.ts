@@ -59,7 +59,7 @@ function tenantSegmentForKey(): string {
 }
 
 function recentsKey(): string {
-  return `KnowledgeOne_${readUserId()}_${tenantSegmentForKey()}${RECENTS_SUFFIX}`
+  return `KnowvaOne_${readUserId()}_${tenantSegmentForKey()}${RECENTS_SUFFIX}`
 }
 
 function readRecents(): PinEntry[] {

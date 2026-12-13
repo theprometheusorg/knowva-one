@@ -11,8 +11,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/hermon/knowledge-one/internal/config"
-	secutils "github.com/hermon/knowledge-one/internal/utils"
+	"github.com/theprometheusorg/knowva-one/internal/config"
+	secutils "github.com/theprometheusorg/knowva-one/internal/utils"
 )
 
 func TestOIDCPKCEAuthorizationAndTokenExchange(t *testing.T) {

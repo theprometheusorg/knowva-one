@@ -8,10 +8,10 @@ import (
 
 	"github.com/stretchr/testify/require"
 
-	apprepo "github.com/hermon/knowledge-one/internal/application/repository"
-	apperrors "github.com/hermon/knowledge-one/internal/errors"
-	"github.com/hermon/knowledge-one/internal/types"
-	"github.com/hermon/knowledge-one/internal/types/interfaces"
+	apprepo "github.com/theprometheusorg/knowva-one/internal/application/repository"
+	apperrors "github.com/theprometheusorg/knowva-one/internal/errors"
+	"github.com/theprometheusorg/knowva-one/internal/types"
+	"github.com/theprometheusorg/knowva-one/internal/types/interfaces"
 )
 
 type terminalAuthUserStub struct {

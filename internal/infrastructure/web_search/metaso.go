@@ -10,9 +10,9 @@ import (
 	"strings"
 	"time"
 
-	"github.com/hermon/knowledge-one/internal/logger"
-	"github.com/hermon/knowledge-one/internal/types"
-	"github.com/hermon/knowledge-one/internal/types/interfaces"
+	"github.com/theprometheusorg/knowva-one/internal/logger"
+	"github.com/theprometheusorg/knowva-one/internal/types"
+	"github.com/theprometheusorg/knowva-one/internal/types/interfaces"
 )
 
 const (
@@ -72,7 +72,7 @@ func metasoScope(extraConfig map[string]string) string {
 
 func (p *MetasoProvider) Name() string { return "metaso" }
 
-// Search queries the Metaso API and converts its results to Hermon Knowledge One's format.
+// Search queries the Metaso API and converts its results to Knowva One's format.
 func (p *MetasoProvider) Search(ctx context.Context, request types.WebSearchRequest) ([]*types.WebSearchResult, error) {
 	maxResults, includeDate := request.MaxResults, request.IncludeDate
 	query := strings.TrimSpace(request.Query)

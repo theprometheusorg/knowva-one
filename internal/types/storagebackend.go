@@ -9,9 +9,9 @@ import (
 	"strings"
 	"time"
 
-	"github.com/hermon/knowledge-one/internal/errors"
-	"github.com/hermon/knowledge-one/internal/storageallowlist"
-	"github.com/hermon/knowledge-one/internal/utils"
+	"github.com/theprometheusorg/knowva-one/internal/errors"
+	"github.com/theprometheusorg/knowva-one/internal/storageallowlist"
+	"github.com/theprometheusorg/knowva-one/internal/utils"
 	"github.com/google/uuid"
 	"gorm.io/gorm"
 )

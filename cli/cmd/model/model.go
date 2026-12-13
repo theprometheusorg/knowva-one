@@ -12,8 +12,8 @@ package modelcmd
 import (
 	"github.com/spf13/cobra"
 
-	"github.com/hermon/knowledge-one/cli/internal/cmdutil"
-	sdk "github.com/hermon/knowledge-one/client"
+	"github.com/theprometheusorg/knowva-one/cli/internal/cmdutil"
+	sdk "github.com/theprometheusorg/knowva-one/client"
 )
 
 // NewCmd builds the `kni model` parent and registers leaves. Called from

@@ -4,8 +4,8 @@ import (
 	"os"
 	"testing"
 
-	"github.com/hermon/knowledge-one/internal/types"
-	"github.com/hermon/knowledge-one/internal/utils"
+	"github.com/theprometheusorg/knowva-one/internal/types"
+	"github.com/theprometheusorg/knowva-one/internal/utils"
 )
 
 func TestMain(m *testing.M) {

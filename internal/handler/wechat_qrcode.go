@@ -3,8 +3,8 @@ package handler
 import (
 	"net/http"
 
-	"github.com/hermon/knowledge-one/internal/im/wechat"
-	"github.com/hermon/knowledge-one/internal/logger"
+	"github.com/theprometheusorg/knowva-one/internal/im/wechat"
+	"github.com/theprometheusorg/knowva-one/internal/logger"
 	"github.com/gin-gonic/gin"
 )
 

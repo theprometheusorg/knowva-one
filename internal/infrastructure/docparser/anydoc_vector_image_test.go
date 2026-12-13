@@ -11,8 +11,8 @@ import (
 	"strconv"
 	"testing"
 
-	"github.com/hermon/knowledge-one/internal/infrastructure/docparser/anydoc"
-	"github.com/hermon/knowledge-one/internal/types"
+	"github.com/theprometheusorg/knowva-one/internal/infrastructure/docparser/anydoc"
+	"github.com/theprometheusorg/knowva-one/internal/types"
 )
 
 // TestEmbeddedVectorImageLinksResolve guards the string contract between

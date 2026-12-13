@@ -4,8 +4,8 @@ import (
 	"context"
 	"errors"
 
-	"github.com/hermon/knowledge-one/cli/internal/secrets"
-	sdk "github.com/hermon/knowledge-one/client"
+	"github.com/theprometheusorg/knowva-one/cli/internal/secrets"
+	sdk "github.com/theprometheusorg/knowva-one/client"
 )
 
 // Refresher is the narrow SDK surface RefreshAndPersist depends on.

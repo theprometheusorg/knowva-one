@@ -48,13 +48,13 @@ function ensureLocalSpriteLoaded(): void {
   localSpriteLoaded = true
   const base = (import.meta.env?.BASE_URL || '/').replace(/\/?$/, '/')
   const src = `${base}tdesign-icons/0.4.1/fonts/index.js`
-  if (document.querySelector(`script[data-knowledge-one-embed-sprite="1"], script[src="${src}"]`)) {
+  if (document.querySelector(`script[data-knowva-one-embed-sprite="1"], script[src="${src}"]`)) {
     return
   }
   const script = document.createElement('script')
   script.async = true
   script.src = src
-  script.setAttribute('data-knowledge-one-embed-sprite', '1')
+  script.setAttribute('data-knowva-one-embed-sprite', '1')
   script.onerror = () => {
     localSpriteLoaded = false
     script.remove()

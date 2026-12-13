@@ -4,9 +4,9 @@ package router
 import (
 	"testing"
 
-	"github.com/hermon/knowledge-one/internal/config"
-	"github.com/hermon/knowledge-one/internal/handler"
-	sessionhandler "github.com/hermon/knowledge-one/internal/handler/session"
+	"github.com/theprometheusorg/knowva-one/internal/config"
+	"github.com/theprometheusorg/knowva-one/internal/handler"
+	sessionhandler "github.com/theprometheusorg/knowva-one/internal/handler/session"
 	"github.com/gin-gonic/gin"
 	"github.com/stretchr/testify/require"
 )

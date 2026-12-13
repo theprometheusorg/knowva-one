@@ -144,7 +144,7 @@ export default {
       "submitFailed": "Не удалось отправить",
       "submitted": "Отправлено",
       "titleDelete": "Подтвердите удаление файлов",
-      "titleDenied": "Hermon Knowledge One хочет получить доступ к следующему каталогу",
+      "titleDenied": "Knowva One хочет получить доступ к следующему каталогу",
       "titleFileWrite": "Запись файла вне рабочей области",
       "titleGeneric": "Нужно ваше подтверждение",
       "userRejected": "Отклонено пользователем",
@@ -645,11 +645,11 @@ export default {
       "readPage": "Просмотр страницы",
       "readSandboxFile": "Чтение файла песочницы",
       "readSkill": "Чтение навыка",
-      "readKnowledgeOneDoc": "Чтение документации",
+      "readKnowvaOneDoc": "Чтение документации",
       "requestSecureForm": "Запрос учётных данных",
       "runOperation": "Выполнение операции",
       "searchKnowledge": "Поиск по базе знаний",
-      "searchKnowledgeOneDocs": "Поиск в документации",
+      "searchKnowvaOneDocs": "Поиск в документации",
       "selectTab": "Выбор вкладки",
       "send_message": "Отправить сообщение",
       "shellExec": "Выполнение команды в песочнице",
@@ -663,7 +663,7 @@ export default {
       "wikiReadSourceDoc": "Читать исходный документ",
       "writeSandboxFile": "Запись файла песочницы"
     },
-    "knowledgeOneDocs": {
+    "knowvaOneDocs": {
       "content": "Текст",
       "empty": "Подходящей документации нет",
       "failed": "Не удалось прочитать страницу",

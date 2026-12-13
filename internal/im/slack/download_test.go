@@ -8,7 +8,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/hermon/knowledge-one/internal/im"
+	"github.com/theprometheusorg/knowva-one/internal/im"
 	slacklib "github.com/slack-go/slack"
 	"github.com/stretchr/testify/require"
 )

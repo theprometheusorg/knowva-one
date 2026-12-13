@@ -5,8 +5,8 @@ import (
 	"crypto/sha256"
 	"fmt"
 
-	"github.com/hermon/knowledge-one/internal/localsandbox"
-	"github.com/hermon/knowledge-one/internal/sandbox"
+	"github.com/theprometheusorg/knowva-one/internal/localsandbox"
+	"github.com/theprometheusorg/knowva-one/internal/sandbox"
 )
 
 var _ sandbox.SessionFileChangeAuthorizer = (*Adapter)(nil)

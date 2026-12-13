@@ -12,8 +12,8 @@ import (
 	"sync/atomic"
 	"testing"
 
-	"github.com/hermon/knowledge-one/internal/datasource/connector/feishu/core"
-	"github.com/hermon/knowledge-one/internal/types"
+	"github.com/theprometheusorg/knowva-one/internal/datasource/connector/feishu/core"
+	"github.com/theprometheusorg/knowva-one/internal/types"
 )
 
 // makeDriveConfig builds a DataSourceConfig for the Drive connector, mirroring

@@ -6,9 +6,9 @@ import (
 	"fmt"
 	"time"
 
-	"github.com/hermon/knowledge-one/internal/agent/hitl"
-	"github.com/hermon/knowledge-one/internal/event"
-	"github.com/hermon/knowledge-one/internal/types"
+	"github.com/theprometheusorg/knowva-one/internal/agent/hitl"
+	"github.com/theprometheusorg/knowva-one/internal/event"
+	"github.com/theprometheusorg/knowva-one/internal/types"
 )
 
 // SecureFormRequest raises a secure_form prompt.

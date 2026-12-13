@@ -4,8 +4,8 @@ import (
 	"encoding/json"
 	"testing"
 
-	"github.com/hermon/knowledge-one/internal/im"
-	secutils "github.com/hermon/knowledge-one/internal/utils"
+	"github.com/theprometheusorg/knowva-one/internal/im"
+	secutils "github.com/theprometheusorg/knowva-one/internal/utils"
 )
 
 func withQQBotSSRFWhitelist(t *testing.T, whitelist string) {

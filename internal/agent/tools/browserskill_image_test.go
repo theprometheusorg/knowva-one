@@ -4,7 +4,7 @@ import (
 	"encoding/json"
 	"testing"
 
-	"github.com/hermon/knowledge-one/internal/browserskill"
+	"github.com/theprometheusorg/knowva-one/internal/browserskill"
 	"github.com/stretchr/testify/require"
 )
 

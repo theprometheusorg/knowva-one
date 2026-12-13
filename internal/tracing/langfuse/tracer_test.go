@@ -372,8 +372,8 @@ func TestStartSpan_AutoRootExported(t *testing.T) {
 
 // TestTraceparentPropagation is the sop3 correlation core test: an incoming
 // W3C traceparent (as injected by an upstream caller like sop3) is extracted,
-// and the Hermon Knowledge One root span inherits the upstream trace id — so in LiteFuse
-// the Hermon Knowledge One trace and the upstream caller's trace are the same trace.
+// and the Knowva One root span inherits the upstream trace id — so in LiteFuse
+// the Knowva One trace and the upstream caller's trace are the same trace.
 func TestTraceparentPropagation(t *testing.T) {
 	m, exp := newTestManager(t)
 
@@ -388,20 +388,20 @@ func TestTraceparentPropagation(t *testing.T) {
 
 	// The HTTP middleware extracts the traceparent into the request context.
 	httpCtx := propagator.Extract(context.Background(), carrier)
-	_, trace := m.StartTrace(httpCtx, TraceOptions{Name: "knowledge-one-root"})
+	_, trace := m.StartTrace(httpCtx, TraceOptions{Name: "knowva-one-root"})
 	trace.Finish(nil, nil)
 
 	for _, s := range exp.GetSpans() {
-		if s.Name != "knowledge-one-root" {
+		if s.Name != "knowva-one-root" {
 			continue
 		}
 		if s.SpanContext.TraceID() != remoteTraceID {
-			t.Errorf("knowledge-one root trace id = %s, want upstream %s (traceparent not inherited)",
+			t.Errorf("knowva-one root trace id = %s, want upstream %s (traceparent not inherited)",
 				s.SpanContext.TraceID(), remoteTraceID)
 		}
 		return
 	}
-	t.Fatal("knowledge-one-root span not exported")
+	t.Fatal("knowva-one-root span not exported")
 }
 
 // TestAttachTraceparent_FollowUpJoinsOriginatingTrace is the follow-up

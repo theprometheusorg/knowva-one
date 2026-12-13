@@ -5,7 +5,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/hermon/knowledge-one/cli/internal/output"
+	"github.com/theprometheusorg/knowva-one/cli/internal/output"
 )
 
 func TestWriteEnvelope_SuccessWithData(t *testing.T) {

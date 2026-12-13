@@ -7,7 +7,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/hermon/knowledge-one/internal/utils"
+	"github.com/theprometheusorg/knowva-one/internal/utils"
 	"github.com/google/uuid"
 	"gorm.io/gorm"
 )

@@ -10,8 +10,8 @@ import (
 	"gorm.io/driver/sqlite"
 	"gorm.io/gorm"
 
-	"github.com/hermon/knowledge-one/internal/localsandbox"
-	"github.com/hermon/knowledge-one/internal/types"
+	"github.com/theprometheusorg/knowva-one/internal/localsandbox"
+	"github.com/theprometheusorg/knowva-one/internal/types"
 )
 
 func hostProjectLookupTestDB(t *testing.T) *gorm.DB {

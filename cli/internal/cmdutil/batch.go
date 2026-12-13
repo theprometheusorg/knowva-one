@@ -17,7 +17,7 @@ import (
 	"io"
 	"time"
 
-	"github.com/hermon/knowledge-one/cli/internal/output"
+	"github.com/theprometheusorg/knowva-one/cli/internal/output"
 )
 
 // BatchOutcome is one per-target result preserving argv order. Err==nil ⇒ success.

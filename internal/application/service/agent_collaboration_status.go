@@ -6,9 +6,9 @@ import (
 	"fmt"
 	"time"
 
-	"github.com/hermon/knowledge-one/internal/agent/collaboration"
-	"github.com/hermon/knowledge-one/internal/types"
-	"github.com/hermon/knowledge-one/internal/types/interfaces"
+	"github.com/theprometheusorg/knowva-one/internal/agent/collaboration"
+	"github.com/theprometheusorg/knowva-one/internal/types"
+	"github.com/theprometheusorg/knowva-one/internal/types/interfaces"
 )
 
 // publishStatus only exposes the explicit public projection. A snapshot may

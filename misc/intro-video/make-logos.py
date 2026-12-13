@@ -1,30 +1,33 @@
-"""Derive the transparent logos in assets/ from docs/images/logo.png.
-
-logo-light.png keeps the original colors for paper backgrounds; logo-dark.png
-turns the navy lettering cream and keeps the gold wave, for navy backgrounds.
-The crop matches the one the homepage uses (x=0, y=208, 945x238).
-"""
+"""Render the Knowva One vector assets with librsvg and ImageMagick."""
+import base64
+import re
+import subprocess
 from pathlib import Path
 
-from PIL import Image
+root = Path(__file__).resolve().parents[2]
+icon = (root / "frontend/public/knowva-one.svg").read_text()
+mark = icon.split(">", 1)[1].split("</svg>")[0]
 
-here = Path(__file__).resolve().parent
-src = Image.open(here.parents[1] / "docs/images/logo.png").convert("RGB").crop((0, 208, 945, 446))
-w, h = src.size
-light, dark = Image.new("RGBA", (w, h)), Image.new("RGBA", (w, h))
-sp, lp, dp = src.load(), light.load(), dark.load()
+def render(svg):
+    return subprocess.check_output(["rsvg-convert"], input=svg.encode())
 
-for y in range(h):
-    for x in range(w):
-        r, g, b = sp[x, y]
-        a = 255 - min(r, g, b)  # coverage against the white ground
-        if a < 4:
-            lp[x, y] = dp[x, y] = (0, 0, 0, 0)
-            continue
-        f = a / 255
-        rr, gg, bb = (int(max(0, min(255, (c - 255 * (1 - f)) / f))) for c in (r, g, b))
-        lp[x, y] = (rr, gg, bb, a)
-        dp[x, y] = (rr, gg, bb, a) if rr > bb + 40 else (246, 241, 232, a)
+(root / "cmd/desktop/build/appicon.png").write_bytes(render(icon))
+favicon = subprocess.check_output(["magick", "png:-", "-define", "icon:auto-resize=256,128,64,48,32,16", "ico:-"], input=render(icon))
+for path in ("frontend/public", "website-docs/public"):
+    (root / path / "favicon.ico").write_bytes(favicon)
 
-light.save(here / "assets/logo-light.png")
-dark.save(here / "assets/logo-dark.png")
+for theme, ink in (("light", "#103d39"), ("dark", "#f6ffeb")):
+    logo = render(f"""<svg xmlns="http://www.w3.org/2000/svg" width="904" height="208">
+      <g transform="scale(2.08)">{mark}</g>
+      <text x="248" y="143" fill="{ink}" font-family="Arial, sans-serif" font-size="104" font-weight="bold">Knowva One</text>
+    </svg>""")
+    for folder in ("misc/intro-video/assets", "misc/release-v0.9.0-video/release-film/assets"):
+        (root / folder / f"logo-{theme}.png").write_bytes(logo)
+    (root / f"docs/images/readme/src/wordmark-{theme}.png").write_bytes(logo)
+    if theme == "light":
+        for path in ("docs/images/logo.png", "frontend/src/assets/img/knowva-one.png",
+                     "website-docs/homepage/public/docs/_home/brand/knowva-one.png"):
+            (root / path).write_bytes(logo)
+    for hero in (root / "docs/images/readme").glob(f"hero-*-{theme}.svg"):
+        hero.write_text(re.sub(r"data:image/png;base64,[a-zA-Z0-9+/=]+",
+                               "data:image/png;base64," + base64.b64encode(logo).decode(), hero.read_text()))

@@ -3,7 +3,7 @@ package interfaces
 import (
 	"context"
 
-	"github.com/hermon/knowledge-one/internal/types"
+	"github.com/theprometheusorg/knowva-one/internal/types"
 )
 
 // EmbedChannelRepository persists web embed channel rows.

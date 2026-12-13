@@ -5,7 +5,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/hermon/knowledge-one/cli/internal/cmdutil"
+	"github.com/theprometheusorg/knowva-one/cli/internal/cmdutil"
 )
 
 // TestCompletion_AllShells smoke-tests cobra's auto-registered completion

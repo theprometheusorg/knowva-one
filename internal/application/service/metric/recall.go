@@ -1,7 +1,7 @@
 package metric
 
 import (
-	"github.com/hermon/knowledge-one/internal/types"
+	"github.com/theprometheusorg/knowva-one/internal/types"
 )
 
 // RecallMetric calculates recall for retrieval evaluation

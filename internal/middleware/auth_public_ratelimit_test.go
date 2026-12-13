@@ -7,7 +7,7 @@ import (
 	"net/http/httptest"
 	"testing"
 
-	"github.com/hermon/knowledge-one/internal/types"
+	"github.com/theprometheusorg/knowva-one/internal/types"
 	"github.com/alicebob/miniredis/v2"
 	"github.com/gin-gonic/gin"
 	"github.com/redis/go-redis/v9"
@@ -144,7 +144,7 @@ func TestPublicAuthRateLimitNamespaceAndEmptyIPBucket(t *testing.T) {
 	rdb := redis.NewClient(&redis.Options{Addr: mini.Addr()})
 	t.Cleanup(func() { _ = rdb.Close() })
 
-	t.Setenv("KNOWLEDGE_ONE_REDIS_NAMESPACE", "tenant-cluster-a")
+	t.Setenv("KNOWVA_ONE_REDIS_NAMESPACE", "tenant-cluster-a")
 	cleaner := &testCleaner{}
 	r := newPublicRateLimitTestRouter(rdb, cleaner)
 	t.Cleanup(func() { cleaner.Cleanup(context.Background()) })

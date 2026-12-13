@@ -4,7 +4,7 @@ import (
 	"context"
 	"testing"
 
-	"github.com/hermon/knowledge-one/internal/types"
+	"github.com/theprometheusorg/knowva-one/internal/types"
 )
 
 func pageChild(id, parentID string, chunkType types.ChunkType, page int, content string) *types.Chunk {

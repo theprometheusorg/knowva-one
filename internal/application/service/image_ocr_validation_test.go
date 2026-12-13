@@ -7,8 +7,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/hermon/knowledge-one/internal/models/vlm"
-	"github.com/hermon/knowledge-one/internal/types"
+	"github.com/theprometheusorg/knowva-one/internal/models/vlm"
+	"github.com/theprometheusorg/knowva-one/internal/types"
 	"github.com/stretchr/testify/require"
 )
 

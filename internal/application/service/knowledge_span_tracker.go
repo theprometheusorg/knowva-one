@@ -32,14 +32,14 @@ import (
 	"sync"
 	"time"
 
-	"github.com/hermon/knowledge-one/internal/application/repository"
-	"github.com/hermon/knowledge-one/internal/logger"
-	"github.com/hermon/knowledge-one/internal/types"
+	"github.com/theprometheusorg/knowva-one/internal/application/repository"
+	"github.com/theprometheusorg/knowva-one/internal/logger"
+	"github.com/theprometheusorg/knowva-one/internal/types"
 	"github.com/google/uuid"
 	"github.com/hibiken/asynq"
 	"gorm.io/gorm"
 
-	"github.com/hermon/knowledge-one/internal/common"
+	"github.com/theprometheusorg/knowva-one/internal/common"
 )
 
 // maxSpanNameLen matches knowledge_processing_spans.name (varchar(255)).

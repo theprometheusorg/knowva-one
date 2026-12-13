@@ -4,9 +4,9 @@ import (
 	"context"
 	"fmt"
 
-	"github.com/hermon/knowledge-one/internal/agent/policy"
-	"github.com/hermon/knowledge-one/internal/types"
-	"github.com/hermon/knowledge-one/internal/types/interfaces"
+	"github.com/theprometheusorg/knowva-one/internal/agent/policy"
+	"github.com/theprometheusorg/knowva-one/internal/types"
+	"github.com/theprometheusorg/knowva-one/internal/types/interfaces"
 )
 
 type mcpToolApprovalService struct {

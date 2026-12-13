@@ -6,12 +6,12 @@ import (
 	"strconv"
 	"strings"
 
-	"github.com/hermon/knowledge-one/internal/models"
-	"github.com/hermon/knowledge-one/internal/models/api"
-	"github.com/hermon/knowledge-one/internal/models/catalog"
-	"github.com/hermon/knowledge-one/internal/models/internal/configcopy"
-	"github.com/hermon/knowledge-one/internal/models/providers"
-	"github.com/hermon/knowledge-one/internal/types"
+	"github.com/theprometheusorg/knowva-one/internal/models"
+	"github.com/theprometheusorg/knowva-one/internal/models/api"
+	"github.com/theprometheusorg/knowva-one/internal/models/catalog"
+	"github.com/theprometheusorg/knowva-one/internal/models/internal/configcopy"
+	"github.com/theprometheusorg/knowva-one/internal/models/providers"
+	"github.com/theprometheusorg/knowva-one/internal/types"
 )
 
 // Ref identifies one configured model.

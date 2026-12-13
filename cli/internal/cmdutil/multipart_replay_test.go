@@ -10,7 +10,7 @@ import (
 	"sync/atomic"
 	"testing"
 
-	sdk "github.com/hermon/knowledge-one/client"
+	sdk "github.com/theprometheusorg/knowva-one/client"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 )

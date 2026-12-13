@@ -13,9 +13,9 @@ import (
 
 	"go.uber.org/dig"
 
-	"github.com/hermon/knowledge-one/internal/application/service"
-	"github.com/hermon/knowledge-one/internal/logger"
-	"github.com/hermon/knowledge-one/internal/types/interfaces"
+	"github.com/theprometheusorg/knowva-one/internal/application/service"
+	"github.com/theprometheusorg/knowva-one/internal/logger"
+	"github.com/theprometheusorg/knowva-one/internal/types/interfaces"
 )
 
 // bootstrapEnvVar is the env var that names the email of the user who

@@ -4,7 +4,7 @@ import (
 	"context"
 	"testing"
 
-	"github.com/hermon/knowledge-one/internal/types"
+	"github.com/theprometheusorg/knowva-one/internal/types"
 	"gorm.io/driver/sqlite"
 	"gorm.io/gorm"
 )

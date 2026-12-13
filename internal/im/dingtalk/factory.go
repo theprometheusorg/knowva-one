@@ -4,7 +4,7 @@ import (
 	"context"
 	"fmt"
 
-	"github.com/hermon/knowledge-one/internal/im"
+	"github.com/theprometheusorg/knowva-one/internal/im"
 )
 
 // NewFactory returns an im.AdapterFactory for DingTalk channels.

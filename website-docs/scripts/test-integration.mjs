@@ -110,7 +110,7 @@ try {
 
   // The product overview links to enduring features independently of the current release.
   for (const feature of [
-    { id: 'work-assistant', button: /^多智能体协作 /, image: 'agent-collaboration', guide: '26-knowledge-one-assistant.html#collaboration' },
+    { id: 'work-assistant', button: /^多智能体协作 /, image: 'agent-collaboration', guide: '26-knowva-one-assistant.html#collaboration' },
     { id: 'automations', button: /^执行权限与审批 /, image: 'assistant-permissions', guide: '28-agent-permissions.html' },
   ]) {
     await page.locator(`#capabilities a[href="#${feature.id}"]`).click();
@@ -209,12 +209,12 @@ try {
         const image = document.querySelector('.wk-brand img');
         return image?.complete && image.naturalWidth === 945 && image.naturalHeight === 650;
       });
-      assert.equal(await page.locator('.wk-brand img').getAttribute('src'), '/docs/_home/brand/knowledge-one.png');
+      assert.equal(await page.locator('.wk-brand img').getAttribute('src'), '/docs/_home/brand/knowva-one.png');
       await checkVisibleControl(page, '.wk-theme-toggle');
     }
   }
   assert.deepEqual(errors, []);
-  console.log('Integration checks passed: Hermon branding, side-by-side mobile choices, compact full-width mastheads, distinct product/docs navigation, quickstart entry, header search, theme toggle, reload, shared preferences, system theme, same-tab docs/home/logo navigation, mobile controls, and direct docs/404 routes.');
+  console.log('Integration checks passed: Prometheus branding, side-by-side mobile choices, compact full-width mastheads, distinct product/docs navigation, quickstart entry, header search, theme toggle, reload, shared preferences, system theme, same-tab docs/home/logo navigation, mobile controls, and direct docs/404 routes.');
 } finally {
   await browser.close();
 }

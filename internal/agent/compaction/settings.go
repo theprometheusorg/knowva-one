@@ -11,7 +11,7 @@ package compaction
 import (
 	"time"
 
-	agenttoken "github.com/hermon/knowledge-one/internal/agent/token"
+	agenttoken "github.com/theprometheusorg/knowva-one/internal/agent/token"
 )
 
 // DefaultReserveTokens is the floor on room kept free for the next response.

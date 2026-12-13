@@ -4,8 +4,8 @@ import (
 	"context"
 	"math"
 
-	"github.com/hermon/knowledge-one/internal/searchutil"
-	"github.com/hermon/knowledge-one/internal/types"
+	"github.com/theprometheusorg/knowva-one/internal/searchutil"
+	"github.com/theprometheusorg/knowva-one/internal/types"
 )
 
 // DefaultMMRLambda weighs relevance against redundancy in SelectMMR.

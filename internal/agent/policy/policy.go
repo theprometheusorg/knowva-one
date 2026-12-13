@@ -8,7 +8,7 @@
 // See docs/design/agent-permission-model.md.
 package policy
 
-import "github.com/hermon/knowledge-one/internal/types"
+import "github.com/theprometheusorg/knowva-one/internal/types"
 
 // Risk classifies an action by its effect on user data.
 type Risk string

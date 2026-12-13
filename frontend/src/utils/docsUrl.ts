@@ -1,5 +1,5 @@
 /** Public deployment of website-docs (VitePress, base `/docs/`). */
-export const DOCS_BASE_URL = 'https://github.com/hermon/knowledge-one/blob/main/website-docs/'
+export const DOCS_BASE_URL = 'https://github.com/theprometheusorg/knowva-one/blob/main/website-docs/'
 
 /**
  * Doc pages linked from the UI, as website-docs paths without the `.md`

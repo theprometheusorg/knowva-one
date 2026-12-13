@@ -12,9 +12,9 @@ import (
 	"time"
 	"unicode/utf8"
 
-	"github.com/hermon/knowledge-one/internal/infrastructure/chunker"
-	"github.com/hermon/knowledge-one/internal/infrastructure/docparser"
-	"github.com/hermon/knowledge-one/internal/logger"
+	"github.com/theprometheusorg/knowva-one/internal/infrastructure/chunker"
+	"github.com/theprometheusorg/knowva-one/internal/infrastructure/docparser"
+	"github.com/theprometheusorg/knowva-one/internal/logger"
 	"github.com/gin-gonic/gin"
 )
 

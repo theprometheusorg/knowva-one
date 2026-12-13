@@ -144,7 +144,7 @@ export default {
       "submitFailed": "送信に失敗しました",
       "submitted": "送信しました",
       "titleDelete": "ファイルを削除する前に確認してください",
-      "titleDenied": "Hermon Knowledge One が次のディレクトリへのアクセスを求めています",
+      "titleDenied": "Knowva One が次のディレクトリへのアクセスを求めています",
       "titleFileWrite": "ワークスペース外のファイルに書き込む",
       "titleGeneric": "確認が必要です",
       "userRejected": "ユーザーが拒否しました",
@@ -645,11 +645,11 @@ export default {
       "readPage": "ページを確認",
       "readSandboxFile": "サンドボックスのファイルを読み取り",
       "readSkill": "スキルを読み取り",
-      "readKnowledgeOneDoc": "製品ドキュメントを読む",
+      "readKnowvaOneDoc": "製品ドキュメントを読む",
       "requestSecureForm": "認証情報をリクエスト",
       "runOperation": "操作を実行",
       "searchKnowledge": "ナレッジベース検索",
-      "searchKnowledgeOneDocs": "製品ドキュメントを検索",
+      "searchKnowvaOneDocs": "製品ドキュメントを検索",
       "selectTab": "タブを選択",
       "send_message": "メッセージを送信",
       "shellExec": "サンドボックスコマンドを実行",
@@ -663,7 +663,7 @@ export default {
       "wikiReadSourceDoc": "ソースドキュメントを精読",
       "writeSandboxFile": "サンドボックスにファイルを書き込み"
     },
-    "knowledgeOneDocs": {
+    "knowvaOneDocs": {
       "content": "本文",
       "empty": "一致するドキュメントはありません",
       "failed": "読み取れませんでした",

@@ -42,9 +42,9 @@ import (
 	"net/http"
 	"strings"
 
-	"github.com/hermon/knowledge-one/internal/models/api"
-	modelutils "github.com/hermon/knowledge-one/internal/models/utils"
-	"github.com/hermon/knowledge-one/internal/types"
+	"github.com/theprometheusorg/knowva-one/internal/models/api"
+	modelutils "github.com/theprometheusorg/knowva-one/internal/models/utils"
+	"github.com/theprometheusorg/knowva-one/internal/types"
 	"github.com/google/uuid"
 )
 

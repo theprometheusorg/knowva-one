@@ -3,8 +3,8 @@ package access
 import (
 	"context"
 
-	"github.com/hermon/knowledge-one/internal/config"
-	"github.com/hermon/knowledge-one/internal/types"
+	"github.com/theprometheusorg/knowva-one/internal/config"
+	"github.com/theprometheusorg/knowva-one/internal/types"
 )
 
 // IsCrossTenantSuperuser reports whether the caller's user attribute and the

@@ -5,7 +5,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/hermon/knowledge-one/internal/types"
+	"github.com/theprometheusorg/knowva-one/internal/types"
 )
 
 func TestParseNotionConfig(t *testing.T) {

@@ -43,7 +43,7 @@ func TestRawToolsPaginationErrorsAndCancellation(t *testing.T) {
 					calls++
 					id, err := json.Marshal(request.ID)
 					require.NoError(t, err)
-					require.Contains(t, string(id), `"knowledge-one-tools-`)
+					require.Contains(t, string(id), `"knowva-one-tools-`)
 					require.False(t, seenIDs[string(id)])
 					seenIDs[string(id)] = true
 					require.Equal(t, "tools/list", request.Method)

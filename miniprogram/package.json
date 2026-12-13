@@ -1,8 +1,8 @@
 {
-  "name": "knowledge-one-miniprogram",
+  "name": "knowva-one-miniprogram",
   "version": "0.1.0",
   "private": true,
-  "description": "WeChat Mini Program plugin for Hermon Knowledge One",
+  "description": "WeChat Mini Program plugin for Knowva One",
   "scripts": {
     "test": "node --test ../tests/miniprogram/*.test.js"
   }

@@ -7,8 +7,8 @@ import (
 	"fmt"
 	"sort"
 
-	"github.com/hermon/knowledge-one/internal/database/dialect"
-	"github.com/hermon/knowledge-one/internal/types"
+	"github.com/theprometheusorg/knowva-one/internal/database/dialect"
+	"github.com/theprometheusorg/knowva-one/internal/types"
 	"gorm.io/gorm"
 )
 

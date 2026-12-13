@@ -4,11 +4,11 @@ import (
 	"errors"
 	"testing"
 
-	"github.com/hermon/knowledge-one/internal/types"
+	"github.com/theprometheusorg/knowva-one/internal/types"
 	"github.com/stretchr/testify/assert"
 )
 
-// Real error strings from the providers Hermon Knowledge One talks to. An overflow read as
+// Real error strings from the providers Knowva One talks to. An overflow read as
 // a generic failure ends the turn; read as transient it retries the identical
 // oversized request until the attempts run out.
 func TestIsOverflowError(t *testing.T) {

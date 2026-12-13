@@ -9,11 +9,11 @@ import (
 
 	"github.com/spf13/cobra"
 
-	"github.com/hermon/knowledge-one/cli/internal/cmdutil"
-	"github.com/hermon/knowledge-one/cli/internal/iostreams"
-	"github.com/hermon/knowledge-one/cli/internal/output"
-	"github.com/hermon/knowledge-one/cli/internal/text"
-	sdk "github.com/hermon/knowledge-one/client"
+	"github.com/theprometheusorg/knowva-one/cli/internal/cmdutil"
+	"github.com/theprometheusorg/knowva-one/cli/internal/iostreams"
+	"github.com/theprometheusorg/knowva-one/cli/internal/output"
+	"github.com/theprometheusorg/knowva-one/cli/internal/text"
+	sdk "github.com/theprometheusorg/knowva-one/client"
 )
 
 // docListFields enumerates the fields surfaced for `--format json` discovery on
@@ -68,7 +68,7 @@ func NewCmdList(f *cmdutil.Factory) *cobra.Command {
 		Short: "List documents in a knowledge base",
 		Long: `Lists documents (uploaded files / web pages / inline text) in the
 resolved knowledge base. KB resolution follows the standard 4-level chain:
---kb flag > KNOWLEDGE_ONE_KB_ID env > .knowledge-one/project.yaml > error. The --kb
+--kb flag > KNOWVA_ONE_KB_ID env > .knowva-one/project.yaml > error. The --kb
 flag accepts either a KB UUID (passed through) or a name (resolved via list).
 
 Default sort is updated_at desc so the most recent uploads surface first;

@@ -4,7 +4,7 @@ import (
 	"os"
 	"testing"
 
-	secutils "github.com/hermon/knowledge-one/internal/utils"
+	secutils "github.com/theprometheusorg/knowva-one/internal/utils"
 )
 
 func TestMain(m *testing.M) {

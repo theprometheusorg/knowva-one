@@ -7,9 +7,9 @@ import (
 	"fmt"
 	"time"
 
-	"github.com/hermon/knowledge-one/internal/tracing/langfuse"
-	"github.com/hermon/knowledge-one/internal/types"
-	"github.com/hermon/knowledge-one/internal/types/interfaces"
+	"github.com/theprometheusorg/knowva-one/internal/tracing/langfuse"
+	"github.com/theprometheusorg/knowva-one/internal/types"
+	"github.com/theprometheusorg/knowva-one/internal/types/interfaces"
 	"github.com/hibiken/asynq"
 )
 

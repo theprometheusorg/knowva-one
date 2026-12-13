@@ -10,9 +10,9 @@ import (
 	"github.com/stretchr/testify/require"
 	"go.uber.org/dig"
 
-	"github.com/hermon/knowledge-one/internal/application/service"
-	"github.com/hermon/knowledge-one/internal/localsandbox"
-	"github.com/hermon/knowledge-one/internal/sandbox"
+	"github.com/theprometheusorg/knowva-one/internal/application/service"
+	"github.com/theprometheusorg/knowva-one/internal/localsandbox"
+	"github.com/theprometheusorg/knowva-one/internal/sandbox"
 	"gorm.io/gorm"
 )
 
@@ -47,7 +47,7 @@ func TestFinishHostSandboxKeepsChatWhenSkillTreeCannotOpen(t *testing.T) {
 	parts := buildHostSandbox(hostSandboxDeps{
 		newBackend: func() (localsandbox.Backend, error) { return stubBackend{}, nil },
 		homeDir:    "/Users/dev",
-		appDataDir: "/Users/dev/App Support/knowledge-one",
+		appDataDir: "/Users/dev/App Support/knowva-one",
 	})
 	require.NotNil(t, parts)
 	require.NotNil(t, parts.manager)
@@ -72,19 +72,19 @@ func TestHostSandboxManagerNilWhenAvailableFails(t *testing.T) {
 	}))
 }
 
-func TestDefaultHostSessionRootUsesDotKnowledgeOne(t *testing.T) {
-	require.Equal(t, "/Users/dev/.knowledge-one/sessions", defaultHostSessionRoot("/Users/dev"))
+func TestDefaultHostSessionRootUsesDotKnowvaOne(t *testing.T) {
+	require.Equal(t, "/Users/dev/.knowva-one/sessions", defaultHostSessionRoot("/Users/dev"))
 }
 
-func TestDefaultHostSkillsRootIsDotKnowledgeOne(t *testing.T) {
-	require.Equal(t, "/Users/dev/.knowledge-one/skills", defaultHostSkillsRoot("/Users/dev"))
+func TestDefaultHostSkillsRootIsDotKnowvaOne(t *testing.T) {
+	require.Equal(t, "/Users/dev/.knowva-one/skills", defaultHostSkillsRoot("/Users/dev"))
 }
 
 func TestHostSandboxManagerEnabledWhenBackendAvailable(t *testing.T) {
 	mgr := buildHostSandboxManager(hostSandboxDeps{
 		newBackend: func() (localsandbox.Backend, error) { return stubBackend{}, nil },
 		homeDir:    "/Users/dev",
-		appDataDir: "/Users/dev/App Support/knowledge-one",
+		appDataDir: "/Users/dev/App Support/knowva-one",
 	})
 	require.NotNil(t, mgr)
 	require.Equal(t, sandbox.SandboxTypeHost, mgr.GetType())

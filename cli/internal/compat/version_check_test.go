@@ -5,8 +5,8 @@ import (
 	"errors"
 	"testing"
 
-	"github.com/hermon/knowledge-one/cli/internal/compat"
-	sdk "github.com/hermon/knowledge-one/client"
+	"github.com/theprometheusorg/knowva-one/cli/internal/compat"
+	sdk "github.com/theprometheusorg/knowva-one/client"
 )
 
 type fakeProbeClient struct {

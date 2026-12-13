@@ -32,7 +32,7 @@ app.use(i18n)
 Promise.all([
   router.isReady(),
   initEmbedI18n().catch((err) => {
-    console.warn('[Hermon Knowledge One] Failed to load embed locale bundle:', err)
+    console.warn('[Knowva One] Failed to load embed locale bundle:', err)
   }),
 ]).finally(() => {
   app.mount('#embed-app')

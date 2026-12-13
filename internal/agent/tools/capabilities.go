@@ -13,7 +13,7 @@
 package tools
 
 import (
-	"github.com/hermon/knowledge-one/internal/types"
+	"github.com/theprometheusorg/knowva-one/internal/types"
 )
 
 // KBCapability names the capability flags a knowledge base can expose.

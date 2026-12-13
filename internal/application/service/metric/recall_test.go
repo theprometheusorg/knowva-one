@@ -3,7 +3,7 @@ package metric
 import (
 	"testing"
 
-	"github.com/hermon/knowledge-one/internal/types"
+	"github.com/theprometheusorg/knowva-one/internal/types"
 )
 
 func TestRecallMetric_Compute(t *testing.T) {

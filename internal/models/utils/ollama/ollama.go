@@ -14,7 +14,7 @@ import (
 	"sync"
 	"time"
 
-	"github.com/hermon/knowledge-one/internal/logger"
+	"github.com/theprometheusorg/knowva-one/internal/logger"
 	"github.com/ollama/ollama/api"
 )
 

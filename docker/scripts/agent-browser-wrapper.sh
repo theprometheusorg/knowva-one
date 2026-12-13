@@ -3,10 +3,10 @@
 # a starting browser before navigation; capture it before closing the browser.
 set -u
 
-SID="${KNOWLEDGE_ONE_SESSION_ID:-}"
-BROWSER_ROOT="${KNOWLEDGE_ONE_BROWSER_ROOT:-}"
+SID="${KNOWVA_ONE_SESSION_ID:-}"
+BROWSER_ROOT="${KNOWVA_ONE_BROWSER_ROOT:-}"
 if [ -z "$SID" ] || [ -z "$BROWSER_ROOT" ]; then
-  echo "agent-browser: KNOWLEDGE_ONE_SESSION_ID / KNOWLEDGE_ONE_BROWSER_ROOT not set; refusing to run unisolated" >&2
+  echo "agent-browser: KNOWVA_ONE_SESSION_ID / KNOWVA_ONE_BROWSER_ROOT not set; refusing to run unisolated" >&2
   exit 70
 fi
 AB_REAL="${WK_AB_REAL:-/opt/agent-browser/bin/agent-browser}"

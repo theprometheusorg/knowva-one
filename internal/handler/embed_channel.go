@@ -11,16 +11,16 @@ import (
 	"strconv"
 	"strings"
 
-	"github.com/hermon/knowledge-one/internal/application/service"
-	"github.com/hermon/knowledge-one/internal/embedpolicy"
-	apperrors "github.com/hermon/knowledge-one/internal/errors"
-	"github.com/hermon/knowledge-one/internal/handler/session"
-	"github.com/hermon/knowledge-one/internal/logger"
-	"github.com/hermon/knowledge-one/internal/middleware"
-	"github.com/hermon/knowledge-one/internal/storageurl"
-	"github.com/hermon/knowledge-one/internal/types"
-	"github.com/hermon/knowledge-one/internal/types/interfaces"
-	secutils "github.com/hermon/knowledge-one/internal/utils"
+	"github.com/theprometheusorg/knowva-one/internal/application/service"
+	"github.com/theprometheusorg/knowva-one/internal/embedpolicy"
+	apperrors "github.com/theprometheusorg/knowva-one/internal/errors"
+	"github.com/theprometheusorg/knowva-one/internal/handler/session"
+	"github.com/theprometheusorg/knowva-one/internal/logger"
+	"github.com/theprometheusorg/knowva-one/internal/middleware"
+	"github.com/theprometheusorg/knowva-one/internal/storageurl"
+	"github.com/theprometheusorg/knowva-one/internal/types"
+	"github.com/theprometheusorg/knowva-one/internal/types/interfaces"
+	secutils "github.com/theprometheusorg/knowva-one/internal/utils"
 	"github.com/gin-gonic/gin"
 	"github.com/redis/go-redis/v9"
 )
@@ -922,7 +922,7 @@ func (h *EmbedChannelHandler) ensureEmbedSession(c *gin.Context) error {
 		}
 	}
 	c.Set(types.PrincipalContextKey.String(), principal)
-	// Embed visitors are not Hermon Knowledge One accounts, so every delegated handler must
+	// Embed visitors are not Knowva One accounts, so every delegated handler must
 	// keep returning `resource://` handles: their images stay behind the
 	// channel-scoped /embed/:channel_id/files proxy instead of being handed out
 	// as shareable, credential-free URLs. Pinning it here covers both the

@@ -7,10 +7,10 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/hermon/knowledge-one/cli/internal/cmdutil"
-	"github.com/hermon/knowledge-one/cli/internal/iostreams"
-	"github.com/hermon/knowledge-one/cli/internal/sse"
-	sdk "github.com/hermon/knowledge-one/client"
+	"github.com/theprometheusorg/knowva-one/cli/internal/cmdutil"
+	"github.com/theprometheusorg/knowva-one/cli/internal/iostreams"
+	"github.com/theprometheusorg/knowva-one/cli/internal/sse"
+	sdk "github.com/theprometheusorg/knowva-one/client"
 )
 
 // fakeChatService implements ChatService for unit tests. Tests configure the

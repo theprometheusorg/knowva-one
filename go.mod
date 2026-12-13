@@ -1,4 +1,4 @@
-module github.com/hermon/knowledge-one
+module github.com/theprometheusorg/knowva-one
 
 go 1.26.0
 

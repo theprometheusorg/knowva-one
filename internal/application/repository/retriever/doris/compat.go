@@ -8,7 +8,7 @@ import (
 	"sort"
 	"strings"
 
-	"github.com/hermon/knowledge-one/internal/logger"
+	"github.com/theprometheusorg/knowva-one/internal/logger"
 )
 
 const envDorisCompatMode = "DORIS_COMPAT_MODE"

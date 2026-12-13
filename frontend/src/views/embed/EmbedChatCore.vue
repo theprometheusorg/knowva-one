@@ -242,7 +242,7 @@ function asEmbedAttachments(value: unknown): EmbedAttachment[] | undefined {
   return Array.isArray(value) ? value as EmbedAttachment[] : undefined
 }
 
-const embedWebSearchStorageKey = () => `knowledge-one-embed-web-search:${props.channelId}`
+const embedWebSearchStorageKey = () => `knowva-one-embed-web-search:${props.channelId}`
 
 const readStoredWebSearchEnabled = () => {
   if (typeof localStorage === 'undefined') return false

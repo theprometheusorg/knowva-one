@@ -1,8 +1,8 @@
 {
-  "name": "knowledge-one-intro-video",
+  "name": "knowva-one-intro-video",
   "private": true,
   "type": "module",
-  "description": "Source for the Hermon Knowledge One intro video: an HTML animation rendered frame by frame to MP4.",
+  "description": "Source for the Knowva One intro video: an HTML animation rendered frame by frame to MP4.",
   "scripts": {
     "render": "node render.mjs video",
     "stills": "node render.mjs stills"

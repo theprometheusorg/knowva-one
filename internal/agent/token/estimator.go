@@ -26,7 +26,7 @@ import (
 	"strings"
 	"sync/atomic"
 
-	"github.com/hermon/knowledge-one/internal/models/chat"
+	"github.com/theprometheusorg/knowva-one/internal/models/chat"
 	"github.com/tiktoken-go/tokenizer"
 )
 

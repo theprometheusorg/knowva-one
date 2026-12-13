@@ -3,8 +3,8 @@ package mcpcmd
 import (
 	"github.com/spf13/cobra"
 
-	"github.com/hermon/knowledge-one/cli/internal/cmdutil"
-	mcpserver "github.com/hermon/knowledge-one/cli/internal/mcp"
+	"github.com/theprometheusorg/knowva-one/cli/internal/cmdutil"
+	mcpserver "github.com/theprometheusorg/knowva-one/cli/internal/mcp"
 )
 
 // NewCmdServe builds `kni mcp serve`. Currently stdio-only; HTTP

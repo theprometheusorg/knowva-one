@@ -144,7 +144,7 @@ export default {
       "submitFailed": "Submission failed",
       "submitted": "Submitted",
       "titleDelete": "Confirm before deleting files",
-      "titleDenied": "Hermon Knowledge One wants to access the following directory",
+      "titleDenied": "Knowva One wants to access the following directory",
       "titleFileWrite": "Write a file outside the workspace",
       "titleGeneric": "Needs your confirmation",
       "userRejected": "Rejected by user",
@@ -645,11 +645,11 @@ export default {
       "readPage": "View page",
       "readSandboxFile": "Read sandbox file",
       "readSkill": "Read Skill",
-      "readKnowledgeOneDoc": "Read product doc",
+      "readKnowvaOneDoc": "Read product doc",
       "requestSecureForm": "Request credentials",
       "runOperation": "Run operation",
       "searchKnowledge": "Knowledge Search",
-      "searchKnowledgeOneDocs": "Search product docs",
+      "searchKnowvaOneDocs": "Search product docs",
       "selectTab": "Select tab",
       "send_message": "Send message",
       "shellExec": "Run sandbox command",
@@ -663,7 +663,7 @@ export default {
       "wikiReadSourceDoc": "Deep-read Source Doc",
       "writeSandboxFile": "Write sandbox file"
     },
-    "knowledgeOneDocs": {
+    "knowvaOneDocs": {
       "content": "Content",
       "empty": "No matching documentation",
       "failed": "Could not read the page",

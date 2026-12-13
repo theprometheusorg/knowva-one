@@ -5,7 +5,7 @@ import (
 	"errors"
 	"testing"
 
-	"github.com/hermon/knowledge-one/internal/utils"
+	"github.com/theprometheusorg/knowva-one/internal/utils"
 )
 
 func whitelistOnly(t *testing.T, whitelist, only string) {

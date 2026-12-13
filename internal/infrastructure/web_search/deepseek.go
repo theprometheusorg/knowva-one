@@ -12,11 +12,11 @@ import (
 	"time"
 	"unicode/utf8"
 
-	webfetch "github.com/hermon/knowledge-one/internal/infrastructure/web_fetch"
-	"github.com/hermon/knowledge-one/internal/logger"
-	"github.com/hermon/knowledge-one/internal/types"
-	"github.com/hermon/knowledge-one/internal/types/interfaces"
-	"github.com/hermon/knowledge-one/internal/utils"
+	webfetch "github.com/theprometheusorg/knowva-one/internal/infrastructure/web_fetch"
+	"github.com/theprometheusorg/knowva-one/internal/logger"
+	"github.com/theprometheusorg/knowva-one/internal/types"
+	"github.com/theprometheusorg/knowva-one/internal/types/interfaces"
+	"github.com/theprometheusorg/knowva-one/internal/utils"
 )
 
 const (

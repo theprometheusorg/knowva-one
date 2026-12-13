@@ -6,8 +6,8 @@ import (
 	"sync"
 	"testing"
 
-	apprepo "github.com/hermon/knowledge-one/internal/application/repository"
-	"github.com/hermon/knowledge-one/internal/types"
+	apprepo "github.com/theprometheusorg/knowva-one/internal/application/repository"
+	"github.com/theprometheusorg/knowva-one/internal/types"
 	"github.com/stretchr/testify/require"
 	"gorm.io/gorm"
 )

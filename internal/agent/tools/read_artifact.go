@@ -4,7 +4,7 @@ import (
 	"context"
 	"strings"
 
-	"github.com/hermon/knowledge-one/internal/types"
+	"github.com/theprometheusorg/knowva-one/internal/types"
 )
 
 // ArtifactFileSource authorizes persisted files independently of sandbox paths.

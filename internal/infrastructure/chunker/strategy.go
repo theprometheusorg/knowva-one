@@ -11,7 +11,7 @@ import (
 	"context"
 	"strings"
 
-	"github.com/hermon/knowledge-one/internal/logger"
+	"github.com/theprometheusorg/knowva-one/internal/logger"
 )
 
 // Strategy values for SplitterConfig.Strategy.

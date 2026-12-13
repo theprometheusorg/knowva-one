@@ -6,14 +6,14 @@ import (
 	"strings"
 	"time"
 
-	"github.com/hermon/knowledge-one/internal/models/api"
-	"github.com/hermon/knowledge-one/internal/models/api/arkembeddings"
-	"github.com/hermon/knowledge-one/internal/models/api/dashscopeembeddings"
-	"github.com/hermon/knowledge-one/internal/models/api/googleembeddings"
-	"github.com/hermon/knowledge-one/internal/models/api/openaiembeddings"
-	"github.com/hermon/knowledge-one/internal/models/imageprep"
-	modelruntime "github.com/hermon/knowledge-one/internal/models/runtime"
-	"github.com/hermon/knowledge-one/internal/types"
+	"github.com/theprometheusorg/knowva-one/internal/models/api"
+	"github.com/theprometheusorg/knowva-one/internal/models/api/arkembeddings"
+	"github.com/theprometheusorg/knowva-one/internal/models/api/dashscopeembeddings"
+	"github.com/theprometheusorg/knowva-one/internal/models/api/googleembeddings"
+	"github.com/theprometheusorg/knowva-one/internal/models/api/openaiembeddings"
+	"github.com/theprometheusorg/knowva-one/internal/models/imageprep"
+	modelruntime "github.com/theprometheusorg/knowva-one/internal/models/runtime"
+	"github.com/theprometheusorg/knowva-one/internal/types"
 )
 
 // retryPolicy is the transport-error retry budget; tests shorten it.

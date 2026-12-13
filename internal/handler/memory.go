@@ -7,11 +7,11 @@ import (
 
 	"github.com/gin-gonic/gin"
 
-	"github.com/hermon/knowledge-one/internal/application/service/memory"
-	apperrors "github.com/hermon/knowledge-one/internal/errors"
-	"github.com/hermon/knowledge-one/internal/logger"
-	"github.com/hermon/knowledge-one/internal/types"
-	"github.com/hermon/knowledge-one/internal/types/interfaces"
+	"github.com/theprometheusorg/knowva-one/internal/application/service/memory"
+	apperrors "github.com/theprometheusorg/knowva-one/internal/errors"
+	"github.com/theprometheusorg/knowva-one/internal/logger"
+	"github.com/theprometheusorg/knowva-one/internal/types"
+	"github.com/theprometheusorg/knowva-one/internal/types/interfaces"
 )
 
 // MemoryHandler exposes the caller's own long-term memory.
@@ -415,7 +415,7 @@ func (h *MemoryHandler) Export(c *gin.Context) {
 			break
 		}
 	}
-	c.Header("Content-Disposition", `attachment; filename="knowledge-one-memories.json"`)
+	c.Header("Content-Disposition", `attachment; filename="knowva-one-memories.json"`)
 	c.JSON(http.StatusOK, gin.H{
 		"success": true,
 		"total":   total,

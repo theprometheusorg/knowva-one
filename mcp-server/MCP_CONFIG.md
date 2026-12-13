@@ -1,8 +1,8 @@
-# 使用 uv 运行 Hermon Knowledge One MCP 服务器
+# 使用 uv 运行 Knowva One MCP 服务器
 
 > 更推荐使用`uv`来运行基于python的MCP服务。
 >
-> 也可通过 PyPI 安装：`pip install hermon-knowledge-one-mcp`，或使用 `uvx --from hermon-knowledge-one-mcp knowledge-one-mcp-server`（官方包名 `hermon-knowledge-one-mcp`，由 [hermon/knowledge-one](https://github.com/hermon/knowledge-one) 维护）。
+> 也可通过 PyPI 安装：`pip install knowva-one-mcp`，或使用 `uvx --from knowva-one-mcp knowva-one-mcp-server`（官方包名 `knowva-one-mcp`，由 [theprometheusorg/knowva-one](https://github.com/theprometheusorg/knowva-one) 维护）。
 
 ## 1. 安装 uv
 
@@ -26,17 +26,17 @@ powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | ie
 ```json
 {
   "mcpServers": {
-    "knowledge-one": {
+    "knowva-one": {
       "args": [
         "--directory",
-        "/path/knowledge-one/mcp-server",
+        "/path/knowva-one/mcp-server",
         "run",
         "run_server.py"
       ],
       "command": "uv",
       "env": {
-        "KNOWLEDGE_ONE_API_KEY": "your_api_key_here",
-        "KNOWLEDGE_ONE_BASE_URL": "http://localhost:8080/api/v1"
+        "KNOWVA_ONE_API_KEY": "your_api_key_here",
+        "KNOWVA_ONE_BASE_URL": "http://localhost:8080/api/v1"
       }
     }
   }
@@ -50,17 +50,17 @@ powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | ie
 ```json
 {
   "mcpServers": {
-    "knowledge-one": {
+    "knowva-one": {
       "command": "uv",
       "args": [
         "--directory",
-        "/path/knowledge-one/mcp-server",
+        "/path/knowva-one/mcp-server",
         "run",
         "run_server.py"
       ],
       "env": {
-        "KNOWLEDGE_ONE_API_KEY": "your_api_key_here",
-        "KNOWLEDGE_ONE_BASE_URL": "http://localhost:8080/api/v1"
+        "KNOWVA_ONE_API_KEY": "your_api_key_here",
+        "KNOWVA_ONE_BASE_URL": "http://localhost:8080/api/v1"
       }
     }
   }
@@ -74,17 +74,17 @@ powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | ie
 ```json
 {
   "mcpServers": {
-    "knowledge-one": {
+    "knowva-one": {
       "command": "uv",
       "args": [
         "--directory",
-        "/path/knowledge-one/mcp-server",
+        "/path/knowva-one/mcp-server",
         "run",
         "run_server.py"
       ],
       "env": {
-        "KNOWLEDGE_ONE_API_KEY": "your_api_key_here",
-        "KNOWLEDGE_ONE_BASE_URL": "http://localhost:8080/api/v1"
+        "KNOWVA_ONE_API_KEY": "your_api_key_here",
+        "KNOWVA_ONE_BASE_URL": "http://localhost:8080/api/v1"
       }
     }
   }
@@ -98,17 +98,17 @@ powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | ie
 ```json
 {
   "mcpServers": {
-    "knowledge-one": {
+    "knowva-one": {
       "command": "uv",
       "args": [
         "--directory",
-        "/path/knowledge-one/mcp-server",
+        "/path/knowva-one/mcp-server",
         "run",
         "run_server.py"
       ],
       "env": {
-        "KNOWLEDGE_ONE_API_KEY": "your_api_key_here",
-        "KNOWLEDGE_ONE_BASE_URL": "http://localhost:8080/api/v1"
+        "KNOWVA_ONE_API_KEY": "your_api_key_here",
+        "KNOWVA_ONE_BASE_URL": "http://localhost:8080/api/v1"
       }
     }
   }

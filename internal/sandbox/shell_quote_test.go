@@ -7,9 +7,9 @@ import (
 )
 
 func TestShellQuoteNeutralisesShellMetacharacters(t *testing.T) {
-	quoted := ShellQuote("/opt/knowledge-one/tenant/skills/sk-1/scripts/x$(id).py")
+	quoted := ShellQuote("/opt/knowva-one/tenant/skills/sk-1/scripts/x$(id).py")
 
-	require.Equal(t, `'/opt/knowledge-one/tenant/skills/sk-1/scripts/x$(id).py'`, quoted,
+	require.Equal(t, `'/opt/knowva-one/tenant/skills/sk-1/scripts/x$(id).py'`, quoted,
 		"single quotes are the only form that keeps $ and backticks inert in sh")
 }
 

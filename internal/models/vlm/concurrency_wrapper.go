@@ -3,7 +3,7 @@ package vlm
 import (
 	"context"
 
-	"github.com/hermon/knowledge-one/internal/models/limiter"
+	"github.com/theprometheusorg/knowva-one/internal/models/limiter"
 )
 
 // Multimodal enrichment (image OCR / caption) is a high-volume, slow background

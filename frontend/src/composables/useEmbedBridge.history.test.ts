@@ -25,23 +25,23 @@ function setup(t: TestContext, framed = false) {
   })
   const provideToken = (token: string, channel_id = 'channel', origin = 'https://host.example', source = parent, epoch?: number) => {
     f.window.dispatchEvent(Object.assign(new Event('message'), { source, origin,
-      data: { source: 'knowledge-one-host', type: 'provide_token', token, channel_id, ...(typeof epoch === 'number' ? { epoch } : {}) } }))
+      data: { source: 'knowva-one-host', type: 'provide_token', token, channel_id, ...(typeof epoch === 'number' ? { epoch } : {}) } }))
   }
   const resetIdentity = (channel_id = 'channel', origin = 'https://host.example', source = parent) => {
     f.window.dispatchEvent(Object.assign(new Event('message'), { source, origin,
-      data: { source: 'knowledge-one-host', type: 'reset_identity', channel_id } }))
+      data: { source: 'knowva-one-host', type: 'reset_identity', channel_id } }))
   }
   const setContext = (payload: Record<string, unknown>, origin = 'https://host.example', source = parent) => {
     f.window.dispatchEvent(Object.assign(new Event('message'), { source, origin,
-      data: { source: 'knowledge-one-host', type: 'set_context', payload } }))
+      data: { source: 'knowva-one-host', type: 'set_context', payload } }))
   }
   const openWithQuery = (query: string, origin = 'https://host.example', source = parent) => {
     f.window.dispatchEvent(Object.assign(new Event('message'), { source, origin,
-      data: { source: 'knowledge-one-host', type: 'open_with_query', payload: { query } } }))
+      data: { source: 'knowva-one-host', type: 'open_with_query', payload: { query } } }))
   }
   const cancelPendingQueries = (channel_id = 'channel', origin = 'https://host.example', source = parent) => {
     f.window.dispatchEvent(Object.assign(new Event('message'), { source, origin,
-      data: { source: 'knowledge-one-host', type: 'cancel_pending_queries', channel_id } }))
+      data: { source: 'knowva-one-host', type: 'cancel_pending_queries', channel_id } }))
   }
   const readyCalls: Array<{ id: string; epoch?: number; visitorSwitched?: boolean }> = []
   const unloadingCalls: string[] = []

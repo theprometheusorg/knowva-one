@@ -80,9 +80,9 @@ func TestSQLiteDropUnusedWikiIndexesMigrationRoundTrip(t *testing.T) {
 }
 
 func TestPostgresDropUnusedWikiIndexesMigrationRoundTrip(t *testing.T) {
-	dsn := os.Getenv("KNOWLEDGE_ONE_MIGRATION_TEST_POSTGRES_DSN")
+	dsn := os.Getenv("KNOWVA_ONE_MIGRATION_TEST_POSTGRES_DSN")
 	if dsn == "" {
-		t.Skip("set KNOWLEDGE_ONE_MIGRATION_TEST_POSTGRES_DSN to run PostgreSQL migration tests")
+		t.Skip("set KNOWVA_ONE_MIGRATION_TEST_POSTGRES_DSN to run PostgreSQL migration tests")
 	}
 	root := sqliteRepoRoot(t)
 	chdirAndRestore(t, root)
@@ -160,9 +160,9 @@ func TestPostgresDropUnusedWikiIndexesMigrationRoundTrip(t *testing.T) {
 // Applying 000143 must create idx_wiki_pages_folder before dropping the
 // single-column index so folder lookups remain indexed.
 func TestPostgresDropUnusedWikiIndexesLegacyUpgradeEnsuresCompositeFolderIndex(t *testing.T) {
-	dsn := os.Getenv("KNOWLEDGE_ONE_MIGRATION_TEST_POSTGRES_DSN")
+	dsn := os.Getenv("KNOWVA_ONE_MIGRATION_TEST_POSTGRES_DSN")
 	if dsn == "" {
-		t.Skip("set KNOWLEDGE_ONE_MIGRATION_TEST_POSTGRES_DSN to run PostgreSQL migration tests")
+		t.Skip("set KNOWVA_ONE_MIGRATION_TEST_POSTGRES_DSN to run PostgreSQL migration tests")
 	}
 	root := sqliteRepoRoot(t)
 	db, err := sql.Open("postgres", dsn)

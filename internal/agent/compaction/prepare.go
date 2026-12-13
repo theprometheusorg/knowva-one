@@ -3,8 +3,8 @@ package compaction
 import (
 	"strings"
 
-	agenttoken "github.com/hermon/knowledge-one/internal/agent/token"
-	"github.com/hermon/knowledge-one/internal/models/chat"
+	agenttoken "github.com/theprometheusorg/knowva-one/internal/agent/token"
+	"github.com/theprometheusorg/knowva-one/internal/models/chat"
 )
 
 // The summary is injected as a `user` message rather than a second `system`

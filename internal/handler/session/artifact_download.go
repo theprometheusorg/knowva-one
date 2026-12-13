@@ -8,12 +8,12 @@ import (
 	"strconv"
 	"strings"
 
-	"github.com/hermon/knowledge-one/internal/application/access"
-	"github.com/hermon/knowledge-one/internal/errors"
-	"github.com/hermon/knowledge-one/internal/filetransport"
-	"github.com/hermon/knowledge-one/internal/logger"
-	"github.com/hermon/knowledge-one/internal/types"
-	secutils "github.com/hermon/knowledge-one/internal/utils"
+	"github.com/theprometheusorg/knowva-one/internal/application/access"
+	"github.com/theprometheusorg/knowva-one/internal/errors"
+	"github.com/theprometheusorg/knowva-one/internal/filetransport"
+	"github.com/theprometheusorg/knowva-one/internal/logger"
+	"github.com/theprometheusorg/knowva-one/internal/types"
+	secutils "github.com/theprometheusorg/knowva-one/internal/utils"
 	"github.com/gin-gonic/gin"
 )
 

@@ -5,7 +5,7 @@ import (
 	"regexp"
 	"strings"
 
-	"github.com/hermon/knowledge-one/internal/models/chat"
+	"github.com/theprometheusorg/knowva-one/internal/models/chat"
 )
 
 // maxSessionTitleRunes keeps model output compact enough for the sidebar.

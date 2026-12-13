@@ -8,9 +8,9 @@ import (
 	"maps"
 	"sync"
 
-	"github.com/hermon/knowledge-one/internal/agent/collaboration"
-	agenttools "github.com/hermon/knowledge-one/internal/agent/tools"
-	"github.com/hermon/knowledge-one/internal/types"
+	"github.com/theprometheusorg/knowva-one/internal/agent/collaboration"
+	agenttools "github.com/theprometheusorg/knowva-one/internal/agent/tools"
+	"github.com/theprometheusorg/knowva-one/internal/types"
 )
 
 // RunSnapshotVersion is the format version written into RunSnapshot.

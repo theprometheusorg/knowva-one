@@ -3,7 +3,7 @@ package chat
 import (
 	"testing"
 
-	"github.com/hermon/knowledge-one/internal/models/api"
+	"github.com/theprometheusorg/knowva-one/internal/models/api"
 )
 
 // The agent composes multimodal turns as MultiContent parts — the shape every

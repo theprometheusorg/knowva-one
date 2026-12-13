@@ -6,7 +6,7 @@ import (
 	"strings"
 	"testing"
 
-	sdk "github.com/hermon/knowledge-one/client"
+	sdk "github.com/theprometheusorg/knowva-one/client"
 )
 
 type fakeKBLister struct {

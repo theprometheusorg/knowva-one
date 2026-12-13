@@ -235,8 +235,8 @@ function stop() {
 // expired and the durable history is the only remaining source.
 async function follow(run: number): Promise<boolean> {
   const url = `${getApiBaseUrl()}${configSkillTranscriptUrl(props.configId, props.skillId)}`
-  const token = localStorage.getItem('knowledge_one_token')
-  const tenantId = localStorage.getItem('knowledge_one_selected_tenant_id')
+  const token = localStorage.getItem('knowva_one_token')
+  const tenantId = localStorage.getItem('knowva_one_selected_tenant_id')
   const ac = new AbortController()
   controller = ac
   if (run !== openRun) {

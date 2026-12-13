@@ -6,8 +6,8 @@ import (
 	"strings"
 	"time"
 
-	"github.com/hermon/knowledge-one/internal/sandbox"
-	"github.com/hermon/knowledge-one/internal/types"
+	"github.com/theprometheusorg/knowva-one/internal/sandbox"
+	"github.com/theprometheusorg/knowva-one/internal/types"
 )
 
 // sessionSandboxPinReader is the pin lookup used to choose the manager that

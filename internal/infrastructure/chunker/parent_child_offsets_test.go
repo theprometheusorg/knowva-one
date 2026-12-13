@@ -5,8 +5,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/hermon/knowledge-one/internal/sourceloc"
-	"github.com/hermon/knowledge-one/internal/types"
+	"github.com/theprometheusorg/knowva-one/internal/sourceloc"
+	"github.com/theprometheusorg/knowva-one/internal/types"
 )
 
 func TestParentChildTableSourceOffsets(t *testing.T) {

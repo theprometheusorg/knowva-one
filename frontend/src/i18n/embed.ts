@@ -13,7 +13,7 @@ export const SUPPORTED_LOCALES = [
 
 export type EmbedLocale = (typeof SUPPORTED_LOCALES)[number]
 
-export const EMBED_LOCALE_STORAGE_KEY = 'knowledge-one-embed-locale'
+export const EMBED_LOCALE_STORAGE_KEY = 'knowva-one-embed-locale'
 
 type EmbedLocaleModule = { default: Record<string, unknown> }
 
@@ -182,7 +182,7 @@ export function syncEmbedLocaleFromUrl(localeRef: LocaleRef): boolean {
   const fromUrl = readEmbedLocaleFromUrl()
   if (!fromUrl) return false
   void applyEmbedLocale(fromUrl, localeRef).catch((err) => {
-    console.warn('[Hermon Knowledge One] Failed to apply URL embed locale:', err)
+    console.warn('[Knowva One] Failed to apply URL embed locale:', err)
   })
   return true
 }

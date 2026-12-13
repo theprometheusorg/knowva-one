@@ -6,8 +6,8 @@ import (
 	"strings"
 	"time"
 
-	"github.com/hermon/knowledge-one/internal/errors"
-	"github.com/hermon/knowledge-one/internal/utils"
+	"github.com/theprometheusorg/knowva-one/internal/errors"
+	"github.com/theprometheusorg/knowva-one/internal/utils"
 	"gorm.io/gorm"
 )
 

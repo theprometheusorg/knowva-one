@@ -21,14 +21,14 @@ func TestParseGeneratedQuestionsJSON(t *testing.T) {
 		},
 		{
 			name: "pretty printed array", count: 3,
-			content: "[\n  \"What is Hermon Knowledge One?\",\n  \"How are chunks indexed?\"\n]",
-			want:    []string{"What is Hermon Knowledge One?", "How are chunks indexed?"},
+			content: "[\n  \"What is Knowva One?\",\n  \"How are chunks indexed?\"\n]",
+			want:    []string{"What is Knowva One?", "How are chunks indexed?"},
 		},
 		{
 			name: "fenced JSON after reasoning", count: 3,
 			content: "<think>Decide what to ask.</think>\n```json\n" +
-				`{"questions":["What is Hermon Knowledge One?"]}` + "\n```",
-			want: []string{"What is Hermon Knowledge One?"},
+				`{"questions":["What is Knowva One?"]}` + "\n```",
+			want: []string{"What is Knowva One?"},
 		},
 		{
 			name: "unlabelled fence", count: 1,
@@ -42,9 +42,9 @@ func TestParseGeneratedQuestionsJSON(t *testing.T) {
 		},
 		{
 			name: "skip nonstring items", count: 2,
-			content: `{"questions":[{"type":"object"},null,42,true,"What is Hermon Knowledge One?",` +
+			content: `{"questions":[{"type":"object"},null,42,true,"What is Knowva One?",` +
 				`["Nested question?"],"How are chunks indexed?"]}`,
-			want: []string{"What is Hermon Knowledge One?", "How are chunks indexed?"},
+			want: []string{"What is Knowva One?", "How are chunks indexed?"},
 		},
 		{
 			name: "JSON escapes stay in one question", count: 3,
@@ -54,8 +54,8 @@ func TestParseGeneratedQuestionsJSON(t *testing.T) {
 		{name: "schema object", count: 3, content: `{"type":"object"}`, want: []string{}},
 		{name: "wrong envelope field type", count: 3, content: `{"questions":{"type":"array"}}`, want: []string{}},
 		{name: "empty envelope", count: 3, content: `{"questions":[]}`, want: []string{}},
-		{name: "truncated JSON", count: 3, content: "{\n\"questions\": [\"What is Hermon Knowledge One?\"", want: []string{}},
-		{name: "trailing garbage", count: 3, content: `{"questions":["What is Hermon Knowledge One?"]} garbage`, want: []string{}},
+		{name: "truncated JSON", count: 3, content: "{\n\"questions\": [\"What is Knowva One?\"", want: []string{}},
+		{name: "trailing garbage", count: 3, content: `{"questions":["What is Knowva One?"]} garbage`, want: []string{}},
 		{
 			name: "plain bracket prefix", count: 3,
 			content: "[RAG] How are chunks indexed?\n{name} is used for which setting?",

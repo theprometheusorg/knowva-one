@@ -12,9 +12,9 @@ import (
 	"sync"
 	"unicode/utf8"
 
-	"github.com/hermon/knowledge-one/internal/agent/approval"
-	"github.com/hermon/knowledge-one/internal/agent/policy"
-	"github.com/hermon/knowledge-one/internal/types"
+	"github.com/theprometheusorg/knowva-one/internal/agent/approval"
+	"github.com/theprometheusorg/knowva-one/internal/agent/policy"
+	"github.com/theprometheusorg/knowva-one/internal/types"
 )
 
 const mcpDiscoveryDescription = "" +

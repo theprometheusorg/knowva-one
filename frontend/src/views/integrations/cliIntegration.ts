@@ -12,5 +12,5 @@ export function buildCLIConnectCommand(apiBaseUrl: string, origin: string): stri
   }
   // POSIX shell quoting prevents URL characters from becoming shell syntax.
   const quotedHost = `'${host.replace(/'/g, `'"'"'`)}'`
-  return `kni profile add knowledge-one --host ${quotedHost} --use &&\nkni auth login`
+  return `kni profile add knowva-one --host ${quotedHost} --use &&\nkni auth login`
 }

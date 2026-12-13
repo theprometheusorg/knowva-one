@@ -7,8 +7,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/hermon/knowledge-one/internal/models/limiter"
-	"github.com/hermon/knowledge-one/internal/types"
+	"github.com/theprometheusorg/knowva-one/internal/models/limiter"
+	"github.com/theprometheusorg/knowva-one/internal/types"
 	"github.com/panjf2000/ants/v2"
 )
 

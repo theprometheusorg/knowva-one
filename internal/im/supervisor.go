@@ -4,7 +4,7 @@ import (
 	"context"
 	"time"
 
-	"github.com/hermon/knowledge-one/internal/logger"
+	"github.com/theprometheusorg/knowva-one/internal/logger"
 )
 
 // defaultRecycleInterval is how often a supervised long connection is proactively

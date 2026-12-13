@@ -7,12 +7,12 @@ import (
 	"strings"
 	"time"
 
-	"github.com/hermon/knowledge-one/internal/config"
-	infra_web_search "github.com/hermon/knowledge-one/internal/infrastructure/web_search"
-	"github.com/hermon/knowledge-one/internal/logger"
-	"github.com/hermon/knowledge-one/internal/searchutil"
-	"github.com/hermon/knowledge-one/internal/types"
-	"github.com/hermon/knowledge-one/internal/types/interfaces"
+	"github.com/theprometheusorg/knowva-one/internal/config"
+	infra_web_search "github.com/theprometheusorg/knowva-one/internal/infrastructure/web_search"
+	"github.com/theprometheusorg/knowva-one/internal/logger"
+	"github.com/theprometheusorg/knowva-one/internal/searchutil"
+	"github.com/theprometheusorg/knowva-one/internal/types"
+	"github.com/theprometheusorg/knowva-one/internal/types/interfaces"
 )
 
 // WebSearchService provides web search functionality.

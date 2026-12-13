@@ -3,10 +3,10 @@ package router
 import (
 	"net/http"
 
-	"github.com/hermon/knowledge-one/internal/handler"
-	"github.com/hermon/knowledge-one/internal/mcpserver"
-	"github.com/hermon/knowledge-one/internal/middleware"
-	"github.com/hermon/knowledge-one/internal/types/interfaces"
+	"github.com/theprometheusorg/knowva-one/internal/handler"
+	"github.com/theprometheusorg/knowva-one/internal/mcpserver"
+	"github.com/theprometheusorg/knowva-one/internal/middleware"
+	"github.com/theprometheusorg/knowva-one/internal/types/interfaces"
 	"github.com/gin-gonic/gin"
 )
 

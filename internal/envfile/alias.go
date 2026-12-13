@@ -6,7 +6,7 @@
 // silently fell back to a default because `WEKNORA_...` stopped being read would
 // have no error to notice, only misplaced data later.
 //
-// So the canonical prefix is `KNOWLEDGE_ONE_`, every historical `WEKNORA_` name
+// So the canonical prefix is `KNOWVA_ONE_`, every historical `WEKNORA_` name
 // keeps working, and the mapping is applied once at process start, before
 // anything reads configuration.
 package envfile
@@ -19,12 +19,12 @@ import (
 
 const (
 	// CanonicalPrefix is the supported spelling for new deployments.
-	CanonicalPrefix = "KNOWLEDGE_ONE_"
+	CanonicalPrefix = "KNOWVA_ONE_"
 	// LegacyPrefix is the historical spelling, accepted for compatibility.
 	LegacyPrefix = "WEKNORA_"
 )
 
-// ApplyPrefixAliases copies every canonical `KNOWLEDGE_ONE_*` variable onto its
+// ApplyPrefixAliases copies every canonical `KNOWVA_ONE_*` variable onto its
 // legacy `WEKNORA_*` equivalent and returns the canonical names it aliased.
 //
 // Precedence is canonical-wins. If both spellings are present and disagree, the
@@ -36,14 +36,16 @@ const (
 // The function is idempotent: running it twice produces the same environment.
 func ApplyPrefixAliases() []string {
 	// Older installations may only supply the legacy spelling.
-	for _, entry := range os.Environ() {
-		name, value, ok := strings.Cut(entry, "=")
-		if !ok || !strings.HasPrefix(name, LegacyPrefix) || name == LegacyPrefix {
-			continue
-		}
-		key := CanonicalPrefix + strings.TrimPrefix(name, LegacyPrefix)
-		if _, exists := os.LookupEnv(key); !exists {
-			_ = os.Setenv(key, value)
+	for _, prefix := range []string{"KNOWLEDGE_ONE_", LegacyPrefix} {
+		for _, entry := range os.Environ() {
+			name, value, ok := strings.Cut(entry, "=")
+			if !ok || !strings.HasPrefix(name, prefix) || name == prefix {
+				continue
+			}
+			key := CanonicalPrefix + strings.TrimPrefix(name, prefix)
+			if _, exists := os.LookupEnv(key); !exists {
+				_ = os.Setenv(key, value)
+			}
 		}
 	}
 	aliased := make([]string, 0, 8)
@@ -54,7 +56,7 @@ func ApplyPrefixAliases() []string {
 		}
 		legacy := LegacyPrefix + strings.TrimPrefix(name, CanonicalPrefix)
 		if legacy == LegacyPrefix {
-			continue // a bare "KNOWLEDGE_ONE_" is not a variable name
+			continue // a bare "KNOWVA_ONE_" is not a variable name
 		}
 		if err := os.Setenv(legacy, value); err == nil {
 			aliased = append(aliased, name)

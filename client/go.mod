@@ -1,3 +1,3 @@
-module github.com/hermon/knowledge-one/client
+module github.com/theprometheusorg/knowva-one/client
 
 go 1.24.2

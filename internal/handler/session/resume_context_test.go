@@ -7,12 +7,12 @@ import (
 	"testing"
 	"time"
 
-	"github.com/hermon/knowledge-one/internal/agent"
-	"github.com/hermon/knowledge-one/internal/agent/hitl"
-	"github.com/hermon/knowledge-one/internal/application/service"
-	"github.com/hermon/knowledge-one/internal/stream"
-	"github.com/hermon/knowledge-one/internal/types"
-	"github.com/hermon/knowledge-one/internal/types/interfaces"
+	"github.com/theprometheusorg/knowva-one/internal/agent"
+	"github.com/theprometheusorg/knowva-one/internal/agent/hitl"
+	"github.com/theprometheusorg/knowva-one/internal/application/service"
+	"github.com/theprometheusorg/knowva-one/internal/stream"
+	"github.com/theprometheusorg/knowva-one/internal/types"
+	"github.com/theprometheusorg/knowva-one/internal/types/interfaces"
 	"github.com/stretchr/testify/require"
 )
 
@@ -43,7 +43,7 @@ func (s *resumeKBShareService) CheckTenantKBPermission(
 
 func TestBuildResumeRequestRevalidatesSharedKBBuiltin(t *testing.T) {
 	require.NoError(t, types.LoadBuiltinAgentsConfig(filepath.Join("..", "..", "..", "config")))
-	for _, agentID := range []string{types.BuiltinKnowledgeOneAssistantID, types.BuiltinWikiFixerID} {
+	for _, agentID := range []string{types.BuiltinKnowvaOneAssistantID, types.BuiltinWikiFixerID} {
 		for _, allowed := range []bool{true, false} {
 			name := agentID + "/editor"
 			if !allowed {

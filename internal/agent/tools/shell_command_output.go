@@ -7,7 +7,7 @@ import (
 	"time"
 	"unicode/utf8"
 
-	"github.com/hermon/knowledge-one/internal/event"
+	"github.com/theprometheusorg/knowva-one/internal/event"
 	"github.com/google/uuid"
 )
 

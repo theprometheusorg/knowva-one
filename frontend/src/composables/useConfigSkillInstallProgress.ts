@@ -84,8 +84,8 @@ export function useConfigSkillInstallProgress(options?: {
     const isCurrent = () => abortByKey.get(key) === controller
     const stopCurrent = () => { if (isCurrent()) stop(key) }
 
-    const token = localStorage.getItem('knowledge_one_token')
-    const tenantId = localStorage.getItem('knowledge_one_selected_tenant_id')
+    const token = localStorage.getItem('knowva_one_token')
+    const tenantId = localStorage.getItem('knowva_one_selected_tenant_id')
     const url = `${getApiBaseUrl()}${configSkillInstallEventsUrl(configId, skillId)}`
 
     void fetchEventSource(url, {

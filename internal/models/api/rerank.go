@@ -8,7 +8,7 @@ import "context"
 // validation and fail at call time.
 type RerankAPI string
 
-// The rerank protocols Hermon Knowledge One speaks.
+// The rerank protocols Knowva One speaks.
 const (
 	// RerankCohere is the de-facto standard shape — POST {base}/rerank with
 	// {model, query, documents} and a results array of {index,

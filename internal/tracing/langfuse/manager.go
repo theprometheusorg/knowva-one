@@ -5,7 +5,7 @@ import (
 	"sync"
 	"sync/atomic"
 
-	"github.com/hermon/knowledge-one/internal/logger"
+	"github.com/theprometheusorg/knowva-one/internal/logger"
 	"go.opentelemetry.io/otel/attribute"
 	"go.opentelemetry.io/otel/propagation"
 	"go.opentelemetry.io/otel/sdk/resource"
@@ -54,7 +54,7 @@ func Init(cfg Config) (*Manager, error) {
 	m := &Manager{cfg: cfg}
 	if cfg.Enabled {
 		resAttrs := []attribute.KeyValue{
-			attribute.String("service.name", "knowledge-one"),
+			attribute.String("service.name", "knowva-one"),
 			attribute.String(attrLangfusePubKey, cfg.PublicKey),
 		}
 		if cfg.Environment != "" {

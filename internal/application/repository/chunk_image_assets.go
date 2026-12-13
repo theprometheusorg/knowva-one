@@ -4,8 +4,8 @@ import (
 	"context"
 	"strings"
 
-	"github.com/hermon/knowledge-one/internal/database/dialect"
-	"github.com/hermon/knowledge-one/internal/types"
+	"github.com/theprometheusorg/knowva-one/internal/database/dialect"
+	"github.com/theprometheusorg/knowva-one/internal/types"
 )
 
 // ListImageAssets returns one page of a knowledge base's images from

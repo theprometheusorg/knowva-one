@@ -9,10 +9,10 @@ import (
 	"strings"
 	"time"
 
-	"github.com/hermon/knowledge-one/internal/logger"
-	"github.com/hermon/knowledge-one/internal/types"
-	"github.com/hermon/knowledge-one/internal/types/interfaces"
-	"github.com/hermon/knowledge-one/internal/utils"
+	"github.com/theprometheusorg/knowva-one/internal/logger"
+	"github.com/theprometheusorg/knowva-one/internal/types"
+	"github.com/theprometheusorg/knowva-one/internal/types/interfaces"
+	"github.com/theprometheusorg/knowva-one/internal/utils"
 )
 
 // defaultSearxngTimeout is sized slightly above the SearXNG image's default
@@ -117,7 +117,7 @@ func (p *SearxngProvider) Search(
 		return nil, fmt.Errorf("failed to create request: %w", err)
 	}
 	req.Header.Set("Accept", "application/json")
-	req.Header.Set("User-Agent", "knowledge-one/1.0")
+	req.Header.Set("User-Agent", "knowva-one/1.0")
 
 	resp, err := p.client.Do(req)
 	if err != nil {

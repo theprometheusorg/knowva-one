@@ -7,7 +7,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/hermon/knowledge-one/internal/utils"
+	"github.com/theprometheusorg/knowva-one/internal/utils"
 )
 
 // ValidateProxyURL delegates to utils.ValidateURLForSSRF (only http/https pass that check).

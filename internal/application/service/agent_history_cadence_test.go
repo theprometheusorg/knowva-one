@@ -8,11 +8,11 @@ import (
 	"testing"
 	"time"
 
-	"github.com/hermon/knowledge-one/internal/agent"
-	"github.com/hermon/knowledge-one/internal/agent/compaction"
-	agenttoken "github.com/hermon/knowledge-one/internal/agent/token"
-	"github.com/hermon/knowledge-one/internal/models/chat"
-	"github.com/hermon/knowledge-one/internal/types"
+	"github.com/theprometheusorg/knowva-one/internal/agent"
+	"github.com/theprometheusorg/knowva-one/internal/agent/compaction"
+	agenttoken "github.com/theprometheusorg/knowva-one/internal/agent/token"
+	"github.com/theprometheusorg/knowva-one/internal/models/chat"
+	"github.com/theprometheusorg/knowva-one/internal/types"
 	"github.com/stretchr/testify/require"
 )
 

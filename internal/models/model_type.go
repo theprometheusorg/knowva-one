@@ -3,7 +3,7 @@ package models
 import (
 	"strings"
 
-	"github.com/hermon/knowledge-one/internal/types"
+	"github.com/theprometheusorg/knowva-one/internal/types"
 )
 
 var frontendTypes = map[string]types.ModelType{

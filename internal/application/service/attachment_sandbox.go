@@ -8,9 +8,9 @@ import (
 	"strings"
 	"sync"
 
-	"github.com/hermon/knowledge-one/internal/application/attachment"
-	"github.com/hermon/knowledge-one/internal/sandbox"
-	"github.com/hermon/knowledge-one/internal/types"
+	"github.com/theprometheusorg/knowva-one/internal/application/attachment"
+	"github.com/theprometheusorg/knowva-one/internal/sandbox"
+	"github.com/theprometheusorg/knowva-one/internal/types"
 )
 
 const attachmentAssetsSuffix = ".assets"

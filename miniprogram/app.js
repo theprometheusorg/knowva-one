@@ -1,8 +1,8 @@
 App({
   onLaunch() {
-    const settings = wx.getStorageSync("knowledge_one_settings");
+    const settings = wx.getStorageSync("knowva_one_settings");
     if (!settings) {
-      wx.setStorageSync("knowledge_one_settings", {
+      wx.setStorageSync("knowva_one_settings", {
         baseUrl: "http://localhost:8080",
         apiKey: "",
         selectedKnowledgeBaseId: "",

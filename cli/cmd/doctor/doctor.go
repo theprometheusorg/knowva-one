@@ -29,13 +29,13 @@ import (
 
 	"github.com/spf13/cobra"
 
-	"github.com/hermon/knowledge-one/cli/internal/build"
-	"github.com/hermon/knowledge-one/cli/internal/cmdutil"
-	"github.com/hermon/knowledge-one/cli/internal/compat"
-	"github.com/hermon/knowledge-one/cli/internal/config"
-	"github.com/hermon/knowledge-one/cli/internal/iostreams"
-	"github.com/hermon/knowledge-one/cli/internal/secrets"
-	sdk "github.com/hermon/knowledge-one/client"
+	"github.com/theprometheusorg/knowva-one/cli/internal/build"
+	"github.com/theprometheusorg/knowva-one/cli/internal/cmdutil"
+	"github.com/theprometheusorg/knowva-one/cli/internal/compat"
+	"github.com/theprometheusorg/knowva-one/cli/internal/config"
+	"github.com/theprometheusorg/knowva-one/cli/internal/iostreams"
+	"github.com/theprometheusorg/knowva-one/cli/internal/secrets"
+	sdk "github.com/theprometheusorg/knowva-one/client"
 )
 
 // doctorFields enumerates the fields surfaced for `--format json` discovery on
@@ -405,12 +405,12 @@ func buildServices(f *cmdutil.Factory) (Services, error) {
 // mirror the client builder (buildClientFromEnv) so doctor probes the host the
 // real commands actually connect to; tier 1 is a doctor-local test/dev knob:
 //
-//  1. KNOWLEDGE_ONE_BASE_URL — doctor-only probe override (used by tests); NOT read
+//  1. KNOWVA_ONE_BASE_URL — doctor-only probe override (used by tests); NOT read
 //     by the client builder, so setting it points doctor at a host no real
 //     command uses. Kept for test/dev harnesses; leave unset in normal use.
-//  2. KNOWLEDGE_ONE_HOST — when stateless env credentials (KNOWLEDGE_ONE_TOKEN /
-//     KNOWLEDGE_ONE_API_KEY) are in effect, i.e. the headless agent path. Without
-//     this, `KNOWLEDGE_ONE_API_KEY=… KNOWLEDGE_ONE_HOST=… kni doctor` falsely reported
+//  2. KNOWVA_ONE_HOST — when stateless env credentials (KNOWVA_ONE_TOKEN /
+//     KNOWVA_ONE_API_KEY) are in effect, i.e. the headless agent path. Without
+//     this, `KNOWVA_ONE_API_KEY=… KNOWVA_ONE_HOST=… kni doctor` falsely reported
 //     "no host configured" and exited 1 while every other command worked.
 //  3. active profile host — the configured default.
 func resolveDoctorHost(cfg *config.Config) string {
@@ -418,15 +418,15 @@ func resolveDoctorHost(cfg *config.Config) string {
 	if ctx, ok := cfg.Profiles[cfg.CurrentProfile]; ok {
 		host = ctx.Host
 	}
-	// Env credentials authenticate via KNOWLEDGE_ONE_HOST, bypassing the profile.
+	// Env credentials authenticate via KNOWVA_ONE_HOST, bypassing the profile.
 	// Honor it only when such creds are actually set, matching the client
-	// builder (a bare KNOWLEDGE_ONE_HOST without creds is ignored there too).
+	// builder (a bare KNOWVA_ONE_HOST without creds is ignored there too).
 	if envActive, _ := cmdutil.EnvCredential(); envActive {
-		if v := strings.TrimSpace(os.Getenv("KNOWLEDGE_ONE_HOST")); v != "" {
+		if v := strings.TrimSpace(os.Getenv("KNOWVA_ONE_HOST")); v != "" {
 			host = v
 		}
 	}
-	if v := os.Getenv("KNOWLEDGE_ONE_BASE_URL"); v != "" {
+	if v := os.Getenv("KNOWVA_ONE_BASE_URL"); v != "" {
 		host = v
 	}
 	return host

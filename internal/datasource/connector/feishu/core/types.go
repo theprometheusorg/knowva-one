@@ -1,6 +1,6 @@
-// Package feishu implements the Feishu (飞书/Lark) data source connector for Hermon Knowledge One.
+// Package feishu implements the Feishu (飞书/Lark) data source connector for Knowva One.
 //
-// It syncs documents from Feishu Wiki spaces and cloud documents into Hermon Knowledge One knowledge bases.
+// It syncs documents from Feishu Wiki spaces and cloud documents into Knowva One knowledge bases.
 //
 // Feishu API docs:
 //   - Wiki spaces:      https://open.feishu.cn/document/server-docs/docs/wiki-v2/space/list

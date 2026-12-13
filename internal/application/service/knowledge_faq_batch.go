@@ -5,8 +5,8 @@ import (
 	"fmt"
 	"sort"
 
-	apperrors "github.com/hermon/knowledge-one/internal/errors"
-	"github.com/hermon/knowledge-one/internal/types"
+	apperrors "github.com/theprometheusorg/knowva-one/internal/errors"
+	"github.com/theprometheusorg/knowva-one/internal/types"
 )
 
 func sortedFAQIDs[V any](values map[int64]V) []int64 {

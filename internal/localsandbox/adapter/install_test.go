@@ -6,8 +6,8 @@ import (
 	"path/filepath"
 	"testing"
 
-	"github.com/hermon/knowledge-one/internal/localsandbox"
-	"github.com/hermon/knowledge-one/internal/sandbox"
+	"github.com/theprometheusorg/knowva-one/internal/localsandbox"
+	"github.com/theprometheusorg/knowva-one/internal/sandbox"
 	"github.com/stretchr/testify/require"
 )
 
@@ -58,10 +58,10 @@ func TestInstallManagerRunsInBoundVersionDir(t *testing.T) {
 	require.Equal(t, "ok", res.Stdout)
 	require.Equal(t, dir, runner.policy.Cwd)
 	require.Empty(t, runner.req.WorkDir, "/workspace means the version dir on host")
-	require.Equal(t, filepath.Join(dir, ".knowledge-one", "cache", "uv"), runner.req.Env["UV_CACHE_DIR"])
-	require.Equal(t, filepath.Join(dir, ".knowledge-one", "cache", "pip"), runner.req.Env["PIP_CACHE_DIR"])
-	require.Equal(t, filepath.Join(dir, ".knowledge-one", "cache", "npm"), runner.req.Env["npm_config_cache"])
-	require.Equal(t, dir, runner.req.Env["KNOWLEDGE_ONE_SKILL_DIR"])
+	require.Equal(t, filepath.Join(dir, ".knowva-one", "cache", "uv"), runner.req.Env["UV_CACHE_DIR"])
+	require.Equal(t, filepath.Join(dir, ".knowva-one", "cache", "pip"), runner.req.Env["PIP_CACHE_DIR"])
+	require.Equal(t, filepath.Join(dir, ".knowva-one", "cache", "npm"), runner.req.Env["npm_config_cache"])
+	require.Equal(t, dir, runner.req.Env["KNOWVA_ONE_SKILL_DIR"])
 	require.Equal(t, "1", runner.req.Env["X"])
 
 	release()

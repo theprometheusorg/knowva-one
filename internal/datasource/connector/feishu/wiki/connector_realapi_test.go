@@ -25,9 +25,9 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/hermon/knowledge-one/internal/datasource/connector/feishu/core"
-	"github.com/hermon/knowledge-one/internal/types"
-	"github.com/hermon/knowledge-one/internal/utils"
+	"github.com/theprometheusorg/knowva-one/internal/datasource/connector/feishu/core"
+	"github.com/theprometheusorg/knowva-one/internal/types"
+	"github.com/theprometheusorg/knowva-one/internal/utils"
 )
 
 // collectHandler records everything a real FetchStream emits so the test can

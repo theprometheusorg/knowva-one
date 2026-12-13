@@ -144,7 +144,7 @@ export default {
       "submitFailed": "提交失败",
       "submitted": "已提交",
       "titleDelete": "删除文件前需要你确认",
-      "titleDenied": "Hermon Knowledge One 想要访问以下目录",
+      "titleDenied": "Knowva One 想要访问以下目录",
       "titleFileWrite": "写入工作区外的文件",
       "titleGeneric": "需要你确认",
       "userRejected": "用户拒绝",
@@ -645,11 +645,11 @@ export default {
       "readPage": "查看当前页面",
       "readSandboxFile": "读取沙箱文件",
       "readSkill": "读取技能",
-      "readKnowledgeOneDoc": "阅读产品文档",
+      "readKnowvaOneDoc": "阅读产品文档",
       "requestSecureForm": "请求登录凭据",
       "runOperation": "执行操作",
       "searchKnowledge": "知识库检索",
-      "searchKnowledgeOneDocs": "搜索产品文档",
+      "searchKnowvaOneDocs": "搜索产品文档",
       "selectTab": "切换标签",
       "send_message": "发送消息",
       "shellExec": "执行沙箱命令",
@@ -663,7 +663,7 @@ export default {
       "wikiReadSourceDoc": "精读源文档",
       "writeSandboxFile": "写入沙箱文件"
     },
-    "knowledgeOneDocs": {
+    "knowvaOneDocs": {
       "content": "正文",
       "empty": "没有匹配的文档",
       "failed": "读取失败",

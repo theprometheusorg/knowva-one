@@ -6,10 +6,10 @@ import (
 	"sync"
 	"testing"
 
-	chatpipeline "github.com/hermon/knowledge-one/internal/application/service/chat_pipeline"
-	apperrors "github.com/hermon/knowledge-one/internal/errors"
-	"github.com/hermon/knowledge-one/internal/types"
-	"github.com/hermon/knowledge-one/internal/types/interfaces"
+	chatpipeline "github.com/theprometheusorg/knowva-one/internal/application/service/chat_pipeline"
+	apperrors "github.com/theprometheusorg/knowva-one/internal/errors"
+	"github.com/theprometheusorg/knowva-one/internal/types"
+	"github.com/theprometheusorg/knowva-one/internal/types/interfaces"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 )

@@ -10,8 +10,8 @@ import (
 
 	"github.com/gin-gonic/gin"
 
-	"github.com/hermon/knowledge-one/internal/logger"
-	"github.com/hermon/knowledge-one/internal/utils"
+	"github.com/theprometheusorg/knowva-one/internal/logger"
+	"github.com/theprometheusorg/knowva-one/internal/utils"
 )
 
 // SilenceGinRouteSpam mutes Gin's per-route "[GIN-debug] METHOD path -->
@@ -161,7 +161,7 @@ func LogStartupEnv(ctx context.Context) {
 			"[startup-env] REDIS_TLS_INSECURE_SKIP_VERIFY=true — Redis TLS certificate verification is DISABLED; do not use in production")
 	}
 	jwtSecret := strings.TrimSpace(os.Getenv("JWT_SECRET"))
-	if jwtSecret == "" || jwtSecret == "knowledge-one-jwt-secret" || jwtSecret == "CHANGE-ME-jwt-secret" {
+	if jwtSecret == "" || jwtSecret == "knowva-one-jwt-secret" || jwtSecret == "CHANGE-ME-jwt-secret" {
 		logger.Warn(ctx,
 			"[startup-env] JWT_SECRET is unset or using a placeholder; each process generates "+
 				"a random key — set a shared JWT_SECRET across replicas to avoid session invalidation")

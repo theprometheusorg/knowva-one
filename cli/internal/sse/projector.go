@@ -6,8 +6,8 @@ import (
 	"io"
 	"strings"
 
-	"github.com/hermon/knowledge-one/cli/internal/format"
-	sdk "github.com/hermon/knowledge-one/client"
+	"github.com/theprometheusorg/knowva-one/cli/internal/format"
+	sdk "github.com/theprometheusorg/knowva-one/client"
 )
 
 // ProjectedEvent is the bounded event representation shared by

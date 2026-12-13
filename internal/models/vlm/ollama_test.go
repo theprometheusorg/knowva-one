@@ -8,7 +8,7 @@ import (
 	"net/http/httptest"
 	"testing"
 
-	"github.com/hermon/knowledge-one/internal/models/utils/ollama"
+	"github.com/theprometheusorg/knowva-one/internal/models/utils/ollama"
 	"github.com/stretchr/testify/require"
 )
 

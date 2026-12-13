@@ -1,4 +1,4 @@
-// Package client provides the implementation for interacting with the Hermon Knowledge One API
+// Package client provides the implementation for interacting with the Knowva One API
 // The Agent related interfaces are used to manage agent-based question-answering
 package client
 

@@ -15,7 +15,7 @@ import {
   stripIncompleteCitationTag,
   type CitationKnowledgeRef,
 } from './citationMarkdown.ts'
-import { renderKnowledgeOneEntityLinks, type KnowledgeOneEntityLinkLabels } from './knowledgeOneEntityLinks.ts'
+import { renderKnowvaOneEntityLinks, type KnowvaOneEntityLinkLabels } from './knowvaOneEntityLinks.ts'
 
 const STREAMING_IMAGE_PLACEHOLDER =
   '<span class="streaming-image-loading"><span class="streaming-image-loading__skeleton"></span></span>'
@@ -46,8 +46,8 @@ export type RenderChatMarkdownOptions = {
   cachedMermaidSvgHtml?: CachedMermaidSvgHtml
   injectCachedMermaidSvg?: (html: string, cachedSvgHtml?: CachedMermaidSvgHtml) => string
   prepareMarkdown?: (markdown: string, cachedSvgHtml?: CachedMermaidSvgHtml) => string
-  /** Render `knowledge-one://` URIs as clickable entity links with these labels. */
-  entityLinkLabels?: KnowledgeOneEntityLinkLabels
+  /** Render `knowva-one://` URIs as clickable entity links with these labels. */
+  entityLinkLabels?: KnowvaOneEntityLinkLabels
 }
 
 export function configureMarkedForChatMarkdown(): void {
@@ -545,7 +545,7 @@ export function renderChatMarkdown(rawMarkdown: unknown, options: RenderChatMark
     ? restoredHtml
     : collapseStandaloneCitationParagraphs(restoredHtml)
   const entityHtml = options.entityLinkLabels
-    ? renderKnowledgeOneEntityLinks(citationHtml, options.entityLinkLabels)
+    ? renderKnowvaOneEntityLinks(citationHtml, options.entityLinkLabels)
     : citationHtml
   const tableWrappedHtml = wrapChatMarkdownTables(entityHtml)
   const strongTitleHtml = markStandaloneStrongParagraphs(tableWrappedHtml)

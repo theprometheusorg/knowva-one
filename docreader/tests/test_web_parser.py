@@ -103,9 +103,9 @@ class TestWebParserHelpers(unittest.TestCase):
 
     def test_build_fallback_with_title(self):
         text = "A" * 60
-        md = build_visible_text_fallback(text, page_title="Hermon Knowledge One")
+        md = build_visible_text_fallback(text, page_title="Knowva One")
         self.assertIsNotNone(md)
-        self.assertTrue(md.startswith("# Hermon Knowledge One"))
+        self.assertTrue(md.startswith("# Knowva One"))
         self.assertIn(text, md)
 
     def test_build_fallback_without_title(self):

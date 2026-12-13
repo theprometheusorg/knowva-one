@@ -3,7 +3,7 @@ package dto
 import (
 	"context"
 
-	"github.com/hermon/knowledge-one/internal/types"
+	"github.com/theprometheusorg/knowva-one/internal/types"
 )
 
 func adminContext() context.Context {

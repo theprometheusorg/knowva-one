@@ -1,8 +1,8 @@
 blank_issues_enabled: false
 contact_links:
-  - name: Hermon Knowledge One Documentation
-    url: https://github.com/hermon/knowledge-one/blob/main/website-docs/01-getting-started/05-troubleshooting.md
-    about: Check Hermon Knowledge One FAQ
+  - name: Knowva One Documentation
+    url: https://github.com/theprometheusorg/knowva-one/blob/main/website-docs/01-getting-started/05-troubleshooting.md
+    about: Check Knowva One FAQ
   - name: Discussions
-    url: https://github.com/hermon/knowledge-one/discussions
+    url: https://github.com/theprometheusorg/knowva-one/discussions
     about: Ask questions or share ideas in Discussions

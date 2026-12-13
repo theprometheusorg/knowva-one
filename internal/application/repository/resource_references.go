@@ -3,7 +3,7 @@ package repository
 import (
 	"context"
 
-	"github.com/hermon/knowledge-one/internal/types"
+	"github.com/theprometheusorg/knowva-one/internal/types"
 )
 
 // IsReferencedByKnowledgeBase accepts only explicit bindings to live documents.

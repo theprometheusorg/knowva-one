@@ -11,8 +11,8 @@ package service
 import (
 	"context"
 
-	"github.com/hermon/knowledge-one/internal/logger"
-	"github.com/hermon/knowledge-one/internal/types"
+	"github.com/theprometheusorg/knowva-one/internal/logger"
+	"github.com/theprometheusorg/knowva-one/internal/types"
 )
 
 // EvaluateImagePipelineRules walks a pipeline's rules and reports every one its

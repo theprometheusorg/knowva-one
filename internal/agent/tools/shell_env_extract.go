@@ -3,7 +3,7 @@ package tools
 import (
 	"strings"
 
-	"github.com/hermon/knowledge-one/internal/utils"
+	"github.com/theprometheusorg/knowva-one/internal/utils"
 )
 
 func extractExportedEnv(command string) map[string]string {

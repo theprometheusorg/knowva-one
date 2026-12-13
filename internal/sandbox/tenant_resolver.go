@@ -31,8 +31,8 @@ import (
 	"strings"
 	"time"
 
-	"github.com/hermon/knowledge-one/internal/sandbox/admission"
-	"github.com/hermon/knowledge-one/internal/types"
+	"github.com/theprometheusorg/knowva-one/internal/sandbox/admission"
+	"github.com/theprometheusorg/knowva-one/internal/types"
 )
 
 // ErrSandboxConfigNotFound means the referenced config is gone (deleted, or

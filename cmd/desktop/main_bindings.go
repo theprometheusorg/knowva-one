@@ -11,7 +11,7 @@ import (
 func main() {
 	app := NewApp()
 	_ = wails.Run(&options.App{
-		Title: "Hermon Knowledge One Lite",
+		Title: "Knowva One Lite",
 		Bind:  []interface{}{app},
 	})
 }

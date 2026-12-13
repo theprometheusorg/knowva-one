@@ -139,7 +139,7 @@ function createFakeGitHub({ items = [], existingLabels = [], eventsByNumber = {}
     const pr = store.find((item) => item.number === prNumber && item.pull_request);
     assert.ok(pr, `PR #${prNumber} must exist in simulator`);
     return {
-      repo: { owner: 'hermon', repo: 'knowledge-one' },
+      repo: { owner: 'theprometheusorg', repo: 'knowva-one' },
       actor: sender || pr.user.login,
       payload: {
         action,
@@ -162,7 +162,7 @@ function makePr(number, author, createdAtMs, opts = {}) {
     created_at: new Date(createdAtMs).toISOString(),
     updated_at: new Date(opts.updatedAtMs ?? createdAtMs).toISOString(),
     labels: opts.labels || [],
-    pull_request: { url: `https://api.github.com/repos/hermon/knowledge-one/pulls/${number}` },
+    pull_request: { url: `https://api.github.com/repos/theprometheusorg/knowva-one/pulls/${number}` },
   };
 }
 

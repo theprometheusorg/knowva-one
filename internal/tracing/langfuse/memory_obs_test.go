@@ -3,7 +3,7 @@ package langfuse
 import (
 	"testing"
 
-	"github.com/hermon/knowledge-one/internal/types"
+	"github.com/theprometheusorg/knowva-one/internal/types"
 )
 
 func TestSummarizeMemoryRecallOutput_includesMetaAndItems(t *testing.T) {

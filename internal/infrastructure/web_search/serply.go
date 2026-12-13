@@ -11,8 +11,8 @@ import (
 	"strings"
 	"time"
 
-	"github.com/hermon/knowledge-one/internal/types"
-	"github.com/hermon/knowledge-one/internal/types/interfaces"
+	"github.com/theprometheusorg/knowva-one/internal/types"
+	"github.com/theprometheusorg/knowva-one/internal/types/interfaces"
 )
 
 const serplySearchURL = "https://api.serply.io/v1/search"
@@ -80,7 +80,7 @@ func (p *SerplyProvider) Search(
 		return nil, err
 	}
 	req.Header.Set("Accept", "application/json")
-	req.Header.Set("User-Agent", "knowledge-one/1.0")
+	req.Header.Set("User-Agent", "knowva-one/1.0")
 	req.Header.Set("X-Api-Key", p.apiKey)
 	resp, err := p.client.Do(req)
 	if err != nil {

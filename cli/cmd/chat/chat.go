@@ -28,12 +28,12 @@ import (
 
 	"github.com/spf13/cobra"
 
-	"github.com/hermon/knowledge-one/cli/internal/cmdutil"
-	"github.com/hermon/knowledge-one/cli/internal/iostreams"
-	"github.com/hermon/knowledge-one/cli/internal/output"
-	"github.com/hermon/knowledge-one/cli/internal/sse"
-	"github.com/hermon/knowledge-one/cli/internal/text"
-	sdk "github.com/hermon/knowledge-one/client"
+	"github.com/theprometheusorg/knowva-one/cli/internal/cmdutil"
+	"github.com/theprometheusorg/knowva-one/cli/internal/iostreams"
+	"github.com/theprometheusorg/knowva-one/cli/internal/output"
+	"github.com/theprometheusorg/knowva-one/cli/internal/sse"
+	"github.com/theprometheusorg/knowva-one/cli/internal/text"
+	sdk "github.com/theprometheusorg/knowva-one/client"
 )
 
 // chatFields enumerates the fields surfaced for `--jq` projection discovery
@@ -72,7 +72,7 @@ func NewCmd(f *cmdutil.Factory) *cobra.Command {
 	cmd := &cobra.Command{
 		Use:   `chat "<text>"`,
 		Short: "Ask a streaming RAG question against a knowledge base",
-		Long: `Send a query to the Hermon Knowledge One knowledge-chat endpoint and stream the
+		Long: `Send a query to the Knowva One knowledge-chat endpoint and stream the
 answer back. By default a fresh session is created on first invocation; pass
 --session to continue an existing conversation.
 

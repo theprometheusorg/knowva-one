@@ -110,7 +110,7 @@ func ResolveSQLiteStartupPath(dbPath string) string {
 			}
 		}
 	}
-	return fmt.Sprintf("file:knowledge_one_mem_%d?mode=memory&cache=shared", sqliteMemSeq.Add(1))
+	return fmt.Sprintf("file:knowva_one_mem_%d?mode=memory&cache=shared", sqliteMemSeq.Add(1))
 }
 
 // validateWritableSQLitePath validates query syntax on SQLite file URIs and

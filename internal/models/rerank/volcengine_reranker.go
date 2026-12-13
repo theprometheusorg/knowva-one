@@ -4,9 +4,9 @@ import (
 	"strings"
 	"time"
 
-	"github.com/hermon/knowledge-one/internal/models/api"
-	"github.com/hermon/knowledge-one/internal/models/api/volcengineknowledge"
-	modelruntime "github.com/hermon/knowledge-one/internal/models/runtime"
+	"github.com/theprometheusorg/knowva-one/internal/models/api"
+	"github.com/theprometheusorg/knowva-one/internal/models/api/volcengineknowledge"
+	modelruntime "github.com/theprometheusorg/knowva-one/internal/models/runtime"
 )
 
 const (

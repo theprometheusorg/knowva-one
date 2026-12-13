@@ -3,7 +3,7 @@ package service
 import (
 	"testing"
 
-	"github.com/hermon/knowledge-one/internal/types"
+	"github.com/theprometheusorg/knowva-one/internal/types"
 	"github.com/stretchr/testify/require"
 )
 
@@ -26,13 +26,13 @@ func TestSanitizeFAQEntryPayloadKeepsOriginalText(t *testing.T) {
 	// dropped, no lower-casing or punctuation stripping (that is Normalize,
 	// which is for hashing and indexing).
 	meta, err := sanitizeFAQEntryPayload(&types.FAQEntryPayload{
-		StandardQuestion: "What is Hermon Knowledge One?",
-		SimilarQuestions: []string{"Tell me about Hermon Knowledge One!"},
+		StandardQuestion: "What is Knowva One?",
+		SimilarQuestions: []string{"Tell me about Knowva One!"},
 		Answers:          []string{"A RAG framework."},
 	})
 	require.NoError(t, err)
-	require.Equal(t, "What is Hermon Knowledge One?", meta.StandardQuestion)
-	require.Equal(t, []string{"Tell me about Hermon Knowledge One!"}, meta.SimilarQuestions)
+	require.Equal(t, "What is Knowva One?", meta.StandardQuestion)
+	require.Equal(t, []string{"Tell me about Knowva One!"}, meta.SimilarQuestions)
 }
 
 func TestSanitizeFAQEntryPayloadRejectsBlankAnswers(t *testing.T) {

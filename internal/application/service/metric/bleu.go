@@ -21,7 +21,7 @@ import (
 	"math"
 	"strings"
 
-	"github.com/hermon/knowledge-one/internal/types"
+	"github.com/theprometheusorg/knowva-one/internal/types"
 )
 
 type BLEUMetric struct {

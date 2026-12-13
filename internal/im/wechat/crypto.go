@@ -1,4 +1,4 @@
-// Package wechat implements the WeChat personal account IM adapter for Hermon Knowledge One
+// Package wechat implements the WeChat personal account IM adapter for Knowva One
 // via the Tencent iLink Bot API (ilinkai.weixin.qq.com).
 package wechat
 

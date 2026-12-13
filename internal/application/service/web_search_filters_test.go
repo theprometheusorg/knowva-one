@@ -4,9 +4,9 @@ import (
 	"context"
 	"testing"
 
-	infra "github.com/hermon/knowledge-one/internal/infrastructure/web_search"
-	"github.com/hermon/knowledge-one/internal/types"
-	"github.com/hermon/knowledge-one/internal/types/interfaces"
+	infra "github.com/theprometheusorg/knowva-one/internal/infrastructure/web_search"
+	"github.com/theprometheusorg/knowva-one/internal/types"
+	"github.com/theprometheusorg/knowva-one/internal/types/interfaces"
 	"github.com/stretchr/testify/require"
 )
 

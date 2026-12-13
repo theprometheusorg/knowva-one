@@ -9,8 +9,8 @@ import (
 	"fmt"
 	"io"
 
-	"github.com/hermon/knowledge-one/internal/im"
-	"github.com/hermon/knowledge-one/internal/logger"
+	"github.com/theprometheusorg/knowva-one/internal/im"
+	"github.com/theprometheusorg/knowva-one/internal/logger"
 	"github.com/gin-gonic/gin"
 )
 

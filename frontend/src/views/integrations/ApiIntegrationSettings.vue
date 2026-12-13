@@ -904,9 +904,9 @@ function formatApiKeyAccessModeLabel(key: TenantAPIKey): string {
 
 type PlaygroundStatus = '' | 'running' | 'success' | 'failed' | 'stopped'
 
-type KnowledgeOneDesktopWindow = Window & {
-  __KNOWLEDGE_ONE_API_BASE__?: string
-  __KNOWLEDGE_ONE_API_LAN_BASE__?: string
+type KnowvaOneDesktopWindow = Window & {
+  __KNOWVA_ONE_API_BASE__?: string
+  __KNOWVA_ONE_API_LAN_BASE__?: string
   go?: {
     main?: {
       App?: {
@@ -1069,14 +1069,14 @@ func signExternalUserToken(hmacSecret, externalUserID string, tenantID uint64) (
 	claims := jwt.MapClaims{
 		"sub":       externalUserID, // e.g. "user_123"
 		"tenant_id": float64(tenantID),
-		"aud":       "knowledge-one",
+		"aud":       "knowva-one",
 		"exp":       time.Now().Add(time.Hour).Unix(),
 	}
 	return jwt.NewWithClaims(jwt.SigningMethodHS256, claims).
 		SignedString([]byte(hmacSecret))
 }
 
-// Send on each Hermon Knowledge One API request:
+// Send on each Knowva One API request:
 //   ${headerName}: <JWT from signExternalUserToken>
 // Tenant ID for this workspace: ${tid}`
 })
@@ -1314,9 +1314,9 @@ async function copy(text: string) {
 }
 
 async function tryLoadWailsApiBaseURL() {
-  const win = window as KnowledgeOneDesktopWindow
+  const win = window as KnowvaOneDesktopWindow
   for (let i = 0; i < 40; i++) {
-    const injected = win.__KNOWLEDGE_ONE_API_BASE__
+    const injected = win.__KNOWVA_ONE_API_BASE__
     if (typeof injected === 'string' && injected.trim()) {
       wailsApiBaseURL.value = injected.trim().replace(/\/$/, '')
       await tryLoadWailsLanHints(win)
@@ -1340,8 +1340,8 @@ async function tryLoadWailsApiBaseURL() {
   await tryLoadWailsLanHints(win)
 }
 
-async function tryLoadWailsLanHints(win: KnowledgeOneDesktopWindow) {
-  const injectedLan = win.__KNOWLEDGE_ONE_API_LAN_BASE__
+async function tryLoadWailsLanHints(win: KnowvaOneDesktopWindow) {
+  const injectedLan = win.__KNOWVA_ONE_API_LAN_BASE__
   if (typeof injectedLan === 'string' && injectedLan.trim()) {
     wailsApiLanBaseURL.value = injectedLan.trim().replace(/\/$/, '')
   }
@@ -1366,12 +1366,12 @@ async function tryLoadWailsLanHints(win: KnowledgeOneDesktopWindow) {
   }
 }
 
-function desktopPortBindingsAvailable(win: KnowledgeOneDesktopWindow) {
+function desktopPortBindingsAvailable(win: KnowvaOneDesktopWindow) {
   const app = win.go?.main?.App
   return typeof app?.GetDesktopHTTPPortSetting === 'function' && typeof app?.SetDesktopHTTPPortSetting === 'function'
 }
 
-function desktopBindPublicBindingsAvailable(win: KnowledgeOneDesktopWindow) {
+function desktopBindPublicBindingsAvailable(win: KnowvaOneDesktopWindow) {
   const app = win.go?.main?.App
   return (
     typeof app?.GetDesktopHTTPBindPublicSetting === 'function' &&
@@ -1380,7 +1380,7 @@ function desktopBindPublicBindingsAvailable(win: KnowledgeOneDesktopWindow) {
 }
 
 async function loadDesktopApiPrefs() {
-  const win = window as KnowledgeOneDesktopWindow
+  const win = window as KnowvaOneDesktopWindow
   if (desktopPortBindingsAvailable(win)) {
     showDesktopPortSetting.value = true
     try {
@@ -1403,7 +1403,7 @@ async function loadDesktopApiPrefs() {
 
 const onDesktopBindPublicChange = async (value: boolean) => {
   const next = value === true
-  const fn = (window as KnowledgeOneDesktopWindow).go?.main?.App?.SetDesktopHTTPBindPublicSetting
+  const fn = (window as KnowvaOneDesktopWindow).go?.main?.App?.SetDesktopHTTPBindPublicSetting
   if (typeof fn !== 'function') return
   try {
     await Promise.resolve(fn(next))
@@ -1421,7 +1421,7 @@ const saveDesktopPort = async () => {
     MessagePlugin.warning(t('tenant.api.desktopPortInvalid'))
     return
   }
-  const fn = (window as KnowledgeOneDesktopWindow).go?.main?.App?.SetDesktopHTTPPortSetting
+  const fn = (window as KnowvaOneDesktopWindow).go?.main?.App?.SetDesktopHTTPPortSetting
   if (typeof fn !== 'function') return
   try {
     await Promise.resolve(fn(port))

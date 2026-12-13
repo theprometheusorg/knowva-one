@@ -10,33 +10,33 @@ import (
 	"strings"
 	"time"
 
-	"github.com/hermon/knowledge-one/internal/common/redislock"
-	"github.com/hermon/knowledge-one/internal/sandbox/admission"
-	"github.com/hermon/knowledge-one/internal/sandbox/allocation"
-	"github.com/hermon/knowledge-one/internal/types"
+	"github.com/theprometheusorg/knowva-one/internal/common/redislock"
+	"github.com/theprometheusorg/knowva-one/internal/sandbox/admission"
+	"github.com/theprometheusorg/knowva-one/internal/sandbox/allocation"
+	"github.com/theprometheusorg/knowva-one/internal/types"
 )
 
 const (
-	remoteMetadataTenantID       = "knowledge_one_tenant_id"
-	remoteMetadataSessionID      = "knowledge_one_session_id"
-	remoteMetadataBindingVersion = "knowledge_one_binding_version"
-	remoteMetadataProvider       = "knowledge_one_provider"
+	remoteMetadataTenantID       = "knowva_one_tenant_id"
+	remoteMetadataSessionID      = "knowva_one_session_id"
+	remoteMetadataBindingVersion = "knowva_one_binding_version"
+	remoteMetadataProvider       = "knowva_one_provider"
 
 	// remoteMetadataConfigID records which sandbox config created the sandbox.
 	// Two configs in one workspace may share a provider account, so cleanup
 	// must filter by config as well as tenant/session ownership.
-	remoteMetadataConfigID = "knowledge_one_sandbox_config_id"
+	remoteMetadataConfigID = "knowva_one_sandbox_config_id"
 
 	// User machines are identified by their allocation digest, never by a
-	// session. knowledge_one_tenant_id on a user machine is the CONFIG owner, so
+	// session. knowva_one_tenant_id on a user machine is the CONFIG owner, so
 	// the config inventory and the credential-change sweep include every
 	// borrower's machine; the owner tenant is recorded separately.
-	remoteMetadataOwnerTenantID = "knowledge_one_owner_tenant_id"
-	remoteMetadataMachineDigest = "knowledge_one_machine_digest"
-	remoteMetadataAllocation    = "knowledge_one_allocation"
+	remoteMetadataOwnerTenantID = "knowva_one_owner_tenant_id"
+	remoteMetadataMachineDigest = "knowva_one_machine_digest"
+	remoteMetadataAllocation    = "knowva_one_allocation"
 )
 
-// ErrSandboxSessionDeleted reports that the owning Hermon Knowledge One session no longer
+// ErrSandboxSessionDeleted reports that the owning Knowva One session no longer
 // exists. Callers must not execute work with the returned nil handle.
 var ErrSandboxSessionDeleted = errors.New("sandbox session no longer exists")
 

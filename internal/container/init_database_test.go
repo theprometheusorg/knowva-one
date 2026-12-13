@@ -7,7 +7,7 @@ import (
 	"path/filepath"
 	"testing"
 
-	"github.com/hermon/knowledge-one/internal/database"
+	"github.com/theprometheusorg/knowva-one/internal/database"
 	"github.com/stretchr/testify/require"
 )
 
@@ -16,7 +16,7 @@ func TestInitDatabaseSQLiteRWPoolAndCleanup(t *testing.T) {
 	// without ./migrations on disk.
 	t.Chdir(t.TempDir())
 
-	dbPath := filepath.Join(t.TempDir(), "App Support", "knowledge-one.db")
+	dbPath := filepath.Join(t.TempDir(), "App Support", "knowva-one.db")
 	t.Setenv("DB_DRIVER", "sqlite")
 	t.Setenv("DB_PATH", dbPath)
 	t.Setenv("AUTO_MIGRATE", "true")

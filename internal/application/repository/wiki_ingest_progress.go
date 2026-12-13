@@ -9,9 +9,9 @@ import (
 	"strings"
 	"time"
 
-	"github.com/hermon/knowledge-one/internal/database/dialect"
-	"github.com/hermon/knowledge-one/internal/types"
-	"github.com/hermon/knowledge-one/internal/types/interfaces"
+	"github.com/theprometheusorg/knowva-one/internal/database/dialect"
+	"github.com/theprometheusorg/knowva-one/internal/types"
+	"github.com/theprometheusorg/knowva-one/internal/types/interfaces"
 	"gorm.io/gorm"
 	"gorm.io/gorm/clause"
 )
@@ -19,7 +19,7 @@ import (
 const (
 	wikiProgressIngestOp            = "ingest"
 	wikiSourceAttemptFenceTrigger   = "trg_wiki_source_attempt_fence"
-	wikiSourceAttemptFenceNamespace = "knowledge-one:wiki-source-attempt:"
+	wikiSourceAttemptFenceNamespace = "knowva-one:wiki-source-attempt:"
 )
 
 var _ interfaces.WikiIngestProgressRepository = (*taskPendingOpsRepository)(nil)

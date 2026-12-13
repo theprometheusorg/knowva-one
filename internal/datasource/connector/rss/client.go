@@ -10,7 +10,7 @@ import (
 	"time"
 
 	readability "codeberg.org/readeck/go-readability/v2"
-	"github.com/hermon/knowledge-one/internal/utils"
+	"github.com/theprometheusorg/knowva-one/internal/utils"
 )
 
 const (
@@ -24,7 +24,7 @@ const (
 	maxArticleSize = 5 * 1024 * 1024 // 5 MB
 
 	// defaultUserAgent is sent on every request; some feeds reject empty UAs.
-	defaultUserAgent = "Mozilla/5.0 (compatible; knowledge-one-RSS/1.0; +https://github.com/hermon/knowledge-one)"
+	defaultUserAgent = "Mozilla/5.0 (compatible; knowva-one-RSS/1.0; +https://github.com/theprometheusorg/knowva-one)"
 )
 
 // client performs SSRF-safe HTTP fetches with optional custom headers.

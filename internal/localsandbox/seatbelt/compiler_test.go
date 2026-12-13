@@ -6,7 +6,7 @@ import (
 
 	"github.com/stretchr/testify/require"
 
-	"github.com/hermon/knowledge-one/internal/localsandbox/core"
+	"github.com/theprometheusorg/knowva-one/internal/localsandbox/core"
 )
 
 func seatbeltPolicy() core.Policy {

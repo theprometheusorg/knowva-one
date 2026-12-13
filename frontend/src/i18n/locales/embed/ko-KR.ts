@@ -144,7 +144,7 @@ export default {
       "submitFailed": "제출 실패",
       "submitted": "제출됨",
       "titleDelete": "파일을 삭제하기 전에 확인이 필요합니다",
-      "titleDenied": "Hermon Knowledge One가 다음 디렉터리에 접근하려고 합니다",
+      "titleDenied": "Knowva One가 다음 디렉터리에 접근하려고 합니다",
       "titleFileWrite": "작업 공간 밖 파일에 쓰기",
       "titleGeneric": "확인이 필요합니다",
       "userRejected": "사용자가 거부함",
@@ -645,11 +645,11 @@ export default {
       "readPage": "페이지 보기",
       "readSandboxFile": "샌드박스 파일 읽기",
       "readSkill": "스킬 읽기",
-      "readKnowledgeOneDoc": "제품 문서 읽기",
+      "readKnowvaOneDoc": "제품 문서 읽기",
       "requestSecureForm": "자격 증명 요청",
       "runOperation": "작업 실행",
       "searchKnowledge": "지식베이스 검색",
-      "searchKnowledgeOneDocs": "제품 문서 검색",
+      "searchKnowvaOneDocs": "제품 문서 검색",
       "selectTab": "탭 선택",
       "send_message": "메시지 보내기",
       "shellExec": "샌드박스 명령 실행",
@@ -663,7 +663,7 @@ export default {
       "wikiReadSourceDoc": "원본 문서 읽기",
       "writeSandboxFile": "샌드박스 파일 쓰기"
     },
-    "knowledgeOneDocs": {
+    "knowvaOneDocs": {
       "content": "본문",
       "empty": "일치하는 문서가 없습니다",
       "failed": "읽기 실패",

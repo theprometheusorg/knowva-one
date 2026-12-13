@@ -70,3 +70,20 @@ func TestAliasingIsIdempotent(t *testing.T) {
 		t.Fatalf("legacy name = %q after repeated aliasing", got)
 	}
 }
+
+func TestPriorForkPrefix(t *testing.T) {
+	const suffix = "PRIOR_FORK_PROBE"
+	t.Setenv("KNOWLEDGE_ONE_"+suffix, "previous")
+	t.Setenv(LegacyPrefix+suffix, "original")
+	t.Setenv(CanonicalPrefix+suffix, "")
+	os.Unsetenv(CanonicalPrefix + suffix)
+	ApplyPrefixAliases()
+	if os.Getenv(CanonicalPrefix+suffix) != "previous" {
+		t.Fatal("prior fork value was lost")
+	}
+	t.Setenv(CanonicalPrefix+suffix, "current")
+	ApplyPrefixAliases()
+	if os.Getenv(CanonicalPrefix+suffix) != "current" {
+		t.Fatal("canonical value was overwritten")
+	}
+}

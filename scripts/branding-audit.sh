@@ -18,7 +18,7 @@ notices = {'docs/parity/UPSTREAM-BASELINE.md', 'docs/parity/FEATURE-PARITY.json'
            'LICENSE', 'THIRD_PARTY_NOTICES.md', 'LICENSE-COMPLIANCE.md',
            'UPSTREAM-ATTRIBUTION.md', 'BRANDING-AUDIT.md', 'mcp-server/LICENSE',
            'scripts/branding-audit.sh'}
-legacy = re.compile(r'weknora|hermonai/knowledge-one|wechatopenai/|维娜拉|Tencent/Knowledge One', re.I)
+legacy = re.compile(r'weknora|hermon|knowledge[-_ ]?one(?!mbedding)|theprometheusorgai|wechatopenai/|维娜拉|Tencent/Knowledge One', re.I)
 external = re.compile(r'weknora[ _-]?cloud|lyingbug/weknora', re.I)
 errors = []
 for name in files.decode().split('\0'):
@@ -37,6 +37,10 @@ for name in files.decode().split('\0'):
         if name.startswith(('internal/models/', 'internal/infrastructure/docparser/weknoracloud',
                             'frontend/src/utils/weknoraCloud', 'frontend/src/components/modelEditorFlow')):
             text = text.replace('weknora.weixin.qq.com', '')
+        # Persistent identifiers from deployed sessions and automation records.
+        text = text.replace('builtin-knowledge-one-assistant', '')
+        if name in ('internal/envfile/alias.go','internal/envfile/alias_test.go'):
+            text = text.replace('KNOWLEDGE_ONE_', '')
         if name == 'internal/envfile/alias.go':
             text = text.replace('WEKNORA_', '')
         if name.endswith(('ClawSkillLanding.vue', '07-claw-skill.md', '/datasource.ts')):

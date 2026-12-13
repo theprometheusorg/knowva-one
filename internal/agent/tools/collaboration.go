@@ -8,8 +8,8 @@ import (
 	"io"
 	"time"
 
-	"github.com/hermon/knowledge-one/internal/agent/collaboration"
-	"github.com/hermon/knowledge-one/internal/types"
+	"github.com/theprometheusorg/knowva-one/internal/agent/collaboration"
+	"github.com/theprometheusorg/knowva-one/internal/types"
 )
 
 // CollaborationToolNames lists the six runtime collaboration tools.

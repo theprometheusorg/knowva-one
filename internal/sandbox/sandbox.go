@@ -58,7 +58,7 @@ const (
 	// before /workspace and its input/output directories were handed to the
 	// sandbox account — a sandbox built from it cannot write its own artifact
 	// directory. Point this back at latest once a release ships that fix.
-	DefaultDockerImage = "hermon/knowledge-one-sandbox:main"
+	DefaultDockerImage = "theprometheusorg/knowva-one-sandbox:main"
 
 	// DefaultCubeTemplateImage is the same environment with Cube's envd daemon
 	// baked in (target "cube" of docker/Dockerfile.sandbox).
@@ -68,19 +68,19 @@ const (
 	// DefaultDockerImage therefore always fails the probe with "connection
 	// refused" — E2B gets away with that image because its own builder injects
 	// envd, and the Docker backend never needs one.
-	DefaultCubeTemplateImage = "hermon/knowledge-one-sandbox:main-cube"
+	DefaultCubeTemplateImage = "theprometheusorg/knowva-one-sandbox:main-cube"
 
 	// DefaultDesktopDockerImage is the XFCE/x11vnc/websockify variant of
 	// DefaultDockerImage (target "desktop" of docker/Dockerfile.sandbox).
 	// E2B desktop templates are built from it. The Docker backend does not
 	// consume this tag yet.
-	DefaultDesktopDockerImage = "hermon/knowledge-one-sandbox:main-desktop"
+	DefaultDesktopDockerImage = "theprometheusorg/knowva-one-sandbox:main-desktop"
 
 	// DefaultCubeDesktopTemplateImage is DefaultDesktopDockerImage plus Cube
 	// envd (target "desktop-cube").
-	DefaultCubeDesktopTemplateImage = "hermon/knowledge-one-sandbox:main-desktop-cube"
+	DefaultCubeDesktopTemplateImage = "theprometheusorg/knowva-one-sandbox:main-desktop-cube"
 
-	// DesktopWebsockifyPort is websockify inside the sandbox. Hermon Knowledge One dials
+	// DesktopWebsockifyPort is websockify inside the sandbox. Knowva One dials
 	// it through the provider gateway (Host "{port}-{id}.{domain}"), not by
 	// publishing the port on the host NIC. x11vnc stays on 127.0.0.1:5900
 	// with no RFB password; the Basic-auth check lives on websockify.
@@ -100,7 +100,7 @@ const (
 	DesktopSecretPath = "/run/desktop/secret"
 
 	// DesktopBasicAuthUser is the fixed username half of that credential.
-	DesktopBasicAuthUser = "knowledge-one"
+	DesktopBasicAuthUser = "knowva-one"
 
 	// The two commands the backend Execs around DesktopStartScript live in
 	// desktop_scripts.go as embedded .sh files:
@@ -336,7 +336,7 @@ type Config struct {
 	// DefaultDockerHost.
 	DockerHost string
 
-	// DockerTLSCertPath is a directory on the Hermon Knowledge One host holding
+	// DockerTLSCertPath is a directory on the Knowva One host holding
 	// ca.pem / cert.pem / key.pem. Required for a TCP daemon; unix sockets
 	// do not use TLS.
 	DockerTLSCertPath string
@@ -409,7 +409,7 @@ type Config struct {
 	// CubeHTTPTimeout bounds each HTTP call to CubeAPI. Zero uses the default.
 	CubeHTTPTimeout time.Duration
 
-	// CubeDNSServers are nameserver IPs included when Hermon Knowledge One builds the
+	// CubeDNSServers are nameserver IPs included when Knowva One builds the
 	// standard Cube template. Empty omits the field so Cubelet uses its
 	// cluster default.
 	CubeDNSServers []string

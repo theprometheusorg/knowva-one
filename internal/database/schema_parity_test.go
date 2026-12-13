@@ -13,7 +13,7 @@ import (
 	"testing"
 	"testing/fstest"
 
-	"github.com/hermon/knowledge-one/migrations"
+	"github.com/theprometheusorg/knowva-one/migrations"
 	pg_query "github.com/pganalyze/pg_query_go/v6"
 	"github.com/stretchr/testify/require"
 )
@@ -734,12 +734,12 @@ func TestSchemaParityDetectsDrift(t *testing.T) {
 
 // TestPostgresSchemaASTMatchesLivePostgres cross-checks the static pg_query
 // AST extractor against a real PostgreSQL database whenever
-// KNOWLEDGE_ONE_MIGRATION_TEST_POSTGRES_DSN is configured, ensuring the AST parser
+// KNOWVA_ONE_MIGRATION_TEST_POSTGRES_DSN is configured, ensuring the AST parser
 // itself never silently diverges from live PostgreSQL execution.
 func TestPostgresSchemaASTMatchesLivePostgres(t *testing.T) {
-	dsn := os.Getenv("KNOWLEDGE_ONE_MIGRATION_TEST_POSTGRES_DSN")
+	dsn := os.Getenv("KNOWVA_ONE_MIGRATION_TEST_POSTGRES_DSN")
 	if dsn == "" {
-		t.Skip("set KNOWLEDGE_ONE_MIGRATION_TEST_POSTGRES_DSN to cross-check PG AST against live PostgreSQL")
+		t.Skip("set KNOWVA_ONE_MIGRATION_TEST_POSTGRES_DSN to cross-check PG AST against live PostgreSQL")
 	}
 
 	require.NoError(t, RunMigrationsWithOptions(dsn, MigrationOptions{}))

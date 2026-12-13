@@ -13,7 +13,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/hermon/knowledge-one/internal/datasource"
+	"github.com/theprometheusorg/knowva-one/internal/datasource"
 )
 
 const (

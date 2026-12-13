@@ -7,20 +7,20 @@ import (
 	"fmt"
 	"time"
 
-	"github.com/hermon/knowledge-one/internal/logger"
-	"github.com/hermon/knowledge-one/internal/models/api"
-	"github.com/hermon/knowledge-one/internal/models/api/cohererank"
-	"github.com/hermon/knowledge-one/internal/models/api/dashscoperank"
-	"github.com/hermon/knowledge-one/internal/models/api/nimrerank"
-	"github.com/hermon/knowledge-one/internal/models/api/pineconerank"
-	"github.com/hermon/knowledge-one/internal/models/api/teirank"
-	modelruntime "github.com/hermon/knowledge-one/internal/models/runtime"
+	"github.com/theprometheusorg/knowva-one/internal/logger"
+	"github.com/theprometheusorg/knowva-one/internal/models/api"
+	"github.com/theprometheusorg/knowva-one/internal/models/api/cohererank"
+	"github.com/theprometheusorg/knowva-one/internal/models/api/dashscoperank"
+	"github.com/theprometheusorg/knowva-one/internal/models/api/nimrerank"
+	"github.com/theprometheusorg/knowva-one/internal/models/api/pineconerank"
+	"github.com/theprometheusorg/knowva-one/internal/models/api/teirank"
+	modelruntime "github.com/theprometheusorg/knowva-one/internal/models/runtime"
 
 	// modelruntime.Resolve answers from the vendor catalog, which is empty until
 	// the vendor packages have run their init. Without this import every row
 	// resolves to the generic vendor: LKEAP and Volcengine would lose their
 	// signed clients and Aliyun its native protocol.
-	"github.com/hermon/knowledge-one/internal/types"
+	"github.com/theprometheusorg/knowva-one/internal/types"
 )
 
 // Reranker defines the interface for document reranking

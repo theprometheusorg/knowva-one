@@ -8,21 +8,21 @@ import (
 
 	"github.com/redis/go-redis/v9"
 
-	"github.com/hermon/knowledge-one/internal/common/redislock"
-	"github.com/hermon/knowledge-one/internal/logger"
-	"github.com/hermon/knowledge-one/internal/sandbox/allocation"
-	"github.com/hermon/knowledge-one/internal/types"
-	"github.com/hermon/knowledge-one/internal/types/interfaces"
+	"github.com/theprometheusorg/knowva-one/internal/common/redislock"
+	"github.com/theprometheusorg/knowva-one/internal/logger"
+	"github.com/theprometheusorg/knowva-one/internal/sandbox/allocation"
+	"github.com/theprometheusorg/knowva-one/internal/types"
+	"github.com/theprometheusorg/knowva-one/internal/types/interfaces"
 )
 
 const (
 	// UserMachineGCLockKey makes one replica scan at a time.
-	UserMachineGCLockKey = "knowledge-one:sandbox:user-gc:lock"
+	UserMachineGCLockKey = "knowva-one:sandbox:user-gc:lock"
 	// UserMachineGCInterval is how often the container runs the scan.
 	UserMachineGCInterval = time.Hour
 	// UserMachineGCCursorKey remembers where a scan stopped, so the next one
 	// continues instead of rereading the same oldest candidates.
-	UserMachineGCCursorKey = "knowledge-one:sandbox:user-gc:cursor"
+	UserMachineGCCursorKey = "knowva-one:sandbox:user-gc:cursor"
 	gcLockLease            = 5 * time.Minute
 	gcBatch                = 200
 	gcMaxPerRun            = 2000

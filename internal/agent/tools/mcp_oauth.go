@@ -7,10 +7,10 @@ import (
 	"strings"
 	"time"
 
-	"github.com/hermon/knowledge-one/internal/agent/approval"
-	"github.com/hermon/knowledge-one/internal/event"
-	"github.com/hermon/knowledge-one/internal/mcp"
-	"github.com/hermon/knowledge-one/internal/types"
+	"github.com/theprometheusorg/knowva-one/internal/agent/approval"
+	"github.com/theprometheusorg/knowva-one/internal/event"
+	"github.com/theprometheusorg/knowva-one/internal/mcp"
+	"github.com/theprometheusorg/knowva-one/internal/types"
 	mcpclient "github.com/mark3labs/mcp-go/client"
 )
 

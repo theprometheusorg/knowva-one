@@ -27,7 +27,7 @@
 # 所以这里可以直接排除整个 frontend/ 目录。
 **/node_modules/
 frontend/
-knowledge-one-Chrome-Extension/
+knowva-one-Chrome-Extension/
 
 # 日志 / 临时文件
 logs/
@@ -37,8 +37,8 @@ temp/
 *.pid
 
 # 本地构建产物 / 二进制
-Hermon Knowledge One
-KnowledgeOne-lite
+Knowva One
+KnowvaOne-lite
 /server
 /dist/
 /build/

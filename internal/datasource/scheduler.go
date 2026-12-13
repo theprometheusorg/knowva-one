@@ -10,11 +10,11 @@ import (
 	"sync"
 	"time"
 
-	"github.com/hermon/knowledge-one/internal/logger"
-	"github.com/hermon/knowledge-one/internal/runtime"
-	"github.com/hermon/knowledge-one/internal/tracing/langfuse"
-	"github.com/hermon/knowledge-one/internal/types"
-	"github.com/hermon/knowledge-one/internal/types/interfaces"
+	"github.com/theprometheusorg/knowva-one/internal/logger"
+	"github.com/theprometheusorg/knowva-one/internal/runtime"
+	"github.com/theprometheusorg/knowva-one/internal/tracing/langfuse"
+	"github.com/theprometheusorg/knowva-one/internal/types"
+	"github.com/theprometheusorg/knowva-one/internal/types/interfaces"
 	"github.com/google/uuid"
 	"github.com/hibiken/asynq"
 	"github.com/redis/go-redis/v9"
@@ -22,7 +22,7 @@ import (
 )
 
 const (
-	schedulePubSubChannelBase = "knowledge-one:datasource_scheduler:changed"
+	schedulePubSubChannelBase = "knowva-one:datasource_scheduler:changed"
 	schedulePubSubPublishTTL  = 2 * time.Second
 	schedulePubSubMaxBackoff  = 30 * time.Second
 	scheduleReconcileInterval = 5 * time.Minute
@@ -39,7 +39,7 @@ type scheduleChangeMessage struct {
 }
 
 func schedulePubSubChannel() string {
-	if ns := strings.TrimSpace(os.Getenv("KNOWLEDGE_ONE_REDIS_NAMESPACE")); ns != "" {
+	if ns := strings.TrimSpace(os.Getenv("KNOWVA_ONE_REDIS_NAMESPACE")); ns != "" {
 		return schedulePubSubChannelBase + ":" + ns
 	}
 	return schedulePubSubChannelBase

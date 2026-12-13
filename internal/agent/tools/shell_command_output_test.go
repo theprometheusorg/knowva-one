@@ -7,7 +7,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/hermon/knowledge-one/internal/event"
+	"github.com/theprometheusorg/knowva-one/internal/event"
 	"github.com/stretchr/testify/require"
 )
 

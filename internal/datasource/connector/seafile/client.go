@@ -13,12 +13,12 @@ import (
 	"strings"
 	"time"
 
-	"github.com/hermon/knowledge-one/internal/datasource"
-	"github.com/hermon/knowledge-one/internal/utils"
+	"github.com/theprometheusorg/knowva-one/internal/datasource"
+	"github.com/theprometheusorg/knowva-one/internal/utils"
 )
 
 const (
-	userAgent       = "knowledge-one-Seafile-Connector/1.0"
+	userAgent       = "knowva-one-Seafile-Connector/1.0"
 	apiTimeout      = 30 * time.Second
 	downloadTimeout = 120 * time.Second
 

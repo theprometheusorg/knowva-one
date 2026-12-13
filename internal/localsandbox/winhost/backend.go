@@ -10,8 +10,8 @@ import (
 	"context"
 	"fmt"
 
-	"github.com/hermon/knowledge-one/internal/localsandbox/core"
-	"github.com/hermon/knowledge-one/internal/logger"
+	"github.com/theprometheusorg/knowva-one/internal/localsandbox/core"
+	"github.com/theprometheusorg/knowva-one/internal/logger"
 )
 
 // New reports Windows as unavailable rather than running unsandboxed.

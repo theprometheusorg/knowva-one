@@ -9,7 +9,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/hermon/knowledge-one/internal/im"
+	"github.com/theprometheusorg/knowva-one/internal/im"
 )
 
 func useTestHTTPClient(t *testing.T) {

@@ -1,20 +1,20 @@
 {
   "$schema": "https://wails.io/schemas/config.v2.json",
-  "name": "Hermon Knowledge One Lite",
-  "outputfilename": "Hermon Knowledge One Lite",
+  "name": "Knowva One Lite",
+  "outputfilename": "Knowva One Lite",
   "frontend:dir": "../../frontend",
   "wailsjsdir": "../../frontend/src",
   "build:tags": "desktop",
   "author": {
-    "name": "Hermon Knowledge One Team",
+    "name": "Knowva One Team",
     "email": ""
   },
   "info": {
-    "companyName": "Hermon",
-    "productName": "Hermon Knowledge One Lite",
+    "companyName": "Prometheus",
+    "productName": "Knowva One Lite",
     "productVersion": "1.0.0",
     "copyright": "Copyright 2026 Tencent",
-    "comments": "Hermon Knowledge One Desktop Edition"
+    "comments": "Knowva One Desktop Edition"
   },
   "mac": {
     "category": "public.app-category.productivity",

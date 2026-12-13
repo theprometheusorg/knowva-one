@@ -7,7 +7,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/hermon/knowledge-one/internal/types"
+	"github.com/theprometheusorg/knowva-one/internal/types"
 	"github.com/google/uuid"
 	"github.com/jackc/pgx/v5/pgconn"
 	"github.com/stretchr/testify/assert"
@@ -1148,7 +1148,7 @@ func TestCreateWikiPageWaitsForKnowledgeBaseDeletionPostgres(t *testing.T) {
 }
 
 // TestWikiPageRepositoryGetOrCreate covers the idempotent insert behind
-// hermon/knowledge-one#5656: two ingest batches can both decide a slug is
+// theprometheusorg/knowva-one#5656: two ingest batches can both decide a slug is
 // missing from the pre-reduce snapshot and then collide on the unique
 // index idx_wiki_pages_kb_slug. The loser must get the winner's row
 // back instead of a 23505 that every retry replays.

@@ -4,7 +4,7 @@ import (
 	"encoding/json"
 	"testing"
 
-	"github.com/hermon/knowledge-one/internal/models/api"
+	"github.com/theprometheusorg/knowva-one/internal/models/api"
 )
 
 var dsmlTestOptions = &api.Options{Tools: []api.Tool{{

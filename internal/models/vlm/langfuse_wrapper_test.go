@@ -8,7 +8,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/hermon/knowledge-one/internal/tracing/langfuse"
+	"github.com/theprometheusorg/knowva-one/internal/tracing/langfuse"
 	"github.com/stretchr/testify/require"
 	"go.opentelemetry.io/otel/codes"
 	sdktrace "go.opentelemetry.io/otel/sdk/trace"

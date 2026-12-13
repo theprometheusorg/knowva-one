@@ -8,7 +8,7 @@ import (
 	"strings"
 	"testing"
 
-	secutils "github.com/hermon/knowledge-one/internal/utils"
+	secutils "github.com/theprometheusorg/knowva-one/internal/utils"
 	"github.com/gin-gonic/gin"
 	"github.com/stretchr/testify/require"
 )

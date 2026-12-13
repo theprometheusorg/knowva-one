@@ -1,12 +1,12 @@
-# Contributing to Hermon Knowledge One / 参与 Hermon Knowledge One 贡献
+# Contributing to Knowva One / 参与 Knowva One 贡献
 
-[简体中文](#参与-hermon-knowledge-one-贡献) | [English](#contributing-to-hermon-knowledge-one)
+[简体中文](#参与-knowva-one-贡献) | [English](#contributing-to-knowva-one)
 
 ---
 
-## 参与 Hermon Knowledge One 贡献
+## 参与 Knowva One 贡献
 
-感谢你对 **Hermon Knowledge One** 的关注与贡献！为了保障社区维护效率与代码质量、让真正解决用户痛点的改动得到及时 Review，请所有贡献者在提交 Pull Request（PR）前仔细阅读并遵守以下规约。
+感谢你对 **Knowva One** 的关注与贡献！为了保障社区维护效率与代码质量、让真正解决用户痛点的改动得到及时 Review，请所有贡献者在提交 Pull Request（PR）前仔细阅读并遵守以下规约。
 
 ### 1. PR 提交数量与频率限制
 
@@ -31,7 +31,7 @@
 ### 3. 高质量 PR 准则
 
 - **聚焦真实体验，改动最小化**：一个 PR 只解决一个明确的问题；能用简洁代码说清的方案，不堆砌复杂状态机或无关重构。
-- **先沟通大改动**：涉及核心架构调整、跨模块改动或重大新特性时，建议先提交 [Issue](https://github.com/hermon/knowledge-one/issues) 讨论方案后再编码；修复已有问题请在 PR 描述中关联对应 Issue（如 `Fixes #123`）。
+- **先沟通大改动**：涉及核心架构调整、跨模块改动或重大新特性时，建议先提交 [Issue](https://github.com/theprometheusorg/knowva-one/issues) 讨论方案后再编码；修复已有问题请在 PR 描述中关联对应 Issue（如 `Fixes #123`）。
 - **有效测试而非形式主义**：优先补充贴近真实调用链路的集成测试或定向回归测试；不要为了凑覆盖率破坏生产函数签名或编写大量脱离真实环境的内部 Mock 单测。
 - **如实填写 PR 模板**：清晰说明问题根因（Why）、改动方案（What）与本地实测步骤，不留空模板，也不直接复制未经核实的 AI 总结。
 
@@ -79,9 +79,9 @@
 
 ---
 
-## Contributing to Hermon Knowledge One
+## Contributing to Knowva One
 
-Thank you for your interest in contributing to **Hermon Knowledge One**! To keep reviews responsive and maintain high engineering quality for real users, please read and follow these guidelines before opening a Pull Request (PR).
+Thank you for your interest in contributing to **Knowva One**! To keep reviews responsive and maintain high engineering quality for real users, please read and follow these guidelines before opening a Pull Request (PR).
 
 ### 1. PR Submission Limits
 
@@ -106,7 +106,7 @@ Using AI tools to assist your development is fine, but **automated bulk submissi
 ### 3. Pull Request Quality Standards
 
 - **Prioritize real-world impact and minimal diffs**: Keep each PR focused on one clear issue. Prefer concise, maintainable solutions over unnecessary abstractions or unrelated refactors.
-- **Discuss large changes first**: For architectural changes, cross-module refactors, or major features, open an [Issue](https://github.com/hermon/knowledge-one/issues) first to align on the design. Reference related issues in the PR description (e.g., `Fixes #123`).
+- **Discuss large changes first**: For architectural changes, cross-module refactors, or major features, open an [Issue](https://github.com/theprometheusorg/knowva-one/issues) first to align on the design. Reference related issues in the PR description (e.g., `Fixes #123`).
 - **Meaningful verification over synthetic mocks**: Write tests that exercise real call paths (integration or targeted regression tests) rather than degrading production signatures to write excessive artificial internal mocks.
 - **Complete the PR template honestly**: Clearly describe the root cause (Why), the solution (What), and how you verified it locally. Do not submit blank templates or unverified AI-generated summaries.
 

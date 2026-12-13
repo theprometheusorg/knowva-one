@@ -1,5 +1,5 @@
 {
-    "description": "Hermon Knowledge One Mini Program plugin",
+    "description": "Knowva One Mini Program plugin",
     "setting": {
         "urlCheck": true,
         "es6": true,
@@ -27,7 +27,7 @@
     },
     "compileType": "miniprogram",
     "libVersion": "latest",
-    "projectname": "Hermon Knowledge One Mini Program",
+    "projectname": "Knowva One Mini Program",
     "condition": {},
     "appid": "wxbaf7dc10724effab",
     "simulatorPluginLibVersion": {},

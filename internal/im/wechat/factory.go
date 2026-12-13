@@ -4,8 +4,8 @@ import (
 	"context"
 	"fmt"
 
-	"github.com/hermon/knowledge-one/internal/im"
-	"github.com/hermon/knowledge-one/internal/logger"
+	"github.com/theprometheusorg/knowva-one/internal/im"
+	"github.com/theprometheusorg/knowva-one/internal/logger"
 )
 
 // NewFactory returns an im.AdapterFactory for WeChat channels (iLink bot).

@@ -12,9 +12,9 @@ import (
 	"testing"
 	"time"
 
-	"github.com/hermon/knowledge-one/internal/application/repository"
-	"github.com/hermon/knowledge-one/internal/types"
-	"github.com/hermon/knowledge-one/internal/types/interfaces"
+	"github.com/theprometheusorg/knowva-one/internal/application/repository"
+	"github.com/theprometheusorg/knowva-one/internal/types"
+	"github.com/theprometheusorg/knowva-one/internal/types/interfaces"
 	"github.com/google/uuid"
 	"github.com/stretchr/testify/require"
 	"gorm.io/driver/postgres"
@@ -50,9 +50,9 @@ func backlinkBackends(t *testing.T, run func(*testing.T, backlinkHarness)) {
 				sqlDB.SetMaxOpenConns(1)
 				t.Cleanup(func() { _ = sqlDB.Close() })
 			} else {
-				dsn := os.Getenv("KNOWLEDGE_ONE_REPOSITORY_TEST_POSTGRES_DSN")
+				dsn := os.Getenv("KNOWVA_ONE_REPOSITORY_TEST_POSTGRES_DSN")
 				if dsn == "" {
-					t.Skip("设置 KNOWLEDGE_ONE_REPOSITORY_TEST_POSTGRES_DSN 才运行隔离 PostgreSQL 验证")
+					t.Skip("设置 KNOWVA_ONE_REPOSITORY_TEST_POSTGRES_DSN 才运行隔离 PostgreSQL 验证")
 				}
 				admin, openErr := gorm.Open(postgres.Open(dsn), config)
 				require.NoError(t, openErr)

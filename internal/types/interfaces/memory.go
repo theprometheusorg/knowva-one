@@ -4,7 +4,7 @@ import (
 	"context"
 	"time"
 
-	"github.com/hermon/knowledge-one/internal/types"
+	"github.com/theprometheusorg/knowva-one/internal/types"
 	"github.com/hibiken/asynq"
 )
 

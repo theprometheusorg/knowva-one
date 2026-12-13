@@ -1,6 +1,6 @@
-// Package yuque implements the Yuque (语雀) data source connector for Hermon Knowledge One.
+// Package yuque implements the Yuque (语雀) data source connector for Knowva One.
 //
-// It syncs documents from personal and group knowledge bases (books/repos) into Hermon Knowledge One
+// It syncs documents from personal and group knowledge bases (books/repos) into Knowva One
 // knowledge bases, preserving Markdown formatting.
 //
 // Yuque API docs:
@@ -25,9 +25,9 @@ import (
 	"strings"
 	"time"
 
-	"github.com/hermon/knowledge-one/internal/datasource"
-	"github.com/hermon/knowledge-one/internal/logger"
-	"github.com/hermon/knowledge-one/internal/types"
+	"github.com/theprometheusorg/knowva-one/internal/datasource"
+	"github.com/theprometheusorg/knowva-one/internal/logger"
+	"github.com/theprometheusorg/knowva-one/internal/types"
 )
 
 // DefaultBaseURL is the Yuque public cloud API base URL.

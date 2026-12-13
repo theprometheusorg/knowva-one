@@ -3,7 +3,7 @@ package hostreview
 import (
 	"encoding/json"
 
-	"github.com/hermon/knowledge-one/internal/sandbox"
+	"github.com/theprometheusorg/knowva-one/internal/sandbox"
 )
 
 // maxActionBytes caps the serialized action. Above it the review would be

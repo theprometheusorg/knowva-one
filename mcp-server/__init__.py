@@ -1,14 +1,14 @@
 #!/usr/bin/env python3
 """
-Hermon Knowledge One MCP Server Package
+Knowva One MCP Server Package
 
-A Model Context Protocol server that provides access to the Hermon Knowledge One knowledge management API.
+A Model Context Protocol server that provides access to the Knowva One knowledge management API.
 """
 
 __version__ = "1.1.1"
-__author__ = "Hermon Knowledge One Team"
-__description__ = "Hermon Knowledge One MCP Server - Model Context Protocol server for Hermon Knowledge One API"
+__author__ = "Knowva One Team"
+__description__ = "Knowva One MCP Server - Model Context Protocol server for Knowva One API"
 
-from knowledge_one_mcp_server import KnowledgeOneClient, run
+from knowva_one_mcp_server import KnowvaOneClient, run
 
-__all__ = ["KnowledgeOneClient", "run"]
+__all__ = ["KnowvaOneClient", "run"]

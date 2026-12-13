@@ -4,8 +4,8 @@ import (
 	"context"
 	"testing"
 
-	"github.com/hermon/knowledge-one/internal/infrastructure/docparser"
-	secutils "github.com/hermon/knowledge-one/internal/utils"
+	"github.com/theprometheusorg/knowva-one/internal/infrastructure/docparser"
+	secutils "github.com/theprometheusorg/knowva-one/internal/utils"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 )

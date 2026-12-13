@@ -12,7 +12,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/hermon/knowledge-one/internal/logger"
+	"github.com/theprometheusorg/knowva-one/internal/logger"
 )
 
 func TestListDocumentBlocks_Paginates(t *testing.T) {

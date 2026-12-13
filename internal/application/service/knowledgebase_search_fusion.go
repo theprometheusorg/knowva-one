@@ -6,8 +6,8 @@ import (
 	"math"
 	"slices"
 
-	"github.com/hermon/knowledge-one/internal/logger"
-	"github.com/hermon/knowledge-one/internal/types"
+	"github.com/theprometheusorg/knowva-one/internal/logger"
+	"github.com/theprometheusorg/knowva-one/internal/types"
 )
 
 // classifyRetrievalResults separates retrieval results by retriever type

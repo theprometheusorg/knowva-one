@@ -5,7 +5,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/hermon/knowledge-one/internal/infrastructure/chunker"
+	"github.com/theprometheusorg/knowva-one/internal/infrastructure/chunker"
 	"github.com/stretchr/testify/require"
 )
 

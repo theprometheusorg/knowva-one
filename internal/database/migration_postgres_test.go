@@ -14,20 +14,20 @@ import (
 )
 
 // TestPostgresMigrationsServeAgentHistory runs the versioned migrations against
-// a real PostgreSQL. Skipped unless KNOWLEDGE_ONE_MIGRATION_TEST_POSTGRES_DSN points
+// a real PostgreSQL. Skipped unless KNOWVA_ONE_MIGRATION_TEST_POSTGRES_DSN points
 // at a disposable database, for example:
 //
-//	docker run -d --rm -e POSTGRES_PASSWORD=pg -e POSTGRES_DB=knowledge-one -p 55432:5432 \
+//	docker run -d --rm -e POSTGRES_PASSWORD=pg -e POSTGRES_DB=knowva-one -p 55432:5432 \
 //	  paradedb/paradedb:v0.25.11-pg17
-//	KNOWLEDGE_ONE_MIGRATION_TEST_POSTGRES_DSN=postgres://postgres:pg@localhost:55432/knowledge-one?sslmode=disable
+//	KNOWVA_ONE_MIGRATION_TEST_POSTGRES_DSN=postgres://postgres:pg@localhost:55432/knowva-one?sslmode=disable
 //
 // It checks what SQLite cannot: that 000106 builds its index CONCURRENTLY
 // through golang-migrate (which fails inside a transaction block), in both
 // directions, and that the agent history queries walk it without sorting.
 func TestPostgresMigrationsServeAgentHistory(t *testing.T) {
-	dsn := os.Getenv("KNOWLEDGE_ONE_MIGRATION_TEST_POSTGRES_DSN")
+	dsn := os.Getenv("KNOWVA_ONE_MIGRATION_TEST_POSTGRES_DSN")
 	if dsn == "" {
-		t.Skip("set KNOWLEDGE_ONE_MIGRATION_TEST_POSTGRES_DSN to run PostgreSQL migration tests")
+		t.Skip("set KNOWVA_ONE_MIGRATION_TEST_POSTGRES_DSN to run PostgreSQL migration tests")
 	}
 	root := sqliteRepoRoot(t)
 	chdirAndRestore(t, root)

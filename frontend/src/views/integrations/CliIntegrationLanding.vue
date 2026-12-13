@@ -82,7 +82,7 @@ const { apiBaseUrlDisplay } = useApiBaseUrlDisplay()
 const steps = computed(() => [
   {
     key: 'install',
-    command: 'git clone https://github.com/hermon/knowledge-one.git\ncd knowledge-one/cli\ngo build -o kni .\nexport PATH="$PWD:$PATH"',
+    command: 'git clone https://github.com/theprometheusorg/knowva-one.git\ncd knowva-one/cli\ngo build -o kni .\nexport PATH="$PWD:$PATH"',
   },
   { key: 'connect', command: buildCLIConnectCommand(apiBaseUrlDisplay.value, window.location.origin) },
   { key: 'verify', command: 'kni doctor\nkni kb list' },
@@ -96,7 +96,7 @@ const examples = [
     key: 'mcp',
     command: JSON.stringify({
       mcpServers: {
-        'knowledge-one': { command: 'kni', args: ['--profile', 'knowledge-one', 'mcp', 'serve'] },
+        'knowva-one': { command: 'kni', args: ['--profile', 'knowva-one', 'mcp', 'serve'] },
       },
     }, null, 2),
   },
@@ -104,6 +104,6 @@ const examples = [
 
 const copy = (command: string) => copyWithToast(command, 'integrations.cli.copied')
 const openDocs = () => {
-  window.open('https://github.com/hermon/knowledge-one/blob/main/cli/README.md', '_blank', 'noopener,noreferrer')
+  window.open('https://github.com/theprometheusorg/knowva-one/blob/main/cli/README.md', '_blank', 'noopener,noreferrer')
 }
 </script>

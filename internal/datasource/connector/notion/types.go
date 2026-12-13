@@ -1,6 +1,6 @@
-// Package notion implements the Notion data source connector for Hermon Knowledge One.
+// Package notion implements the Notion data source connector for Knowva One.
 //
-// It syncs pages, databases, and attachments from Notion workspaces into Hermon Knowledge One knowledge bases.
+// It syncs pages, databases, and attachments from Notion workspaces into Knowva One knowledge bases.
 //
 // Notion API docs:
 //   - Authentication: https://developers.notion.com/docs/authorization
@@ -15,8 +15,8 @@ import (
 	"fmt"
 	"time"
 
-	"github.com/hermon/knowledge-one/internal/datasource"
-	"github.com/hermon/knowledge-one/internal/types"
+	"github.com/theprometheusorg/knowva-one/internal/datasource"
+	"github.com/theprometheusorg/knowva-one/internal/types"
 )
 
 // NotionAPIVersion is the Notion API version used by this connector.

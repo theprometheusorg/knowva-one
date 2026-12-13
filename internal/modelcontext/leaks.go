@@ -14,7 +14,7 @@ import (
 	"sort"
 	"strings"
 
-	"github.com/hermon/knowledge-one/internal/models/chat"
+	"github.com/theprometheusorg/knowva-one/internal/models/chat"
 )
 
 var uuidShapeRE = regexp.MustCompile(

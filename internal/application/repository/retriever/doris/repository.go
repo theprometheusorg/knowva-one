@@ -7,14 +7,14 @@ import (
 	"os"
 	"strings"
 
-	"github.com/hermon/knowledge-one/internal/logger"
-	"github.com/hermon/knowledge-one/internal/types"
-	"github.com/hermon/knowledge-one/internal/types/interfaces"
+	"github.com/theprometheusorg/knowva-one/internal/logger"
+	"github.com/theprometheusorg/knowva-one/internal/types"
+	"github.com/theprometheusorg/knowva-one/internal/types/interfaces"
 	"github.com/google/uuid"
 )
 
 const (
-	defaultTableBaseName = "knowledge_one_embeddings"
+	defaultTableBaseName = "knowva_one_embeddings"
 	envDorisTablePrefix  = "DORIS_TABLE_PREFIX"
 )
 

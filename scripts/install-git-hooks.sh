@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Install Hermon Knowledge One git hooks (core.hooksPath -> scripts/git-hooks).
+# Install Knowva One git hooks (core.hooksPath -> scripts/git-hooks).
 #
 # Usage (from repo root):
 #   ./scripts/install-git-hooks.sh

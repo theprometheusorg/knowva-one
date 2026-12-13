@@ -4,7 +4,7 @@ import (
 	"sort"
 	"testing"
 
-	"github.com/hermon/knowledge-one/internal/types"
+	"github.com/theprometheusorg/knowva-one/internal/types"
 )
 
 // TestMergeCitationsIntoItems_PopulatesSourceChunksOnCandidates verifies that

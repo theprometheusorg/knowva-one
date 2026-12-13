@@ -603,7 +603,7 @@ function canRewindMessage(messageId?: string) {
     return !isAutomationSession.value && Boolean(messageId) && rewindableIds.value.has(String(messageId))
 }
 
-const FORK_PREFILL_KEY = 'knowledge-one:fork-prefill'
+const FORK_PREFILL_KEY = 'knowva-one:fork-prefill'
 let forkInFlight = false
 const rewindInFlight = ref(false)
 const rewindLockSessionId = ref('')

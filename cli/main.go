@@ -1,4 +1,4 @@
-// Command kni is a CLI for Tencent Hermon Knowledge One knowledge bases.
+// Command kni is a CLI for Tencent Knowva One knowledge bases.
 package main
 
 import (
@@ -7,7 +7,7 @@ import (
 	"os/signal"
 	"syscall"
 
-	"github.com/hermon/knowledge-one/cli/cmd"
+	"github.com/theprometheusorg/knowva-one/cli/cmd"
 )
 
 func main() {

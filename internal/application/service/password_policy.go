@@ -6,13 +6,13 @@ import (
 	"strings"
 	"unicode/utf8"
 
-	"github.com/hermon/knowledge-one/internal/config"
-	"github.com/hermon/knowledge-one/internal/types/interfaces"
+	"github.com/theprometheusorg/knowva-one/internal/config"
+	"github.com/theprometheusorg/knowva-one/internal/types/interfaces"
 )
 
 const (
 	authComplexPasswordEnabledSettingKey = "auth.complex_password_enabled"
-	authComplexPasswordEnabledEnvName    = "KNOWLEDGE_ONE_AUTH_COMPLEX_PASSWORD_ENABLED"
+	authComplexPasswordEnabledEnvName    = "KNOWVA_ONE_AUTH_COMPLEX_PASSWORD_ENABLED"
 
 	upperChars           = "ABCDEFGHIJKLMNOPQRSTUVWXYZ"
 	lowerChars           = "abcdefghijklmnopqrstuvwxyz"

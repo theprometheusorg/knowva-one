@@ -3,7 +3,7 @@ package service
 import (
 	"testing"
 
-	"github.com/hermon/knowledge-one/internal/types"
+	"github.com/theprometheusorg/knowva-one/internal/types"
 )
 
 // fieldGroupRank orders the three runs a pipeline declares its fields in. The

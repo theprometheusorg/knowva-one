@@ -24,9 +24,9 @@ func TestValidateRedirectURIAcceptsOnlyThisDeploymentCallback(t *testing.T) {
 		},
 		{
 			name:   "reverse-proxy prefix on same origin",
-			raw:    "https://app.example.com/knowledge-one/api/v1/mcp-oauth/callback",
+			raw:    "https://app.example.com/knowva-one/api/v1/mcp-oauth/callback",
 			origin: origin,
-			want:   "https://app.example.com/knowledge-one/api/v1/mcp-oauth/callback",
+			want:   "https://app.example.com/knowva-one/api/v1/mcp-oauth/callback",
 		},
 		{
 			name:    "attacker host",
@@ -89,16 +89,16 @@ func TestValidateRedirectURIAcceptsOnlyThisDeploymentCallback(t *testing.T) {
 		},
 		{
 			name:   "APP_EXTERNAL_URL wins over Origin",
-			raw:    "https://knowledge-one.example.com/api/v1/mcp-oauth/callback",
+			raw:    "https://knowva-one.example.com/api/v1/mcp-oauth/callback",
 			origin: "https://spoofed.example.com",
-			extURL: "https://knowledge-one.example.com/",
-			want:   "https://knowledge-one.example.com/api/v1/mcp-oauth/callback",
+			extURL: "https://knowva-one.example.com/",
+			want:   "https://knowva-one.example.com/api/v1/mcp-oauth/callback",
 		},
 		{
 			name:    "APP_EXTERNAL_URL rejects another origin",
 			raw:     "https://spoofed.example.com/api/v1/mcp-oauth/callback",
 			origin:  "https://spoofed.example.com",
-			extURL:  "https://knowledge-one.example.com",
+			extURL:  "https://knowva-one.example.com",
 			wantErr: true,
 		},
 	}

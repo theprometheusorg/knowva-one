@@ -1,5 +1,7 @@
 # Upstream attribution
 
+Knowva One (theprometheusorg/knowva-one) continues Hermon Knowledge One. The original derivation record below describes the earlier fork.
+
 Hermon Knowledge One is derived from **WeKnora**, an open-source knowledge
 management framework published by Tencent.
 

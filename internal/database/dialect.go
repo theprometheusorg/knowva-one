@@ -1,7 +1,7 @@
 package database
 
 import (
-	"github.com/hermon/knowledge-one/internal/database/dialect"
+	"github.com/theprometheusorg/knowva-one/internal/database/dialect"
 	"gorm.io/gorm"
 )
 

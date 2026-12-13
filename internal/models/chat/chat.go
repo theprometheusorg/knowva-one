@@ -10,15 +10,15 @@ import (
 	"fmt"
 	"strings"
 
-	"github.com/hermon/knowledge-one/internal/models/api"
-	"github.com/hermon/knowledge-one/internal/models/api/anthropicmessages"
-	"github.com/hermon/knowledge-one/internal/models/api/googlegenai"
-	"github.com/hermon/knowledge-one/internal/models/api/openaicompletions"
-	"github.com/hermon/knowledge-one/internal/models/api/openairesponses"
-	modelruntime "github.com/hermon/knowledge-one/internal/models/runtime"
-	"github.com/hermon/knowledge-one/internal/models/utils/ollama"
-	"github.com/hermon/knowledge-one/internal/types"
-	secutils "github.com/hermon/knowledge-one/internal/utils"
+	"github.com/theprometheusorg/knowva-one/internal/models/api"
+	"github.com/theprometheusorg/knowva-one/internal/models/api/anthropicmessages"
+	"github.com/theprometheusorg/knowva-one/internal/models/api/googlegenai"
+	"github.com/theprometheusorg/knowva-one/internal/models/api/openaicompletions"
+	"github.com/theprometheusorg/knowva-one/internal/models/api/openairesponses"
+	modelruntime "github.com/theprometheusorg/knowva-one/internal/models/runtime"
+	"github.com/theprometheusorg/knowva-one/internal/models/utils/ollama"
+	"github.com/theprometheusorg/knowva-one/internal/types"
+	secutils "github.com/theprometheusorg/knowva-one/internal/utils"
 )
 
 // Message and the other aliases below re-export the request model defined

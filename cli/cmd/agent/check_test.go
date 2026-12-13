@@ -8,8 +8,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/hermon/knowledge-one/cli/internal/cmdutil"
-	sdk "github.com/hermon/knowledge-one/client"
+	"github.com/theprometheusorg/knowva-one/cli/internal/cmdutil"
+	sdk "github.com/theprometheusorg/knowva-one/client"
 )
 
 type fakeAgentCheckSvc struct {

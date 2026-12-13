@@ -16,20 +16,20 @@ import (
 	"sync"
 	"time"
 
-	"github.com/hermon/knowledge-one/internal/application/access"
-	"github.com/hermon/knowledge-one/internal/errors"
-	"github.com/hermon/knowledge-one/internal/event"
-	"github.com/hermon/knowledge-one/internal/infrastructure/docparser"
-	"github.com/hermon/knowledge-one/internal/logger"
-	"github.com/hermon/knowledge-one/internal/models/api"
-	"github.com/hermon/knowledge-one/internal/sandbox"
-	"github.com/hermon/knowledge-one/internal/sandbox/admission"
-	"github.com/hermon/knowledge-one/internal/storageurl"
-	"github.com/hermon/knowledge-one/internal/stream"
-	"github.com/hermon/knowledge-one/internal/tracing/langfuse"
-	"github.com/hermon/knowledge-one/internal/types"
-	"github.com/hermon/knowledge-one/internal/types/interfaces"
-	secutils "github.com/hermon/knowledge-one/internal/utils"
+	"github.com/theprometheusorg/knowva-one/internal/application/access"
+	"github.com/theprometheusorg/knowva-one/internal/errors"
+	"github.com/theprometheusorg/knowva-one/internal/event"
+	"github.com/theprometheusorg/knowva-one/internal/infrastructure/docparser"
+	"github.com/theprometheusorg/knowva-one/internal/logger"
+	"github.com/theprometheusorg/knowva-one/internal/models/api"
+	"github.com/theprometheusorg/knowva-one/internal/sandbox"
+	"github.com/theprometheusorg/knowva-one/internal/sandbox/admission"
+	"github.com/theprometheusorg/knowva-one/internal/storageurl"
+	"github.com/theprometheusorg/knowva-one/internal/stream"
+	"github.com/theprometheusorg/knowva-one/internal/tracing/langfuse"
+	"github.com/theprometheusorg/knowva-one/internal/types"
+	"github.com/theprometheusorg/knowva-one/internal/types/interfaces"
+	secutils "github.com/theprometheusorg/knowva-one/internal/utils"
 	"github.com/gin-gonic/gin"
 	"github.com/google/uuid"
 )
@@ -1761,14 +1761,14 @@ func (h *Handler) runVLMAnalysisIfNeeded(streamCtx *sseStreamContext, reqCtx *qa
 // defaultAttachmentParseWaitTimeout bounds how long a QA turn waits for
 // still-parsing attachments before proceeding with only the finished ones.
 // Large or scanned documents can exceed this; raise it via
-// KNOWLEDGE_ONE_CHAT_ATTACHMENT_WAIT_TIMEOUT_SEC when needed.
+// KNOWVA_ONE_CHAT_ATTACHMENT_WAIT_TIMEOUT_SEC when needed.
 const defaultAttachmentParseWaitTimeout = 60 * time.Second
 
 // attachmentParseWaitTimeout returns the configured wait timeout, honoring the
-// KNOWLEDGE_ONE_CHAT_ATTACHMENT_WAIT_TIMEOUT_SEC override (in seconds) and falling
+// KNOWVA_ONE_CHAT_ATTACHMENT_WAIT_TIMEOUT_SEC override (in seconds) and falling
 // back to the default when unset or invalid.
 func attachmentParseWaitTimeout() time.Duration {
-	if raw := strings.TrimSpace(os.Getenv("KNOWLEDGE_ONE_CHAT_ATTACHMENT_WAIT_TIMEOUT_SEC")); raw != "" {
+	if raw := strings.TrimSpace(os.Getenv("KNOWVA_ONE_CHAT_ATTACHMENT_WAIT_TIMEOUT_SEC")); raw != "" {
 		if secs, err := strconv.Atoi(raw); err == nil && secs > 0 {
 			return time.Duration(secs) * time.Second
 		}

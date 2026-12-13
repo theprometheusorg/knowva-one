@@ -6,9 +6,9 @@ package handler
 import (
 	"time"
 
-	"github.com/hermon/knowledge-one/internal/handler/dto"
-	"github.com/hermon/knowledge-one/internal/im"
-	"github.com/hermon/knowledge-one/internal/types"
+	"github.com/theprometheusorg/knowva-one/internal/handler/dto"
+	"github.com/theprometheusorg/knowva-one/internal/im"
+	"github.com/theprometheusorg/knowva-one/internal/types"
 )
 
 // RefreshTokenResponse is the JSON body written by this handler.

@@ -9,7 +9,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/hermon/knowledge-one/migrations"
+	"github.com/theprometheusorg/knowva-one/migrations"
 	"github.com/stretchr/testify/require"
 )
 
@@ -22,7 +22,7 @@ func TestEmbeddedMigrationsAndGetMigrationVersionFromArbitraryWorkDir(t *testing
 	workDir := t.TempDir()
 	chdirAndRestore(t, workDir)
 
-	dbPath := filepath.Join(t.TempDir(), "Application Support", "Hermon Knowledge One Lite", "knowledge-one.db")
+	dbPath := filepath.Join(t.TempDir(), "Application Support", "Knowva One Lite", "knowva-one.db")
 	require.NoError(t, os.MkdirAll(filepath.Dir(dbPath), 0o755))
 
 	require.NoError(t, RunMigrationsWithOptions("sqlite3://unused", MigrationOptions{
@@ -71,7 +71,7 @@ func TestGetMigrationVersionRejectsUnsupportedDriver(t *testing.T) {
 }
 
 func TestParsePostgresMigrateConfigMatchesNativeLockAndOptions(t *testing.T) {
-	dsn := "postgres://user:pass@127.0.0.1:5432/knowledge-one?sslmode=disable" +
+	dsn := "postgres://user:pass@127.0.0.1:5432/knowva-one?sslmode=disable" +
 		"&options=-c+app.skip_embedding%3Dtrue" +
 		"&x-migrations-table=custom_migrations" +
 		"&x-statement-timeout=15000" +
@@ -82,7 +82,7 @@ func TestParsePostgresMigrateConfigMatchesNativeLockAndOptions(t *testing.T) {
 	require.NoError(t, err)
 	// Must retain leading "/" from purl.Path to match golang-migrate's native
 	// postgres.Open advisory lock ID hash (used by scripts/migrate.sh).
-	require.Equal(t, "/knowledge-one", cfg.DatabaseName)
+	require.Equal(t, "/knowva-one", cfg.DatabaseName)
 	require.Equal(t, "custom_migrations", cfg.MigrationsTable)
 	require.Equal(t, 15*time.Second, cfg.StatementTimeout)
 	require.True(t, cfg.MultiStatementEnabled)

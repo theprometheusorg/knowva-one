@@ -9,14 +9,14 @@ import (
 	"testing"
 	"time"
 
-	"github.com/hermon/knowledge-one/internal/types/interfaces"
+	"github.com/theprometheusorg/knowva-one/internal/types/interfaces"
 
-	"github.com/hermon/knowledge-one/internal/agent"
-	"github.com/hermon/knowledge-one/internal/agent/approval"
-	"github.com/hermon/knowledge-one/internal/agent/collaboration"
-	"github.com/hermon/knowledge-one/internal/agent/hitl"
-	"github.com/hermon/knowledge-one/internal/event"
-	"github.com/hermon/knowledge-one/internal/types"
+	"github.com/theprometheusorg/knowva-one/internal/agent"
+	"github.com/theprometheusorg/knowva-one/internal/agent/approval"
+	"github.com/theprometheusorg/knowva-one/internal/agent/collaboration"
+	"github.com/theprometheusorg/knowva-one/internal/agent/hitl"
+	"github.com/theprometheusorg/knowva-one/internal/event"
+	"github.com/theprometheusorg/knowva-one/internal/types"
 	"github.com/stretchr/testify/require"
 )
 
@@ -245,7 +245,7 @@ func (*collaborationStreams) AppendEvent(context.Context, string, string, interf
 }
 
 func TestCollaborationParentAutomaticallyResumesOriginalMessage(t *testing.T) {
-	for _, id := range []string{types.BuiltinKnowledgeOneAssistantID, "ordinary-agent"} {
+	for _, id := range []string{types.BuiltinKnowvaOneAssistantID, "ordinary-agent"} {
 		t.Run(id, func(t *testing.T) { testCollaborationParentResume(t, id) })
 	}
 }
@@ -390,12 +390,12 @@ func TestDelegatedSessionCannotResumeThroughOrdinaryQA(t *testing.T) {
 
 func TestCollaborationParentSetupFailureStillCompletesMessage(t *testing.T) {
 	s, agents, messages, ctx := collaborationService(t)
-	agents.agent.ID = types.BuiltinKnowledgeOneAssistantID
+	agents.agent.ID = types.BuiltinKnowvaOneAssistantID
 	scope := collaboration.Scope{TenantID: 7, UserID: "u", SessionID: "parent", ID: "message"}
 	b, err := s.Runtime.AcquireParent(ctx, scope)
 	require.NoError(t, err)
 	require.NoError(t, messages.UpdateMessage(ctx, &types.Message{ID: scope.ID, SessionID: scope.SessionID}))
-	request, _ := json.Marshal(types.ResumableAgentRequest{AgentID: types.BuiltinKnowledgeOneAssistantID})
+	request, _ := json.Marshal(types.ResumableAgentRequest{AgentID: types.BuiltinKnowvaOneAssistantID})
 	snapshot, _ := json.Marshal(
 		agent.RunSnapshot{
 			Version:           agent.RunSnapshotVersion,

@@ -5,8 +5,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/hermon/knowledge-one/internal/types"
-	"github.com/hermon/knowledge-one/internal/types/interfaces"
+	"github.com/theprometheusorg/knowva-one/internal/types"
+	"github.com/theprometheusorg/knowva-one/internal/types/interfaces"
 	"github.com/google/uuid"
 	"github.com/stretchr/testify/require"
 )
@@ -199,7 +199,7 @@ func TestAReviewThatChangesNothingSaysWhy(t *testing.T) {
 	_, err := svc.repo.EnsureSubject(ctx, scope)
 	require.NoError(t, err)
 	seedItem(t, svc, ctx, scope, types.MemoryKindInterest, "小微SDK设备接入", "小微SDK设备接入", "i-a")
-	seedItem(t, svc, ctx, scope, types.MemoryKindInterest, "Hermon Knowledge One混合检索", "Hermon Knowledge One混合检索", "i-b")
+	seedItem(t, svc, ctx, scope, types.MemoryKindInterest, "Knowva One混合检索", "Knowva One混合检索", "i-b")
 
 	result, err := svc.ConsolidateNow(ctx)
 	require.NoError(t, err)

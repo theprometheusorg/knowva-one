@@ -1,8 +1,8 @@
-# Hermon Knowledge One Data Source Sync Framework
+# Knowva One Data Source Sync Framework
 
 ## Overview
 
-The data source sync framework enables Hermon Knowledge One to automatically import and synchronize content from external platforms (Feishu, Notion, Confluence, etc.) into knowledge bases. This is the foundational layer upon which all specific connectors are built.
+The data source sync framework enables Knowva One to automatically import and synchronize content from external platforms (Feishu, Notion, Confluence, etc.) into knowledge bases. This is the foundational layer upon which all specific connectors are built.
 
 ## Architecture
 

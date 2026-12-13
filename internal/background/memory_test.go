@@ -5,8 +5,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/hermon/knowledge-one/internal/background/backgroundtest"
-	"github.com/hermon/knowledge-one/internal/types/interfaces"
+	"github.com/theprometheusorg/knowva-one/internal/background/backgroundtest"
+	"github.com/theprometheusorg/knowva-one/internal/types/interfaces"
 )
 
 type fakeClock struct {

@@ -12,7 +12,7 @@ import (
 	"sync"
 	"testing"
 
-	"github.com/hermon/knowledge-one/internal/datasource"
+	"github.com/theprometheusorg/knowva-one/internal/datasource"
 )
 
 func TestValidateCredentialsDoesNotProbeDocumentContent(t *testing.T) {

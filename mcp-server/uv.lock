@@ -1503,7 +1503,7 @@ wheels = [
 ]
 
 [[package]]
-name = "hermon-knowledge-one-mcp"
+name = "knowva-one-mcp"
 version = "1.1.1"
 source = { editable = "." }
 dependencies = [

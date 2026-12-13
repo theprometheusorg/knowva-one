@@ -6,11 +6,11 @@ import (
 	"net/http"
 	"testing"
 
-	"github.com/hermon/knowledge-one/internal/agent/approval"
-	"github.com/hermon/knowledge-one/internal/agent/operations"
-	"github.com/hermon/knowledge-one/internal/event"
-	"github.com/hermon/knowledge-one/internal/modelcontext"
-	"github.com/hermon/knowledge-one/internal/types"
+	"github.com/theprometheusorg/knowva-one/internal/agent/approval"
+	"github.com/theprometheusorg/knowva-one/internal/agent/operations"
+	"github.com/theprometheusorg/knowva-one/internal/event"
+	"github.com/theprometheusorg/knowva-one/internal/modelcontext"
+	"github.com/theprometheusorg/knowva-one/internal/types"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 )
@@ -78,7 +78,7 @@ func newRunTool(d *fakeDispatcher, gate approval.BuiltinApproval) *RunOperationT
 		Dispatcher: d,
 		Gate:       gate,
 		Identity: operations.Identity{
-			UserID: "u1", TenantID: 7, Agent: types.AuditAgentAction{AgentID: types.BuiltinKnowledgeOneAssistantID},
+			UserID: "u1", TenantID: 7, Agent: types.AuditAgentAction{AgentID: types.BuiltinKnowvaOneAssistantID},
 		},
 	})
 }
@@ -111,7 +111,7 @@ func TestRunOperationReadProjectsResult(t *testing.T) {
 	assert.Equal(t, "u1", d.calls[0].identity.UserID)
 	assert.Equal(t, "knowledge.get", d.calls[0].identity.Agent.Operation)
 	assert.Equal(t, "s1", d.calls[0].identity.Agent.SessionID)
-	assert.Equal(t, types.BuiltinKnowledgeOneAssistantID, d.calls[0].identity.Agent.AgentID)
+	assert.Equal(t, types.BuiltinKnowvaOneAssistantID, d.calls[0].identity.Agent.AgentID)
 }
 
 func TestRunOperationRejectsUnknownOperationAndParams(t *testing.T) {
